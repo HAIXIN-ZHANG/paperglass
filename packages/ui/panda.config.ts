@@ -1,6 +1,7 @@
 import { defineConfig } from '@pandacss/dev'
 import presetBase from '@pandacss/preset-base'
 import { buttonRecipe } from './src/button/button.recipe.ts'
+import { iconButtonRecipe } from './src/icon-button/icon-button.recipe.ts'
 import { overlay } from './src/overlay.ts'
 import { prefix } from './src/prefix.ts'
 import { textLinkRecipe } from './src/text-link/text-link.recipe.ts'
@@ -33,6 +34,6 @@ export default defineConfig({
     tokens: { colors: primitives, spacing, borderWidths, fonts, durations, easings },
     semanticTokens: { colors, sizes, fontSizes, lineHeights, radii, shadows },
     textStyles,
-    recipes: { button: buttonRecipe, textLink: textLinkRecipe },
+    recipes: { button: buttonRecipe, textLink: textLinkRecipe, iconButton: iconButtonRecipe },
   },
 })

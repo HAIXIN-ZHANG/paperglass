@@ -16,3 +16,9 @@ export const focusRing = {
   outline: 'token(borderWidths.stroke.focus) solid token(colors.focus.ring)',
   outlineOffset: '0.5',
 }
+
+/** For a control without a solid ground of its own. */
+export const quietStates = {
+  [pointer]: { [hover]: { [overlay.name]: 'token(colors.state.hover)' } },
+  [pressed]: { [overlay.name]: 'token(colors.state.pressed)', color: 'fg.default' },
+}

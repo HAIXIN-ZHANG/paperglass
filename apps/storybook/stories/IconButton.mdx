@@ -1,0 +1,66 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import * as IconButtonStories from './IconButton.stories'
+
+<Meta of={IconButtonStories} />
+
+# IconButton
+
+An action with an icon that everyone knows.
+
+```tsx
+import { IconButton } from 'paperglass'
+
+<IconButton label="Close" onClick={close}><CloseIcon /></IconButton>
+```
+
+<Canvas of={IconButtonStories.Playground} />
+
+## When to use it
+
+- For an icon that needs no words, such as close or search.
+- Where there is no room for words, as in a header or a corner of a dialog.
+
+<Canvas of={IconButtonStories.Known} />
+
+## When not to use it
+
+- When the icon needs a guess. Use a `Button` with words.
+- For the main action of a page. That is a `primary` button.
+- To go to another page. That is a link.
+
+## The label
+
+`label` is required. The icon says nothing to a screen reader, so the label is the name of the button. Write what the button does, "Close", and not what the icon shows, "Cross". Translate it with the rest of your page.
+
+## The icon
+
+The library brings no icons. Pass an `svg` that draws with `currentColor`: it takes the colour of each state and is 20 px wide.
+
+## Size
+
+36 px for a mouse and 44 px for a finger. The corners follow the theme.
+
+## States
+
+<Canvas of={IconButtonStories.AllStates} />
+
+Unlike a `Button`, it keeps its size while pressed.
+
+## Keyboard
+
+- **Tab** moves to the button. A disabled button is passed over.
+- **Enter** or **Space** presses it.
+
+## Props
+
+Every prop of a native `button` works too, and so does `ref`. Change a value here and see it in this example.
+
+<Canvas of={IconButtonStories.Playground} />
+<Controls of={IconButtonStories.Playground} />
+
+## Known limits
+
+- The label is not visible, so a person who does not know the icon gets no help. There is no tooltip yet.
+- TypeScript asks for a label but cannot tell an empty one from a good one.
+- It has no look for an action that stays on, such as a pinned item.
+- A disabled button cannot take the focus, so a keyboard user cannot find out why it is disabled.

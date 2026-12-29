@@ -1,13 +1,8 @@
 import { defineRecipe } from '@pandacss/dev/define'
 import { overlay } from '../overlay.ts'
-import { changeOfColour, focusRing, forcedColors, hover, pointer, pressed } from '../states.ts'
+import { changeOfColour, focusRing, forcedColors, hover, pointer, pressed, quietStates } from '../states.ts'
 
 const canMove = '@media (prefers-reduced-motion: no-preference)'
-
-const quietStates = {
-  [pointer]: { [hover]: { [overlay.name]: 'token(colors.state.hover)' } },
-  [pressed]: { [overlay.name]: 'token(colors.state.pressed)', color: 'fg.default' },
-}
 
 // Each variant sets its own colour, and a variant wins over the base, so this belongs to the variants too.
 const disabledWords = { color: 'fg.disabled', [forcedColors]: { color: 'GrayText' } }
