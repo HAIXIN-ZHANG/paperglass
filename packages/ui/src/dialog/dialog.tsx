@@ -1,0 +1,122 @@
+'use client'
+
+import { useCallback, useId, useLayoutEffect, useRef, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react'
+import { cx } from '../../styled-system/css/cx.js'
+import { dialog } from '../../styled-system/recipes/dialog.js'
+import { IconButton } from '../icon-button/icon-button.tsx'
+import { showModal } from './show-modal.ts'
+
+export interface DialogProps extends Omit<ComponentProps<'dialog'>, 'title' | 'onCancel' | 'onClose'> {
+  /** Whether it is on the page. Your app holds it. */
+  open: boolean
+  /** Called with `false` when the person wants to close it. It stays open until `open` is `false`. */
+  onOpenChange: (open: boolean) => void
+  /** What it is about. It is also the name of the dialog for a screen reader. */
+  title: ReactNode
+  /** The name of the cross for a screen reader, in the language of your app. */
+  closeLabel: string
+  children: ReactNode
+}
+
+/** Something to settle before going on. The page behind it waits. */
+export function Dialog({ open, ...props }: DialogProps) {
+  return open ? <OpenDialog {...props} /> : null
+}
+
+const fields = ':is(input:not([type="hidden"]), select, textarea):enabled'
+
+function OpenDialog({ onOpenChange, title, closeLabel, children, className, onPointerDown, onClick, ...props }: Omit<DialogProps, 'open'>) {
+  const titleId = useId()
+  const header = useRef<HTMLDivElement>(null)
+  const content = useRef<HTMLDivElement>(null)
+  const close = useRef<HTMLButtonElement>(null)
+  const lastFocus = useRef<Element>(null)
+  const pressedOutside = useRef(false)
+  const styles = dialog()
+
+  /**
+   * Opens it. React calls this for the header before it gets to the content below, so the dialog is
+   * already on the page when React moves the focus to an `autoFocus` in there. It closes the native
+   * way before React takes it off the page, so the browser gives the focus back.
+   */
+  const show = useCallback((element: HTMLDivElement) => {
+    header.current = element
+    const closeAgain = showModal(element.closest('dialog') as HTMLDialogElement)
+    return () => {
+      lastFocus.current = content.current?.contains(document.activeElement) ? document.activeElement : null
+      closeAgain()
+    }
+  }, [])
+
+  const startFocus = useCallback(() => {
+    if (content.current?.contains(document.activeElement)) return
+    // The first is for StrictMode, which closes and opens everything once more.
+    const start = lastFocus.current ?? content.current?.querySelector(fields) ?? close.current
+    if (start instanceof HTMLElement) start.focus()
+  }, [])
+
+  useLayoutEffect(() => {
+    startFocus()
+    // What gets the focus never hides under the header.
+    const cover = header.current as HTMLDivElement
+    const panel = cover.parentElement as HTMLDivElement
+    const observer = new ResizeObserver(() => { panel.style.scrollPaddingTop = `${cover.offsetHeight}px` })
+    observer.observe(cover)
+    return () => { observer.disconnect() }
+  }, [startFocus])
+
+  const closeWithEscape = (event: KeyboardEvent) => {
+    // Something inside may have used the key, such as a menu, or an input method for Chinese.
+    if (event.key !== 'Escape' || event.defaultPrevented || event.nativeEvent.isComposing) return
+    // Handled here, because Chromium closes a dialog by itself when a first Escape was refused.
+    event.preventDefault()
+    if (!event.repeat) onOpenChange(false)
+  }
+
+  return (
+    <dialog
+      {...props}
+      aria-labelledby={titleId}
+      className={cx(styles.root, className)}
+      // The panel fills the dialog, so what hits the dialog itself is outside.
+      onPointerDown={(event) => {
+        onPointerDown?.(event)
+        pressedOutside.current = event.target === event.currentTarget
+      }}
+      onClick={(event) => {
+        onClick?.(event)
+        const releasedOutside = document.elementFromPoint(event.clientX, event.clientY) === event.currentTarget
+        if (event.target === event.currentTarget && pressedOutside.current && releasedOutside) onOpenChange(false)
+      }}
+      // Other ways to ask, such as the back gesture of a phone. A file input sends a `cancel` of its own.
+      onCancel={(event) => {
+        if (event.target !== event.currentTarget || !event.cancelable) return
+        event.preventDefault()
+        onOpenChange(false)
+      }}
+      // The browser has closed it by itself. The app decides, so it is open again until the app agrees.
+      onClose={(event) => {
+        const native = event.currentTarget
+        if (event.target !== native || native.open || !native.isConnected) return
+        native.showModal()
+        startFocus()
+        onOpenChange(false)
+      }}
+    >
+      {/* Takes the focus from a click on the words, so that keys still reach the dialog. */}
+      <div className={styles.panel} tabIndex={-1} onKeyDown={closeWithEscape}>
+        <div ref={show} className={styles.header}>
+          <h2 id={titleId} className={styles.title}>{title}</h2>
+          <div className={styles.close}>
+            <IconButton ref={close} label={closeLabel} onClick={() => { onOpenChange(false) }}>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
+                <path d="m5 5 10 10M15 5 5 15" />
+              </svg>
+            </IconButton>
+          </div>
+        </div>
+        <div ref={content} className={styles.content}>{children}</div>
+      </div>
+    </dialog>
+  )
+}

@@ -1,11 +1,13 @@
 import type { Preview } from '@storybook/react-vite'
 import 'paperglass/styles.css'
 import './preview.css'
+import * as exampleDialog from '../stories/example-dialog.tsx'
+import * as exampleDialogForm from '../stories/example-dialog-form.tsx'
 import * as exampleForm from '../stories/example-form.tsx'
 import * as sheet from '../stories/sheet.tsx'
 import { allowShownStates, showDevice, type Device } from './stylesheet.ts'
 
-const helpers = { ...sheet, ...exampleForm }
+const helpers = { ...sheet, ...exampleDialog, ...exampleDialogForm, ...exampleForm }
 
 /** Storybook takes the helpers of our stories for a part of the package. Leaves them out of the import it writes. */
 const importOnlyThePackage = (code: string) =>
