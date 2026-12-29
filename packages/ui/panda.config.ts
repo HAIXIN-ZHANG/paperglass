@@ -5,6 +5,7 @@ import { checkboxRecipe } from './src/checkbox/checkbox.recipe.ts'
 import { iconButtonRecipe } from './src/icon-button/icon-button.recipe.ts'
 import { overlay } from './src/overlay.ts'
 import { prefix } from './src/prefix.ts'
+import { textFieldRecipe } from './src/text-field/text-field.recipe.ts'
 import { textLinkRecipe } from './src/text-link/text-link.recipe.ts'
 import { primitives } from './src/tokens/primitives.ts'
 import { borderWidths, durations, easings, fonts, spacing } from './src/tokens/scales.ts'
@@ -35,7 +36,7 @@ export default defineConfig({
     tokens: { colors: primitives, spacing, borderWidths, fonts, durations, easings },
     semanticTokens: { colors, sizes, fontSizes, lineHeights, radii, shadows },
     textStyles,
-    recipes: { button: buttonRecipe, textLink: textLinkRecipe, iconButton: iconButtonRecipe },
+    recipes: { button: buttonRecipe, textLink: textLinkRecipe, iconButton: iconButtonRecipe, textField: textFieldRecipe },
     slotRecipes: { checkbox: checkboxRecipe },
   },
 })
