@@ -1,25 +1,8 @@
-import '../dist/styles.css'
-import { createRef, type ReactNode } from 'react'
-import { flushSync } from 'react-dom'
-import { createRoot, type Root } from 'react-dom/client'
-import { afterEach, beforeEach, expect, test, vi } from 'vitest'
-import { cdp, page, userEvent } from 'vitest/browser'
+import { createRef } from 'react'
+import { expect, test, vi } from 'vitest'
+import { userEvent } from 'vitest/browser'
 import { Button } from '../src/index.ts'
-
-let root: Root
-beforeEach(() => {
-  root = createRoot(document.body.appendChild(document.createElement('div')))
-})
-afterEach(async () => {
-  await emulate()
-  root.unmount()
-  document.body.replaceChildren()
-})
-
-const show = (children: ReactNode) => { flushSync(() => { root.render(children) }) }
-const button = (name: string) => page.getByRole('button', { name }).element() as HTMLButtonElement
-const emulate = (features: Record<string, string> = {}) =>
-  cdp().send('Emulation.setEmulatedMedia', { features: Object.entries(features).map(([name, value]) => ({ name, value })) })
+import { button, emulate, show } from './browser.ts'
 
 test('Enter and Space press it', async () => {
   const press = vi.fn()

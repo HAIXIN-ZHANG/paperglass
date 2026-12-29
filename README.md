@@ -2,9 +2,14 @@
 
 Quiet, compact React components for content sites, admin tools and forms. Content is the paper, controls are the glass laid over it.
 
-**Status:** in development and not on npm yet. `Button` is the first component.
+**Status:** in development and not on npm yet.
 
 **[See it in Storybook](https://haixin-zhang.github.io/paperglass/)**
+
+## Components
+
+- `Button` does something on the page.
+- `ButtonLink` goes to another page, with the look of a button.
 
 ## Use it
 

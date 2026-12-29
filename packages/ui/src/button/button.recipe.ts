@@ -29,8 +29,8 @@ const disabledCapsule = {
 
 export const buttonRecipe = defineRecipe({
   className: 'button',
-  description: 'The capsule of a button.',
-  jsx: ['Button'],
+  description: 'The capsule of a button, and of a link that looks like one.',
+  jsx: ['Button', 'ButtonLink'],
   // An app may choose a variant at run time, which Panda cannot see in its source.
   // Without this the button would lose its style there, and nothing would say so.
   staticCss: ['*'],
@@ -48,6 +48,7 @@ export const buttonRecipe = defineRecipe({
     background: 'transparent',
     backgroundImage: overlay.image,
     textAlign: 'center',
+    textDecoration: 'none',
     cursor: 'pointer',
     WebkitTapHighlightColor: 'transparent',
     transition: changeOfColour,

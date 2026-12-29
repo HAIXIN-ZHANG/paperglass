@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Button, type ButtonProps } from 'paperglass'
-import type { CSSProperties, ReactNode } from 'react'
 import { fn } from 'storybook/test'
+import { FourThemes, Row, StateSheet } from './sheet.tsx'
 
 const meta = {
   title: 'Components/Button',
@@ -32,34 +32,17 @@ type Story = StoryObj<typeof meta>
 const variants = ['primary', 'secondary', 'plain'] as const
 const states = ['rest', 'hover', 'pressed', 'focus', 'disabled'] as const
 
-const row: CSSProperties = { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--pg-spacing-3)' }
-const Row = ({ children }: { children: ReactNode }) => <div style={row}>{children}</div>
-
 const PlusIcon = () => (
   <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
     <path d="M10 4v12M4 10h12" />
   </svg>
 )
 
-/** A sheet of every state. The states are held in place here: in an app they come from the browser. */
-function States(props: Pick<ButtonProps, 'size'>) {
-  return (
-    <div className="scroll-inside">
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, max-content)', alignItems: 'center', gap: 'var(--pg-spacing-4) var(--pg-spacing-5)', font: '400 0.8125rem/1.25rem var(--pg-fonts-ui)', color: 'var(--pg-colors-fg-muted)' }}>
-        <span />
-        {states.map((state) => <span key={state}>{state}</span>)}
-        {variants.map((variant) => [
-          <span key={variant}>{variant}</span>,
-          ...states.map((state) => (
-            <span key={`${variant} ${state}`}>
-              <Button {...props} variant={variant} data-shown={state} disabled={state === 'disabled'}>Add</Button>
-            </span>
-          )),
-        ])}
-      </div>
-    </div>
-  )
-}
+const States = (props: Pick<ButtonProps, 'size'>) => (
+  <StateSheet rows={variants} states={states} show={(variant, state) => (
+    <Button {...props} variant={variant} data-shown={state} disabled={state === 'disabled'}>Add</Button>
+  )} />
+)
 
 export const Playground: Story = {}
 
@@ -115,21 +98,5 @@ export const AllStatesLarge: Story = { render: () => <States size="lg" /> }
 export const Themes: Story = {
   globals: { theme: 'light', accent: 'graphite' },
   parameters: { layout: 'fullscreen' },
-  render: () => (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(36rem, 100%), 1fr))' }}>
-      {(['light', 'dark'] as const).flatMap((theme) =>
-        (['graphite', 'blue'] as const).map((accent) => (
-          <section
-            key={`${theme} ${accent}`}
-            aria-label={`${accent}, ${theme}`}
-            data-theme={theme}
-            data-accent={accent}
-            style={{ padding: 'var(--pg-spacing-8)', background: 'var(--pg-colors-bg-canvas)' }}
-          >
-            <States />
-          </section>
-        )),
-      )}
-    </div>
-  ),
+  render: () => <FourThemes><States /></FourThemes>,
 }
