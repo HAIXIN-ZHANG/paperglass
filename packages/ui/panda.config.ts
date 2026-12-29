@@ -1,6 +1,7 @@
 import { defineConfig } from '@pandacss/dev'
 import presetBase from '@pandacss/preset-base'
 import { buttonRecipe } from './src/button/button.recipe.ts'
+import { checkboxRecipe } from './src/checkbox/checkbox.recipe.ts'
 import { iconButtonRecipe } from './src/icon-button/icon-button.recipe.ts'
 import { overlay } from './src/overlay.ts'
 import { prefix } from './src/prefix.ts'
@@ -35,5 +36,6 @@ export default defineConfig({
     semanticTokens: { colors, sizes, fontSizes, lineHeights, radii, shadows },
     textStyles,
     recipes: { button: buttonRecipe, textLink: textLinkRecipe, iconButton: iconButtonRecipe },
+    slotRecipes: { checkbox: checkboxRecipe },
   },
 })

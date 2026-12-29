@@ -1,0 +1,80 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import * as CheckboxStories from './Checkbox.stories'
+
+<Meta of={CheckboxStories} />
+
+# Checkbox
+
+Chooses one thing, or several from a list.
+
+```tsx
+import { Checkbox } from 'paperglass'
+
+<Checkbox name="remember">Keep me signed in</Checkbox>
+```
+
+<Canvas of={CheckboxStories.Playground} />
+
+## When to use it
+
+- For a choice that is sent with a form.
+- For one that takes effect at once, such as marking a step as done.
+- For several choices from one list. Put them in a `fieldset` with a `legend`.
+
+<Canvas of={CheckboxStories.Several} />
+
+## When not to use it
+
+- To turn a feature on or off. That is a switch.
+- To choose exactly one of a few. Those are radio buttons.
+
+This library does not have those two yet.
+
+## With a form, or with your own state
+
+In a form the box holds its value, and nothing else is needed. This works in a server component too.
+
+```tsx
+<Checkbox name="remember" defaultChecked>Keep me signed in</Checkbox>
+```
+
+When your app holds the value, set it again in `onCheckedChange`.
+
+```tsx
+<Checkbox checked={done} onCheckedChange={setDone}>I have done this step</Checkbox>
+```
+
+## A required box
+
+Put it in a `Field`, which shows the message and turns the edge red. The edge is red until the box is checked.
+
+## Size
+
+The box is 20 px and the words are 16 px. The area that answers holds both and is at least 44 px high.
+
+<Canvas of={CheckboxStories.LongWords} />
+
+## States
+
+<Canvas of={CheckboxStories.AllStates} />
+
+In a high contrast mode the system draws its own box, with an edge and a tick in the colours that the person chose.
+
+## Keyboard
+
+- **Tab** moves to the box. A disabled box is passed over.
+- **Space** changes it.
+
+## Props
+
+Every prop of a native `input` works too, and so does `ref`. They go to the `input`, and only `className` and `style` go to the `label` around it. Change a value here and see it in this example.
+
+<Canvas of={CheckboxStories.Playground} />
+<Controls of={CheckboxStories.Playground} />
+
+## Known limits
+
+- There is no mixed state yet, for a box that stands for a list of which only some are chosen.
+- The box always has words. For a box alone, as in a row of a table, there is nothing yet.
+- A link inside the words follows the link and does not change the box, as with every `label`.
+- In a high contrast mode a required box that was left empty has no red edge. The message in the `Field` says it.

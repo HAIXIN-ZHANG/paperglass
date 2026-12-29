@@ -12,6 +12,7 @@ Quiet, compact React components for content sites, admin tools and forms. Conten
 - `ButtonLink` goes to another page, with the look of a button.
 - `TextLink` is a second way to go, beside a button or under a list.
 - `IconButton` is an action with an icon that everyone knows. It asks for a name, which a screen reader says.
+- `Checkbox` chooses one thing, or several from a list.
 
 ## Use it
 
