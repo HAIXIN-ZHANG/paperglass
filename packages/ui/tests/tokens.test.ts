@@ -97,6 +97,18 @@ describe.each(themes)('contrast in $name', (theme) => {
     }
   })
 
+  test('checkbox: its edge, and its tick', () => {
+    for (const tint of [[], ['state.hover'], ['state.pressed']]) {
+      for (const line of ['border.control', 'fg.danger']) {
+        expect(contrast(at(line), over('bg.canvas', ...tint)), [line, ...tint].join()).toBeGreaterThanOrEqual(edge)
+      }
+    }
+    for (const tint of [[], ['button.hover'], ['button.pressed']]) {
+      expect(contrast(at('fg.onAccent'), over('accent.default', ...tint)), tint.join()).toBeGreaterThanOrEqual(edge)
+      expect(contrast(over('accent.default', ...tint), at('bg.canvas')), tint.join()).toBeGreaterThanOrEqual(edge)
+    }
+  })
+
   test('focus ring and the edges of controls', () => {
     for (const ground of ['bg.canvas', 'bg.surface', 'bg.subtle', 'bg.raised']) {
       for (const line of ['focus.ring', 'border.control', 'border.field']) {

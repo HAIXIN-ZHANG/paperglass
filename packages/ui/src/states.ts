@@ -7,9 +7,10 @@ export const forcedColors = '@media (forced-colors: active)'
 export const hover = '&:hover:not(:active, :disabled)'
 export const pressed = '&:active:not(:disabled)'
 
-export const changeOfColour = ['color', 'background-color', overlay.name]
-  .map((property) => `${property} token(durations.colour) token(easings.standard)`)
-  .join(', ')
+export const fade = (...properties: string[]) =>
+  properties.map((property) => `${property} token(durations.colour) token(easings.standard)`).join(', ')
+
+export const changeOfColour = fade('color', 'background-color', overlay.name)
 
 /** Two pixels wide, two pixels away. It follows the corners of the control. */
 export const focusRing = {
