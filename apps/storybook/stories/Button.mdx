@@ -1,4 +1,4 @@
-import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
 import * as ButtonStories from './Button.stories'
 
 <Meta of={ButtonStories} />
@@ -14,7 +14,6 @@ import { Button } from 'paperglass'
 ```
 
 <Canvas of={ButtonStories.Playground} />
-<Controls of={ButtonStories.Playground} />
 
 ## When to use it
 
@@ -52,10 +51,8 @@ While pressed, the button also shrinks to 98%. It keeps its size when the system
 
 ## Keyboard
 
-| Key | What it does |
-| --- | --- |
-| Tab | Moves to the button. A disabled button is passed over. |
-| Enter, Space | Presses it. |
+- **Tab** moves to the button. A disabled button is passed over.
+- **Enter** or **Space** presses it.
 
 ## Forms
 
@@ -63,9 +60,10 @@ The button does not send a form unless you ask: its `type` is `button` by defaul
 
 ## Props
 
-Every prop of a native `button` works too, and so does `ref`.
+Every prop of a native `button` works too, and so does `ref`. Change a value here and see it in this example.
 
-<ArgTypes of={ButtonStories} />
+<Canvas of={ButtonStories.Playground} />
+<Controls of={ButtonStories.Playground} />
 
 ## Known limits
 

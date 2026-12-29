@@ -8,3 +8,11 @@ body,
 [data-theme='dark'] {
   color-scheme: dark;
 }
+
+/* On a phone, what is too wide scrolls in its own box and not with the page. The padding leaves room for a focus ring or an edge. */
+.scroll-inside,
+div:has(> .docblock-argstable) {
+  overflow-x: auto;
+  margin: calc(-1 * var(--pg-spacing-1));
+  padding: var(--pg-spacing-1);
+}

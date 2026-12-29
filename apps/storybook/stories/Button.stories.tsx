@@ -44,17 +44,19 @@ const PlusIcon = () => (
 /** A sheet of every state. The states are held in place here: in an app they come from the browser. */
 function States(props: Pick<ButtonProps, 'size'>) {
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, max-content)', alignItems: 'center', gap: 'var(--pg-spacing-4) var(--pg-spacing-5)', font: '400 0.8125rem/1.25rem var(--pg-fonts-ui)', color: 'var(--pg-colors-fg-muted)' }}>
-      <span />
-      {states.map((state) => <span key={state}>{state}</span>)}
-      {variants.map((variant) => [
-        <span key={variant}>{variant}</span>,
-        ...states.map((state) => (
-          <span key={`${variant} ${state}`}>
-            <Button {...props} variant={variant} data-shown={state} disabled={state === 'disabled'}>Add</Button>
-          </span>
-        )),
-      ])}
+    <div className="scroll-inside">
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, max-content)', alignItems: 'center', gap: 'var(--pg-spacing-4) var(--pg-spacing-5)', font: '400 0.8125rem/1.25rem var(--pg-fonts-ui)', color: 'var(--pg-colors-fg-muted)' }}>
+        <span />
+        {states.map((state) => <span key={state}>{state}</span>)}
+        {variants.map((variant) => [
+          <span key={variant}>{variant}</span>,
+          ...states.map((state) => (
+            <span key={`${variant} ${state}`}>
+              <Button {...props} variant={variant} data-shown={state} disabled={state === 'disabled'}>Add</Button>
+            </span>
+          )),
+        ])}
+      </div>
     </div>
   )
 }
@@ -114,7 +116,7 @@ export const Themes: Story = {
   globals: { theme: 'light', accent: 'graphite' },
   parameters: { layout: 'fullscreen' },
   render: () => (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(36rem, 1fr))' }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(36rem, 100%), 1fr))' }}>
       {(['light', 'dark'] as const).flatMap((theme) =>
         (['graphite', 'blue'] as const).map((accent) => (
           <section
