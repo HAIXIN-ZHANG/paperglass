@@ -12,6 +12,8 @@ export default defineConfig({
       {
         // Every story is opened, and axe looks at it.
         plugins: [storybookTest({ configDir: 'apps/storybook/.storybook' })],
+        // Found only while the tests run, it would make Vite load them again halfway.
+        optimizeDeps: { include: ['react-dom'] },
         test: { name: 'stories', browser: chromium() },
       },
     ],

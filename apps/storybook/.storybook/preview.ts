@@ -1,13 +1,16 @@
 import type { Preview } from '@storybook/react-vite'
 import 'paperglass/styles.css'
 import './preview.css'
+import * as exampleForm from '../stories/example-form.tsx'
 import * as sheet from '../stories/sheet.tsx'
 import { allowShownStates, showDevice, type Device } from './stylesheet.ts'
+
+const helpers = { ...sheet, ...exampleForm }
 
 /** Storybook takes the helpers of our stories for a part of the package. Leaves them out of the import it writes. */
 const importOnlyThePackage = (code: string) =>
   code.replace(/^import \{ (.+) \} from 'paperglass';$/m, (_, names: string) =>
-    `import { ${names.split(', ').filter((name) => !(name in sheet)).join(', ')} } from 'paperglass';`)
+    `import { ${names.split(', ').filter((name) => !(name in helpers)).join(', ')} } from 'paperglass';`)
 
 const preview: Preview = {
   globalTypes: {

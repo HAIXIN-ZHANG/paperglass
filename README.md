@@ -14,6 +14,7 @@ Quiet, compact React components for content sites, admin tools and forms. Conten
 - `IconButton` is an action with an icon that everyone knows. It asks for a name, which a screen reader says.
 - `Checkbox` chooses one thing, or several from a list.
 - `TextField` takes one line of text.
+- `Field` gives a control its name, a hint and an error.
 
 ## Use it
 
