@@ -1,0 +1,75 @@
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import * as ButtonStories from './Button.stories'
+
+<Meta of={ButtonStories} />
+
+# Button
+
+Does one thing on this page: saves, sends, opens a dialog.
+
+```tsx
+import { Button } from 'paperglass'
+
+<Button onClick={save}>Save</Button>
+```
+
+<Canvas of={ButtonStories.Playground} />
+<Controls of={ButtonStories.Playground} />
+
+## When to use it
+
+- To do something on the page the reader is on.
+- `primary` for the main action. One area has at most one.
+- `secondary` for an action beside the main one, and `plain` for the least important, such as Cancel.
+
+<Canvas of={ButtonStories.Variants} />
+
+## When not to use it
+
+- To go to another page. That is a link, even when it looks like a button.
+- For a choice that stays on or off. That is a checkbox.
+- With an icon alone. This button expects words.
+
+## Sizes
+
+`md` is 40 px high for a mouse and 44 px for a finger. `lg` is always 44 px and is meant for the first action of a page.
+
+<Canvas of={ButtonStories.Large} />
+
+## With an icon
+
+Put the icon in front of the words, as a child. The words already name the button, so hide the icon from screen readers with `aria-hidden="true"`.
+
+<Canvas of={ButtonStories.WithIcon} />
+
+## States
+
+Hover, pressed and focus come from the browser. This sheet holds them in place. Under a finger there is no hover.
+
+<Canvas of={ButtonStories.AllStates} />
+
+While pressed, the button also shrinks to 98%. It keeps its size when the system asks for less motion.
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Tab | Moves to the button. A disabled button is passed over. |
+| Enter, Space | Presses it. |
+
+## Forms
+
+The button does not send a form unless you ask: its `type` is `button` by default. Set `type="submit"` on the one that sends.
+
+## Props
+
+Every prop of a native `button` works too, and so does `ref`.
+
+<ArgTypes of={ButtonStories} />
+
+## Known limits
+
+- A disabled button cannot take the focus, so a keyboard user cannot find out why it is disabled. Say why in the text beside it, or leave it enabled and explain after the press.
+- The faint edge of a secondary button is decoration. It has less contrast than 3:1, and the words identify the button.
+- There is no loading state and no danger variant yet.
+- Do not put a plain button on `bg.groove`: in the blue light theme its words fall below 4.5:1 under the pointer.

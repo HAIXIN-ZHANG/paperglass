@@ -1,0 +1,11 @@
+node_modules/
+dist/
+styled-system/
+storybook-static/
+.panda/
+*.tgz
+*.tsbuildinfo
+*.log
+.DS_Store
+.env*
+.claude/

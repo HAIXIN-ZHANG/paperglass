@@ -1,0 +1,10 @@
+body,
+.docs-story {
+  background: var(--pg-colors-bg-canvas);
+  color: var(--pg-colors-fg-default);
+  font-family: var(--pg-fonts-ui);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+}

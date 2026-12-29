@@ -1,0 +1,24 @@
+{
+  "name": "paperglass-storybook",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "storybook dev --port 6106 --no-open --disable-telemetry",
+    "build": "storybook build --disable-telemetry",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "paperglass": "0.0.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "11.1.2",
+    "@storybook/addon-docs": "11.1.2",
+    "@storybook/addon-vitest": "11.1.2",
+    "@storybook/react-vite": "11.1.2",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "storybook": "11.1.2"
+  }
+}
