@@ -1,0 +1,92 @@
+import { Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks'
+import exampleForm from './example-form.tsx?raw'
+import * as FieldStories from './Field.stories'
+
+<Meta of={FieldStories} />
+
+# Field
+
+Gives a control its name, a hint and an error.
+
+```tsx
+import { Field, TextField } from 'paperglass'
+
+<Field label="Email" description="We send the receipt here." error={error}>
+  <TextField name="email" type="email" autoComplete="email" />
+</Field>
+```
+
+<Canvas of={FieldStories.Playground} />
+
+## When to use it
+
+- Around every `TextField`.
+- Around a `Checkbox` that may need a message, such as a required one.
+
+## When not to use it
+
+- Around a checkbox that needs no message. The checkbox has its own words.
+- Around several controls. Use a `fieldset` with a `legend`.
+
+## The label
+
+A `TextField` always needs one. A click on it moves the focus to the field.
+
+Around a `Checkbox`, leave it out. The words of the checkbox are its name, and a second one would be read twice.
+
+<Canvas of={FieldStories.AroundACheckbox} />
+
+## The error
+
+Say what is wrong and how to put it right. While there is an error, the field shows it with a sign, the edge is red, and a screen reader hears it with the control. When `error` is empty again, all of that goes. Spaces, `false` and an empty list count as empty.
+
+`Field` does not check anything. Your app decides when something is wrong.
+
+## In a form
+
+Try to send this one empty.
+
+<Canvas of={FieldStories.Form} sourceState="none" />
+
+After a failed submit, move the focus to the first field with an error. A screen reader then says its name, that it is invalid, and the error. Do it when the errors are on the page, as `flushSync` does here. Take an error away when its answer changes.
+
+<Source code={exampleForm} language="tsx" />
+
+## The control
+
+`Field` takes one child: the control, or a component of yours that hands its props on to the control.
+
+```tsx
+function PriceField(props: TextFieldProps) {
+  return <div className="price"><TextField {...props} inputMode="decimal" /> EUR</div>
+}
+
+<Field label="Price"><PriceField name="price" /></Field>
+```
+
+It gives the child an `id`, `aria-describedby` and `aria-invalid`. An `id` of yours stays, and so do the ids that you put in `aria-describedby`.
+
+`required`, `disabled` and `name` belong on the control and not on the field.
+
+## States
+
+<Canvas of={FieldStories.AllStates} />
+
+## Keyboard
+
+The field adds no stop of its own. **Tab** moves to the control.
+
+## Props
+
+Every other prop of a native `div` works too, and so does `ref`. Change a value here and see it in this example.
+
+<Canvas of={FieldStories.Playground} />
+<Controls of={FieldStories.Playground} />
+
+## Known limits
+
+- An error that appears while the focus is somewhere else is not announced, for example one that comes from the server after a while. Move the focus to the field, as above.
+- A component of yours that drops the props it gets leaves the control without a name. `Field` cannot see that.
+- An element around the control, such as a `div`, is an error. Put it in a component of yours.
+- `Field` works in a server component. One mix does not: a client component with a `Field` cannot take a `Checkbox` from a server component, because it gets the finished `label` and not the control. It throws an error that says so. Put both on the same side.
+- There is no mark for a required field. Say it in the label, or say which fields may stay empty.
