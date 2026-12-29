@@ -1,0 +1,71 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import * as TextLinkStories from './TextLink.stories'
+
+<Meta of={TextLinkStories} />
+
+# TextLink
+
+A second way to go, beside a button or under a list.
+
+```tsx
+import { TextLink } from 'paperglass'
+
+<TextLink href="/updates">See all updates</TextLink>
+```
+
+<Canvas of={TextLinkStories.Playground} />
+
+## When to use it
+
+- Beside a button, for the way that fewer people take.
+
+<Canvas of={TextLinkStories.BesideAButton} />
+
+- Under a list, to reach the rest of it. The words line up with the list.
+
+<Canvas of={TextLinkStories.UnderAList} />
+
+## When not to use it
+
+- Inside running text. The style of the article looks after those links, and they need an underline at rest.
+- To do something on the page. That is a `Button`, and `plain` is the quiet one.
+
+## With a router
+
+Pass the link component of your router as `as`. TypeScript then checks the props of that component.
+
+```tsx
+import Link from 'next/link'
+
+<TextLink as={Link} href="/updates">See all updates</TextLink>
+```
+
+The component has to pass `className` and the other props on to its `a`.
+
+## Size
+
+The words are 15 px. The area that answers is higher than they are: 32 px for a mouse and 44 px for a finger.
+
+## States
+
+The underline appears under a mouse only. A pressed link has a ground that reaches 4 px past the words on each side.
+
+<Canvas of={TextLinkStories.AllStates} />
+
+## Keyboard
+
+- **Tab** moves to the link.
+- **Enter** follows it.
+
+## Props
+
+Every prop of a native `a` works too, and so does `ref`. Change a value here and see it in this example.
+
+<Canvas of={TextLinkStories.Playground} />
+<Controls of={TextLinkStories.Playground} />
+
+## Known limits
+
+- At rest only the colour and the place show that it is a link, so keep it apart from other text.
+- The area is as wide as the words. A very short word is narrower than 44 px.
+- Leave at least 8 px between two links side by side, or their grounds touch.
