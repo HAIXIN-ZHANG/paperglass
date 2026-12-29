@@ -15,6 +15,9 @@ Quiet, compact React components for content sites, admin tools and forms. Conten
 - `Checkbox` chooses one thing, or several from a list.
 - `TextField` takes one line of text.
 - `Field` gives a control its name, a hint and an error.
+- `Dialog` holds something to settle before going on. `DialogActions` places its buttons.
+
+They are native elements with their native props and `ref`. All of them render on a server, and only `Dialog` needs code in the browser.
 
 ## Use it
 
