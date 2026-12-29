@@ -10,7 +10,7 @@ const SearchIcon = () => <svg {...line}><circle cx="8.75" cy="8.75" r="5.25" /><
 const meta = {
   title: 'Components/IconButton',
   component: IconButton,
-  args: { label: 'Close', children: <CloseIcon />, onClick: fn() },
+  args: { label: 'Close', children: null, onClick: fn() },
   argTypes: {
     label: { control: 'text' },
     children: { control: false, table: { type: { summary: 'ReactNode' } } },
