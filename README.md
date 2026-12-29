@@ -10,6 +10,7 @@ Quiet, compact React components for content sites, admin tools and forms. Conten
 
 - `Button` does something on the page.
 - `ButtonLink` goes to another page, with the look of a button.
+- `TextLink` is a second way to go, beside a button or under a list.
 
 ## Use it
 

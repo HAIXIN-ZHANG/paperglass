@@ -1,16 +1,8 @@
 import { defineRecipe } from '@pandacss/dev/define'
 import { overlay } from '../overlay.ts'
+import { changeOfColour, focusRing, forcedColors, hover, pointer, pressed } from '../states.ts'
 
-const pointer = '@media (hover: hover) and (pointer: fine)'
 const canMove = '@media (prefers-reduced-motion: no-preference)'
-const forcedColors = '@media (forced-colors: active)'
-
-const hover = '&:hover:not(:active, :disabled)'
-const pressed = '&:active:not(:disabled)'
-
-const changeOfColour = ['color', 'background-color', overlay.name]
-  .map((property) => `${property} token(durations.colour) token(easings.standard)`)
-  .join(', ')
 
 const quietStates = {
   [pointer]: { [hover]: { [overlay.name]: 'token(colors.state.hover)' } },
@@ -56,10 +48,7 @@ export const buttonRecipe = defineRecipe({
       transition: `${changeOfColour}, scale token(durations.press) token(easings.standard)`,
       [pressed]: { scale: '0.98' },
     },
-    '&:focus-visible': {
-      outline: 'token(borderWidths.stroke.focus) solid token(colors.focus.ring)',
-      outlineOffset: '0.5',
-    },
+    '&:focus-visible': focusRing,
     '&:disabled': { cursor: 'default' },
     '& > svg': { flex: 'none', width: 'icon.default', height: 'icon.default' },
     // The system removes grounds and shadows here, so every variant needs an edge of its own.
