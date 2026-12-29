@@ -6,6 +6,9 @@ import { DeleteDraft } from './example-dialog.tsx'
 import { RenameDraft } from './example-dialog-form.tsx'
 import { FourThemes } from './sheet.tsx'
 
+/** Until a dialog has faded in, it does not count as visible, and axe would measure pale colours. */
+const fadeIn = (dialog: HTMLElement) => Promise.allSettled(dialog.getAnimations({ subtree: true }).map(({ finished }) => finished))
+
 const meta = {
   title: 'Components/Dialog',
   component: Dialog,
@@ -20,7 +23,9 @@ const meta = {
   // On its own page a story opens its dialog. On the docs page a dialog would cover the text.
   play: async ({ canvas }) => {
     await userEvent.click(canvas.getAllByRole('button')[0] as HTMLElement)
-    await expect(await screen.findByRole('dialog')).toBeVisible()
+    const dialog = await screen.findByRole('dialog')
+    await expect(dialog).toHaveAttribute('open')
+    await fadeIn(dialog)
   },
 } satisfies Meta<typeof Dialog>
 
@@ -84,6 +89,7 @@ const withError: Drawn = {
     await userEvent.keyboard('{Enter}')
     await expect(name).toHaveFocus()
     await expect(name).toHaveAccessibleDescription('Enter a name.')
+    await fadeIn(screen.getByRole('dialog'))
   },
 }
 export const ErrorInDark: Drawn = { ...withError, globals: { theme: 'dark', accent: 'graphite' } }

@@ -5,7 +5,7 @@ import { defineConfig } from 'vitest/config'
 // Playwright hides scroll bars, and a dialog must not move the page when it takes them away.
 const launchOptions = { ignoreDefaultArgs: ['--hide-scrollbars'] }
 
-const chromium = (contextOptions = {}) => ({ enabled: true, headless: true, screenshotFailures: false, provider: playwright({ launchOptions, contextOptions }), instances: [{ browser: 'chromium' as const }] })
+const chromium = () => ({ enabled: true, headless: true, screenshotFailures: false, provider: playwright({ launchOptions }), instances: [{ browser: 'chromium' as const }] })
 
 // Found only while the tests run, these would make Vite load them again halfway.
 const optimizeDeps = { include: ['react-dom', 'react-dom/server'] }
@@ -22,8 +22,7 @@ export default defineConfig({
         // Every story is opened, and axe looks at it.
         plugins: [storybookTest({ configDir: 'apps/storybook/.storybook' })],
         optimizeDeps,
-        // Without motion, so that axe does not look at a dialog that is still fading in.
-        test: { name: 'stories', browser: chromium({ reducedMotion: 'reduce' }) },
+        test: { name: 'stories', browser: chromium() },
       },
     ],
   },
