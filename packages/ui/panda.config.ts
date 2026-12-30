@@ -6,7 +6,9 @@ import { dialogActionsRecipe, dialogRecipe } from './src/dialog/dialog.recipe.ts
 import { fieldRecipe } from './src/field/field.recipe.ts'
 import { iconButtonRecipe } from './src/icon-button/icon-button.recipe.ts'
 import { overlay } from './src/overlay.ts'
-import { prefix } from './src/prefix.ts'
+import { prefix, turn } from './src/prefix.ts'
+import { selectRecipe } from './src/select/select.recipe.ts'
+import { textAreaRecipe } from './src/text-area/text-area.recipe.ts'
 import { textFieldRecipe } from './src/text-field/text-field.recipe.ts'
 import { textLinkRecipe } from './src/text-link/text-link.recipe.ts'
 import { primitives } from './src/tokens/primitives.ts'
@@ -38,7 +40,8 @@ export default defineConfig({
     tokens: { colors: primitives, spacing, borderWidths, fonts, durations, easings },
     semanticTokens: { colors, sizes, fontSizes, lineHeights, radii, shadows },
     textStyles,
-    recipes: { button: buttonRecipe, textLink: textLinkRecipe, iconButton: iconButtonRecipe, textField: textFieldRecipe, dialogActions: dialogActionsRecipe },
-    slotRecipes: { checkbox: checkboxRecipe, dialog: dialogRecipe, field: fieldRecipe },
+    keyframes: { [turn]: { to: { rotate: '1turn' } } },
+    recipes: { button: buttonRecipe, textLink: textLinkRecipe, iconButton: iconButtonRecipe, textField: textFieldRecipe, textArea: textAreaRecipe, dialogActions: dialogActionsRecipe },
+    slotRecipes: { checkbox: checkboxRecipe, dialog: dialogRecipe, field: fieldRecipe, select: selectRecipe },
   },
 })

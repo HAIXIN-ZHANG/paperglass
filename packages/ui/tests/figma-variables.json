@@ -32,7 +32,8 @@
     "state-pressed": ["#1e325a 9.5%", "#ebf0ff 11%"],
     "state-current": ["#505c70 10%", "#bcc8db 16%", "#245bd2 10%", "#8aaeff 16%"],
     "button-hover": ["#0a1946 8%", "#ffffff 14%"],
-    "button-pressed": ["#0a1946 16%", "#0a1432 14%"]
+    "button-pressed": ["#0a1946 16%", "#0a1432 14%"],
+    "button-danger": ["#b3332b", "#ff9d94"]
   },
   "shadows": {
     "$modes": ["light", "dark"],

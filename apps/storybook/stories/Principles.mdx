@@ -1,0 +1,40 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Foundations/Principles" />
+
+# Principles
+
+What makes a page look like Paperglass. Everything else follows from these five.
+
+1. **Content first, controls second.** One area has at most one solid button.
+2. **Tone makes the layers.** Change the ground first. If that is not enough, add a line. A shadow comes last.
+3. **Compact, but easy to hit.** A button is 40 px for a mouse and 44 px for a finger.
+4. **States are clear, not loud.** A light tint under the pointer, a deeper one when pressed, the accent when chosen. What is chosen also changes in weight or shape, not in colour alone.
+5. **Move only when something changes.** Nothing asks for attention, and only the ring of a loading button goes round. When the system asks for less motion, nothing moves.
+
+## The layers
+
+Tokens → controls → composed parts → your app. Each uses only the ones before it. What belongs to one product stays in that product.
+
+## What is here, and how settled it is
+
+**Stable** means that its props and its look change only with a word in the changelog on what to do. **New** means that it is in its first version and something may still turn out to be missing.
+
+| Component | Layer | Since | State |
+| --- | --- | --- | --- |
+| Button | Control | 0.1 | Stable. `danger` and `loading` are new in 0.2 |
+| ButtonLink | Control | 0.1 | Stable |
+| TextLink | Control | 0.1 | Stable |
+| IconButton | Control | 0.1 | Stable. Its look with `aria-pressed` is new in 0.2 |
+| Checkbox | Control | 0.1 | Stable. `indeterminate` is new in 0.2 |
+| TextField | Control | 0.1 | Stable |
+| TextArea | Control | 0.2 | New |
+| Select | Control | 0.2 | New |
+| Field | Composed | 0.1 | Stable |
+| Dialog | Composed | 0.1 | Stable |
+
+Not here yet: radio buttons, a switch, a menu, tabs, a tooltip, a popover, a table.
+
+## Browsers
+
+The current versions of Chrome, Edge, Safari and Firefox. The tests run in the engines of Chrome and Safari. Firefox is not tested yet.

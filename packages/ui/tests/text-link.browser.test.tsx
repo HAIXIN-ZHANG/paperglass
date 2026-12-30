@@ -2,12 +2,12 @@ import { type ComponentProps, createRef, type ElementType } from 'react'
 import { expect, test, vi } from 'vitest'
 import { userEvent } from 'vitest/browser'
 import { TextLink } from '../src/index.ts'
-import { link, show } from './browser.ts'
+import { link, show, tabToLink } from './browser.ts'
 
 test('Enter follows it, and the ring stands 4 px outside the words', async () => {
   const follow = vi.fn((event: { preventDefault: () => void }) => { event.preventDefault() })
   show(<TextLink href="/updates" onClick={follow}>See all updates</TextLink>)
-  await userEvent.tab()
+  await tabToLink(link('See all updates'))
   expect(document.activeElement).toBe(link('See all updates'))
   const { outlineStyle, outlineWidth, outlineOffset } = getComputedStyle(link('See all updates'))
   expect([outlineStyle, outlineWidth, outlineOffset]).toEqual(['solid', '2px', '2px'])

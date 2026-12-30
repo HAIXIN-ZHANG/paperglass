@@ -3,26 +3,26 @@ import { renderToString } from 'react-dom/server'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { flushSync } from 'react-dom'
 import { expect, test, vi } from 'vitest'
-import { cdp, page, userEvent } from 'vitest/browser'
+import { commands, page, userEvent } from 'vitest/browser'
 import { Button, Checkbox, Dialog, DialogActions, Field, TextField, type DialogProps } from '../src/index.ts'
-import { button, emulate, show } from './browser.ts'
+import { button, emulate, press, show } from './browser.ts'
 
 const dialogs = () => [...document.querySelectorAll('dialog')]
 const focused = () => document.activeElement
-const mouse = (type: 'mousePressed' | 'mouseMoved' | 'mouseReleased', x: number, y: number) => {
+const mouse = (action: 'press' | 'move' | 'release', x: number, y: number) => {
   // The page of a test lies in a frame, and the mouse counts from the corner of the window.
   const frame = window.frameElement?.getBoundingClientRect()
   const scale = frame ? frame.width / window.innerWidth : 1
-  return cdp().send('Input.dispatchMouseEvent', { type, x: (frame?.left ?? 0) + x * scale, y: (frame?.top ?? 0) + y * scale, button: 'left', buttons: type === 'mouseReleased' ? 0 : 1, clickCount: 1 })
+  return commands.mouse(action, (frame?.left ?? 0) + x * scale, (frame?.top ?? 0) + y * scale)
 }
 const middle = (element: Element) => {
   const { left, top, width, height } = element.getBoundingClientRect()
   return [left + width / 2, top + height / 2] as const
 }
 const drag = async (from: readonly [number, number], to: readonly [number, number]) => {
-  await mouse('mousePressed', ...from)
-  await mouse('mouseMoved', ...to)
-  await mouse('mouseReleased', ...to)
+  await mouse('press', ...from)
+  await mouse('move', ...to)
+  await mouse('release', ...to)
 }
 const corner = [4, 4] as const
 
@@ -40,7 +40,7 @@ function Example({ children, onAsk, agree = true, ...props }: Partial<DialogProp
 }
 const openIt = async (example: ReactNode) => {
   show(example)
-  await userEvent.click(button('Open'))
+  await press(button('Open'))
 }
 
 test('the title names it, the focus goes to the cross, and Escape gives the focus back', async () => {
@@ -109,8 +109,8 @@ function Sending({ gone }: { gone?: boolean }) {
 
 test.each([
   ['a press outside', <Button key="keep" autoFocus>Keep it</Button>, () => drag(corner, corner), 1],
-  ['the button with the focus was disabled', <Sending key="off" />, () => userEvent.click(button('Send')), 0],
-  ['the button with the focus was removed', <Sending key="gone" gone />, () => userEvent.click(button('Send')), 0],
+  ['the button with the focus was disabled', <Sending key="off" />, () => press(button('Send')), 0],
+  ['the button with the focus was removed', <Sending key="gone" gone />, () => press(button('Send')), 0],
 ].flatMap(([name, children, before, asked]) => [false, true].map((strict) => [name, strict, children, before, asked] as [string, boolean, ReactNode, () => Promise<void>, number])))('refused after %s, Escape never lets the focus out (StrictMode: %s)', async (_, strict, children, before, asked) => {
   const ask = vi.fn()
   const example = <Example onAsk={ask} agree={false}>{children}</Example>
@@ -360,8 +360,8 @@ test('Escape closes the upper of two, and the page is still until both are gone'
   show(<Example><Example title="Really?" /></Example>)
   const still = () => getComputedStyle(document.body).overflow
   const before = still()
-  await userEvent.click(button('Open'))
-  await userEvent.click(page.elementLocator(dialogs()[0] as Element).getByRole('button', { name: 'Open' }))
+  await press(button('Open'))
+  await press(page.elementLocator(dialogs()[0] as Element).getByRole('button', { name: 'Open' }).element() as HTMLElement)
   expect(dialogs().length).toBe(2)
   await userEvent.keyboard('{Escape}')
   expect(dialogs().length).toBe(1)
@@ -464,7 +464,7 @@ test.each([
     </>
   )
   const wheel = async () => {
-    await cdp().send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 5, y: 5, deltaX: 0, deltaY: 200 })
+    await commands.wheel(5, 5, 200)
     await new Promise((done) => { setTimeout(done, 150) })
     return scrollY
   }
@@ -504,12 +504,12 @@ test.each([
   await page.viewport(width, height)
   root.style.fontSize = text
   try {
-    const press = vi.fn()
+    const chosen = vi.fn()
     await openIt(
       <Example title="Delete this saved draft permanently?">
         <p>You cannot get it back.</p>
         <TextField aria-label="Reason" />
-        <DialogActions><Button autoFocus onClick={() => { press('keep') }}>Keep it</Button><Button onClick={() => { press('delete') }}>Delete</Button></DialogActions>
+        <DialogActions><Button autoFocus onClick={() => { chosen('keep') }}>Keep it</Button><Button onClick={() => { chosen('delete') }}>Delete</Button></DialogActions>
       </Example>,
     )
     const panel = dialogs()[0]?.firstElementChild as HTMLElement
@@ -526,7 +526,8 @@ test.each([
     expect(await reached()).toEqual([true, true])
     expect(position).toContain(getComputedStyle(panel.firstElementChild as Element).position)
     await drag(middle(button('Keep it')), middle(button('Keep it')))
-    expect(press.mock.calls).toEqual([['keep']])
+    expect(chosen.mock.calls).toEqual([['keep']])
+    button('Keep it').focus()
 
     const visit = async (shift: boolean) => {
       const names = []
@@ -538,12 +539,15 @@ test.each([
       }
       return names
     }
-    expect(new Set([...await visit(true), ...await visit(false)])).toEqual(new Set(['Reason', 'Close', 'Keep it', 'Delete']))
+    const back = await visit(true)
+    // Where Tab goes on from the end of the page differs by browser, so the way forward begins inside.
+    button('Close').focus()
+    expect(new Set([...back, ...await visit(false)])).toEqual(new Set(['Reason', 'Close', 'Keep it', 'Delete']))
 
     panel.scrollTop = panel.scrollHeight
     await frame()
     await drag(middle(button('Delete')), middle(button('Delete')))
-    expect(press.mock.calls.at(-1)).toEqual(['delete'])
+    expect(chosen.mock.calls.at(-1)).toEqual(['delete'])
   } finally {
     root.style.fontSize = ''
     await page.viewport(oldWidth, oldHeight)
@@ -555,7 +559,7 @@ test('it moves for 320 ms, and not at all with reduced motion', async () => {
   await openIt(<Example />)
   expect(moving()).toEqual([320, 320])
   await userEvent.keyboard('{Escape}')
-  await emulate({ 'prefers-reduced-motion': 'reduce' })
+  await emulate({ reducedMotion: 'reduce' })
   await userEvent.click(button('Open'))
   expect(moving()).toEqual([])
 })

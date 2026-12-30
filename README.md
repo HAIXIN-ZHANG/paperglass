@@ -11,13 +11,14 @@ Quiet, compact React components for content sites, admin tools and forms. Conten
 - `Button` does something on the page.
 - `ButtonLink` goes to another page, with the look of a button.
 - `TextLink` is a second way to go, beside a button or under a list.
-- `IconButton` is an action with an icon that everyone knows. It asks for a name, which a screen reader says.
+- `IconButton` is an action with an icon that everyone knows. It asks for a name, which a screen reader says, and it can stay on.
 - `Checkbox` chooses one thing, or several from a list.
-- `TextField` takes one line of text.
+- `TextField` takes one line of text, and `TextArea` more than one.
+- `Select` chooses one from a list that opens.
 - `Field` gives a control its name, a hint and an error.
 - `Dialog` holds something to settle before going on. `DialogActions` places its buttons.
 
-They are native elements with their native props and `ref`. All of them render on a server, and only `Dialog` needs code in the browser.
+They are native elements with their native props and `ref`. All of them render on a server. Only `Dialog`, and a `Checkbox` with `indeterminate`, need code in the browser.
 
 ## Use it
 
@@ -42,6 +43,13 @@ All styles are in one cascade layer, `paperglass`, so the styles of your app win
 @layer theme, base, paperglass, components, utilities;
 ```
 
+A reset that is **not** in a layer wins too, and a rule such as `* { padding: 0 }` then takes the padding out of the buttons. Put it in a layer that comes first:
+
+```css
+@layer reset, paperglass;
+@layer reset { * { margin: 0; padding: 0; } }
+```
+
 ### With Panda CSS 2
 
 ```ts
@@ -63,6 +71,24 @@ Set these attributes on `<html>`:
 | `data-theme` | `dark`. Light is the default. |
 | `data-accent` | `blue`. Graphite is the default. |
 | `data-corners` | `small`, `large` |
+
+The library styles its components and not your page. Give the page its ground and its words, and tell the browser about the dark, or its scroll bars stay light:
+
+```css
+body { background: var(--pg-colors-bg-canvas); color: var(--pg-colors-fg-default); }
+[data-theme='dark'] { color-scheme: dark; }
+```
+
+To follow the system, set the attribute before the page is drawn, with a script in the `<head>`:
+
+```html
+<script>
+  const dark = matchMedia('(prefers-color-scheme: dark)')
+  const follow = () => { document.documentElement.dataset.theme = dark.matches ? 'dark' : 'light' }
+  follow()
+  dark.addEventListener('change', follow)
+</script>
+```
 
 Any other accent takes one role and two values. Links, the focus ring and chosen rows follow it.
 

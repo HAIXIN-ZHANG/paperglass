@@ -44,6 +44,14 @@ When your app holds the value, set it again in `onCheckedChange`.
 <Checkbox checked={done} onCheckedChange={setDone}>I have done this step</Checkbox>
 ```
 
+## A box for a whole list
+
+Set `indeterminate` while only some of the list are chosen. The box draws a dash, and a screen reader says that it is mixed. A press on it calls `onCheckedChange` with `true` when `checked` is `false`, so it chooses all.
+
+<Canvas of={CheckboxStories.Mixed} />
+
+It changes the look only. A form sends `checked`.
+
 ## A required box
 
 Put it in a `Field`, which shows the message and turns the edge red. The edge is red until the box is checked.
@@ -74,7 +82,7 @@ Every prop of a native `input` works too, and so does `ref`. They go to the `inp
 
 ## Known limits
 
-- There is no mixed state yet, for a box that stands for a list of which only some are chosen.
+- HTML has no word for the mixed state, so on a page from a server the dash comes once React runs.
 - The box always has words. For a box alone, as in a row of a table, there is nothing yet.
 - A link inside the words follows the link and does not change the box, as with every `label`.
 - In a high contrast mode a required box that was left empty has no red edge. The message in the `Field` says it.

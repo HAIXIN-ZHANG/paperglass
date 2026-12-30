@@ -1,0 +1,54 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import * as TextAreaStories from './TextArea.stories'
+
+<Meta of={TextAreaStories} />
+
+# TextArea
+
+More than one line of text.
+
+```tsx
+import { Field, TextArea } from 'paperglass'
+
+<Field label="What happened?" description="Two or three sentences are enough.">
+  <TextArea name="message" />
+</Field>
+```
+
+<Canvas of={TextAreaStories.Playground} />
+
+## When to use it
+
+- For an answer in sentences, such as a message or a reason.
+- Inside a `Field`, which gives it a name, a hint and an error.
+
+## When not to use it
+
+- For a short answer. That is a `TextField`.
+- For text with headings or pictures. That needs an editor.
+
+## Size
+
+It is three lines high. Set `rows` to the length of the answer you hope for: people take it as a hint. The reader can pull it higher, but not wider. It is as wide as its place, and the text is 16 px, so a phone does not zoom in.
+
+## States
+
+<Canvas of={TextAreaStories.AllStates} />
+
+## Keyboard
+
+- **Tab** moves to the area, also to a read-only one. A disabled one is passed over.
+- **Enter** begins a new line and does not send the form.
+
+## Props
+
+Every prop of a native `textarea` works too, and so does `ref`. Change a value here and see it in this example.
+
+<Canvas of={TextAreaStories.Playground} />
+<Controls of={TextAreaStories.Playground} />
+
+## Known limits
+
+- It does not grow with the text. Longer text scrolls inside.
+- It does not count the characters.
+- The corner to pull is that of the browser. A phone has none.

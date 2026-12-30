@@ -4,7 +4,7 @@ import { hydrateRoot } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
 import { expect, test, vi } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
-import { Checkbox, Field, TextField } from '../src/index.ts'
+import { Checkbox, Field, Select, TextArea, TextField } from '../src/index.ts'
 import { failure, show } from './browser.ts'
 
 const email = page.getByRole('textbox', { name: 'Email' })
@@ -107,6 +107,16 @@ test('it reaches a control inside a component of the app, which can add a descri
   const weight = page.getByRole('spinbutton', { name: 'Weight' })
   await expect.element(weight).toHaveAccessibleDescription('Enter a weight. In kg.')
   expect(weight.element().getAttribute('aria-invalid')).toBe('true')
+})
+
+test.each([
+  ['a text area', <TextArea key="it" />, 'textbox'],
+  ['a select', <Select key="it"><option>Mail</option></Select>, 'combobox'],
+] as const)('it names %s and shows its error', async (_, control, role) => {
+  show(<Field label="Reason" error="Give a reason.">{control}</Field>)
+  const found = page.getByRole(role, { name: 'Reason' })
+  await expect.element(found).toHaveAccessibleDescription('Give a reason.')
+  expect(found.element().getAttribute('aria-invalid')).toBe('true')
 })
 
 test.each([

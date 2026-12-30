@@ -75,7 +75,27 @@ test('className and style go to the label, and the rest to the box', () => {
 test('the system draws the box when it replaces the colours', async () => {
   show(<Checkbox defaultChecked>News</Checkbox>)
   expect(getComputedStyle(box('News')).appearance).toBe('none')
-  await emulate({ 'forced-colors': 'active' })
+  await emulate({ forcedColors: 'active' })
   expect(getComputedStyle(box('News')).appearance).toBe('auto')
   expect(getComputedStyle(box('News'), '::before').display).toBe('none')
+})
+
+test('a mixed box draws a dash, and the app decides when it ends', async () => {
+  const Folders = () => {
+    const [chosen, setChosen] = useState(1)
+    return <Checkbox checked={chosen === 2} indeterminate={chosen === 1} onCheckedChange={(all) => { setChosen(all ? 2 : 0) }}>All folders</Checkbox>
+  }
+  const ref = createRef<HTMLInputElement>()
+  show(<><Folders /><Checkbox ref={ref} indeterminate>Fixed</Checkbox><Checkbox defaultChecked>Off</Checkbox></>)
+  const drawn = (name: string) => getComputedStyle(box(name), '::before').clipPath
+  expect([box('All folders').indeterminate, box('All folders').checked]).toEqual([true, false])
+  expect(ref.current).toBe(box('Fixed'))
+  expect(drawn('Fixed')).toBe(drawn('All folders'))
+  expect(drawn('Fixed')).not.toBe(drawn('Off'))
+  await userEvent.click(box('All folders'))
+  expect([box('All folders').indeterminate, box('All folders').checked]).toEqual([false, true])
+  await userEvent.click(box('Fixed'))
+  expect(box('Fixed').indeterminate).toBe(true)
+  show(<Checkbox>Fixed</Checkbox>)
+  expect(box('Fixed').indeterminate).toBe(false)
 })

@@ -40,6 +40,12 @@ The library brings no icons. Pass an `svg` that draws with `currentColor`: it ta
 
 36 px for a mouse and 44 px for a finger. The corners follow the theme.
 
+## One that stays on
+
+For an action that is on or off, such as a pin, set `aria-pressed`. The ground stays and the icon takes the accent. Pass a filled icon too while it is on, so that it does not rest on colour. Keep the `label` the same: a screen reader says that it is pressed.
+
+<Canvas of={IconButtonStories.StaysOn} />
+
 ## States
 
 <Canvas of={IconButtonStories.AllStates} />
@@ -62,5 +68,4 @@ Every prop of a native `button` works too, and so does `ref`. Change a value her
 
 - The label is not visible, so a person who does not know the icon gets no help. There is no tooltip yet.
 - TypeScript asks for a label but cannot tell an empty one from a good one.
-- It has no look for an action that stays on, such as a pinned item.
 - A disabled button cannot take the focus, so a keyboard user cannot find out why it is disabled.

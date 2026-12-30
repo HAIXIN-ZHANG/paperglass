@@ -15,7 +15,7 @@ export interface FieldProps extends Omit<ComponentProps<'div'>, 'children'> {
    * yourself: `error={hasError ? <Message /> : null}`.
    */
   error?: ReactNode
-  /** One `TextField` or `Checkbox`, or a component of your own that hands its props on to one. */
+  /** One `TextField`, `TextArea`, `Select` or `Checkbox`, or a component of your own that hands its props on to one. */
   children: ReactElement<ControlProps>
 }
 

@@ -38,7 +38,7 @@ jobs:
       - name: A change of the package says what changed
         if: github.event_name == 'pull_request' && steps.kind.outputs.release != 'true'
         run: npx changeset status --since=origin/main
-      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npx playwright install --with-deps --only-shell chromium webkit
       - run: npm run check
       - run: npm run try -w paperglass
       - run: npm run build:storybook

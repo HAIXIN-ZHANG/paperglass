@@ -4,8 +4,13 @@ import { overlay } from './overlay.ts'
 export const pointer = '@media (hover: hover) and (pointer: fine)'
 export const forcedColors = '@media (forced-colors: active)'
 
-export const hover = '&:hover:not(:active, :disabled)'
-export const pressed = '&:active:not(:disabled)'
+/** `aria-disabled` keeps the focus on a button that cannot be used now, so a keyboard finds it. A button that loads has it too. */
+const off = ':disabled, [aria-disabled="true"]'
+export const hover = `&:hover:not(:active, ${off})`
+export const pressed = `&:active:not(${off})`
+
+/** A button that loads cannot be used either, but it keeps its colours. */
+export const disabled = '&:is(:disabled, [aria-disabled="true"]:not([data-loading]))'
 
 /**
  * A `display` of our own would show an element that has `hidden`, so every recipe that sets one adds this.

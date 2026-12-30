@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Checkbox, Field, TextField } from 'paperglass'
+import { Checkbox, Field, Select, TextArea, TextField } from 'paperglass'
 import { expect, fn, userEvent, within } from 'storybook/test'
 import { ExampleForm } from './example-form.tsx'
 import { FourThemes } from './sheet.tsx'
@@ -107,10 +107,12 @@ const Kinds = () => (
     <Field label="Email" description="We send the receipt here." error="Enter an address with an @ sign."><TextField defaultValue="jo.example.com" /></Field>
     <Field label="Team" description="Set by your team."><TextField disabled defaultValue="Design" /></Field>
     <Field error="Accept the terms to go on."><Checkbox>I accept the terms</Checkbox></Field>
+    <Field label="What happened?" description="Two lines are enough."><TextArea defaultValue="One of the cups was broken." /></Field>
+    <Field label="Country" error="Choose a country."><Select><option value="">Choose one</option><option value="au">Australia</option></Select></Field>
   </div>
 )
 
-/** With a hint, with an error, disabled, and around a checkbox. */
+/** With a hint, with an error, disabled, around a checkbox, a text area and a select. */
 export const AllStates: Drawn = { render: () => <Kinds /> }
 
 /** The four themes at once. */

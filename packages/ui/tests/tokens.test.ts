@@ -62,10 +62,12 @@ describe.each(themes)('contrast in $name', (theme) => {
   const at = (name: string) => colour(name, theme)
   const over = (name: string, ...tints: string[]) => layer(at(name), ...tints.map(at))
 
-  test('primary button, along its whole sheen', () => {
+  test('solid buttons, along its whole sheen', () => {
     for (const tint of [[], ['button.hover'], ['button.pressed']]) {
       for (const sheen of ['white.8', 'white.0']) {
-        expect(contrast(at('fg.onAccent'), over('accent.default', ...tint, sheen)), [...tint, sheen].join()).toBeGreaterThanOrEqual(text)
+        for (const ground of ['accent.default', 'button.danger']) {
+          expect(contrast(at('fg.onAccent'), over(ground, ...tint, sheen)), [ground, ...tint, sheen].join()).toBeGreaterThanOrEqual(text)
+        }
       }
     }
   })
@@ -76,6 +78,14 @@ describe.each(themes)('contrast in $name', (theme) => {
       expect(contrast(at('fg.link'), over(ground)), ground).toBeGreaterThanOrEqual(text)
       expect(contrast(at('fg.link'), over(ground, 'state.hover')), `${ground}, hover`).toBeGreaterThanOrEqual(text)
       expect(contrast(at('fg.default'), over(ground, 'state.pressed')), `${ground}, pressed`).toBeGreaterThanOrEqual(text)
+    }
+  })
+
+  test('icon button that stays on', () => {
+    for (const ground of ['bg.canvas', 'bg.surface', 'bg.subtle']) {
+      for (const tint of [[], ['state.hover'], ['state.pressed']]) {
+        expect(contrast(at('fg.link'), over(ground, 'state.current', ...tint)), [ground, ...tint].join()).toBeGreaterThanOrEqual(edge)
+      }
     }
   })
 

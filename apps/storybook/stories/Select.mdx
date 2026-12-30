@@ -1,0 +1,67 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import * as SelectStories from './Select.stories'
+
+<Meta of={SelectStories} />
+
+# Select
+
+Chooses one from a list that opens.
+
+```tsx
+import { Field, Select } from 'paperglass'
+
+<Field label="Country">
+  <Select name="country" defaultValue="au">
+    <option value="au">Australia</option>
+    <option value="nz">New Zealand</option>
+  </Select>
+</Field>
+```
+
+<Canvas of={SelectStories.Playground} />
+
+## When to use it
+
+- For one choice from about five or more that the reader knows, such as a country.
+- Inside a `Field`, which gives it a name, a hint and an error.
+
+## When not to use it
+
+- For two or three choices. Show them.
+- To go to another page, or to start something. That is a menu, and there is none yet.
+- For a list so long that the reader has to search in it.
+
+## When nothing is chosen yet
+
+Without a first value the browser takes the first choice, and nobody notices. If the reader has to decide, begin with one that has an empty value, such as "Choose one", and set `required`.
+
+<Canvas of={SelectStories.InAField} />
+
+## The list
+
+The choices are native `option` elements, and an `optgroup` with a `label` puts some together. The browser draws the list, and a phone shows its own.
+
+<Canvas of={SelectStories.Groups} />
+
+## States
+
+<Canvas of={SelectStories.AllStates} />
+
+## Keyboard
+
+- **Tab** moves to the select. A disabled one is passed over.
+- The **arrow keys** change the choice or open the list, which differs by system.
+- A **letter** goes to the next choice that begins with it.
+
+## Props
+
+Every prop of a native `select` works too, apart from `multiple` and `size`, and so does `ref`. They go to the `select`, and only `className`, `style` and `hidden` go to the `span` around it. Change a value here and see it in this example.
+
+<Canvas of={SelectStories.Playground} />
+<Controls of={SelectStories.Playground} />
+
+## Known limits
+
+- The list itself looks different in each browser, and its choices are words only.
+- The first choice looks like an answer, also when it says "Choose one".
+- There is no list for several choices. Use a `Checkbox` for each.

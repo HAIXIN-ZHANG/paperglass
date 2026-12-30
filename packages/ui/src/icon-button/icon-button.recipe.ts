@@ -1,6 +1,6 @@
 import { defineRecipe } from '@pandacss/dev/define'
 import { overlay } from '../overlay.ts'
-import { changeOfColour, focusRing, forcedColors, quietStates, whenHidden } from '../states.ts'
+import { changeOfColour, disabled, focusRing, forcedColors, pressed, quietStates, whenHidden } from '../states.ts'
 
 export const iconButtonRecipe = defineRecipe({
   className: 'icon-button',
@@ -29,12 +29,15 @@ export const iconButtonRecipe = defineRecipe({
     transition: changeOfColour,
     ...quietStates,
     '&:focus-visible': focusRing,
-    '&:disabled': { color: 'fg.disabled', cursor: 'default' },
+    // Something stays on. The tint of a pointer or a press is laid over this ground.
+    '&[aria-pressed="true"]': { color: 'fg.link', backgroundColor: 'state.current', [pressed]: { color: 'fg.link' } },
+    [disabled]: { color: 'fg.disabled', cursor: 'default', '&[aria-pressed="true"]': { backgroundColor: 'bg.disabled' } },
     '& > svg': { flex: 'none', width: 'icon.default', height: 'icon.default' },
     // The system removes grounds here, so the button needs an edge of its own.
     [forcedColors]: {
       border: 'token(borderWidths.stroke.subtle) solid ButtonText',
-      '&:disabled': { color: 'GrayText', borderColor: 'GrayText' },
+      '&[aria-pressed="true"]': { color: 'HighlightText', backgroundColor: 'Highlight', borderColor: 'Highlight', [pressed]: { color: 'HighlightText' } },
+      [disabled]: { color: 'GrayText', borderColor: 'GrayText', '&[aria-pressed="true"]': { backgroundColor: 'ButtonFace' } },
     },
   },
 })

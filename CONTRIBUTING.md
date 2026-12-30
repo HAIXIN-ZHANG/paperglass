@@ -4,9 +4,9 @@ Needs Node 24.11 or later.
 
 ```bash
 npm install
-npx playwright install --only-shell chromium
+npx playwright install --only-shell chromium webkit
 npm run storybook   # http://localhost:6106
-npm run check       # build, lint, types and tests
+npm run check       # build, lint, types and tests, in the engines of Chrome and Safari
 npm run try         # installs the packed package in an empty app
 ```
 
@@ -15,6 +15,8 @@ npm run try         # installs the packed package in an empty app
 | `packages/ui` | The package: tokens, components and their tests |
 | `apps/storybook` | The documentation. Every story is also a test, and axe checks it |
 | `docs/decisions` | Why things are the way they are |
+
+[AGENTS.md](AGENTS.md) has the rules for the code, when a component is done, and what a review looks at.
 
 Storybook reads components from the source and styles from the build. After a change to a token or a recipe, run `npm run build`.
 
@@ -43,17 +45,8 @@ Only the pull request that the workflow opened may change the version. It needs 
 
 A version on npm cannot be replaced. When one is broken, run `npm deprecate paperglass@<version> "<what is wrong>"` and release a patch.
 
-No token for npm is stored on GitHub. npm trusts `release.yml` of this repository, and only to stage a version.
+No token for npm is stored on GitHub. npm trusts `release.yml` of this repository in the environment `npm`, and only to stage a version. On GitHub, under Settings → Environments, that environment allows the branch `main` and nothing else. On npm, **Publishing access** asks for two-factor authentication and allows no tokens.
 
-## The first release
+## A new name on npm
 
-npm can only trust a workflow for a package that exists. So a person makes the name exist, once, before the first release is merged. This needs an account on npm with two-factor authentication, Node 22.14 and npm 11.15 or later.
-
-1. **On GitHub**, under Settings → Environments, make the environment `npm`. Under **Deployment branches and tags** choose **Selected branches and tags** and add the branch `main`, and no tag. When it is missing, GitHub makes one without any protection.
-2. **Stage a placeholder** from an empty folder outside this repository, after `npm login`. Its `package.json` has the name `paperglass`, the version `0.0.0-placeholder` and the same `repository` as `packages/ui/package.json`. Run `npx npm@11.21.3 stage publish --access public --tag placeholder`. npm then shows a version `0.0.0-stage` of its own, without any content.
-3. **Leave the placeholder where it is.** Do not approve it, or it is public for good. Do not reject it either: another project lost the name and the settings that way.
-4. **On npm**, in the settings of the package under **Trusted Publisher**, choose GitHub Actions with the user `HAIXIN-ZHANG`, the repository `paperglass`, the workflow `release.yml` and the environment `npm`. Leave **Allow npm publish** and **Allow npm dist-tag** off. This ends after 2 days unless a version has been published by then, so do the rest on the same day.
-5. **Release** as above, up to the approval.
-6. When that version is public, reject the placeholder, and under **Publishing access** choose **Require two-factor authentication and disallow tokens**.
-
-npm says that a package made by staging [can be given a trusted publisher](https://github.blog/changelog/2026-10-02-npm-staged-publishing-now-supports-creating-new-packages/), and that a new one [ends after 2 days](https://docs.npmjs.com/trusted-publishers). That the placeholder has to stay is [what another project found](https://github.com/inferal-oss/semblance/issues/702), and not in the documentation.
+npm trusts a workflow only for a package that exists. For another package, a person first [stages a version without content](https://github.blog/changelog/2026-10-02-npm-staged-publishing-now-supports-creating-new-packages/), names this repository, the workflow `release.yml` and the environment `npm` under **Trusted Publisher**, and releases within [2 days](https://docs.npmjs.com/trusted-publishers). Then they reject the empty version. How it went for this package is in the history of this file.
