@@ -48,12 +48,18 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # The plan is made from main before the merge.
+          fetch-depth: 0
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
           # What goes to npm is never built from a cache.
           package-manager-cache: false
       - run: npm ci
+      - name: The version is what the changesets ask for
+        run: node packages/ui/scripts/release.ts planned "$VERSION"
+        env:
+          VERSION: ${{ needs.release.outputs.version }}
       - run: npx playwright install --with-deps --only-shell chromium
       - run: npm run check
       - run: npm run try -w paperglass -- "$RUNNER_TEMP/packed"

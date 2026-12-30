@@ -1,11 +1,11 @@
 import { execFileSync } from 'node:child_process'
-import { appendFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { appendFileSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createServer, type Server } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterAll, afterEach, beforeAll, beforeEach, expect, test } from 'vitest'
-import { packed, pullRequest, push, type Pull } from '../scripts/release.ts'
+import { packed, planned, pullRequest, push, type Pull } from '../scripts/release.ts'
 
 // A repository with the files that a release touches, and an API that knows one pull request. GitHub itself is not asked.
 let folder: string
@@ -35,11 +35,13 @@ const versions = (version: string, more: object = {}) => {
 }
 const entry = (version: string) => `# paperglass\n\n## ${version}\n\n### Minor Changes\n\n- x\n`
 
+const changeset = (file: string, bump?: 'major' | 'minor' | 'patch') => { write(`.changeset/${file}.md`, bump ? `---\n"paperglass": ${bump}\n---\n\nx\n` : '---\n---\n') }
+
 /** What the bot commits: the versions, the changelog and no changeset any more. */
 const release = (version = '0.2.0', title = version) => {
   versions(version)
   write(changelog, `${entry(title)}\n## 0.1.0\n\n- first\n`)
-  rmSync(join(folder, '.changeset/one.md'))
+  for (const file of readdirSync(join(folder, '.changeset'))) if (file.endsWith('.md')) rmSync(join(folder, '.changeset', file))
 }
 
 const bot = { login: 'github-actions[bot]', type: 'Bot' }
@@ -56,6 +58,8 @@ beforeAll(async () => {
   server = createServer((request, response) => {
     asked.push(request.url ?? '')
     response.setHeader('content-type', 'application/json')
+    // Git and Changesets hold this process up, and an idle connection would be gone by then.
+    response.setHeader('connection', 'close')
     response.end(JSON.stringify(emptyAnswers-- > 0 ? [] : pulls))
   })
   await new Promise<void>((done) => { server.listen(0, '127.0.0.1', done) })
@@ -68,10 +72,11 @@ beforeEach(() => {
   asked = []
   emptyAnswers = 0
   git('init', '-qb', 'main')
+  write('package.json', { name: 'workspace', private: true, workspaces: ['packages/*', 'apps/*'] })
   versions('0.1.0')
   write(changelog, entry('0.1.0'))
-  write('.changeset/config.json', {})
-  write('.changeset/one.md', '---\n"paperglass": minor\n---\n\nx\n')
+  write('.changeset/config.json', { baseBranch: 'main' })
+  changeset('one', 'minor')
   write('packages/ui/src/button.tsx', 'export {}')
   commit()
 })
@@ -173,6 +178,55 @@ test('nor when main has gone on without it', () => {
   commit()
   git('merge', '-q', '--no-ff', '-m', 'Merge', 'change')
   expect(pullRequest({ cwd: folder, env: env({ pull_request: pull({ merged_at: null }) }) })).toBe(true)
+})
+
+type Bump = 'major' | 'minor' | 'patch' | undefined
+test.each<[string, Bump[], string]>([
+  ['a patch', ['patch'], '0.1.1'],
+  ['a patch, a minor one, another patch and an empty one', ['patch', 'minor', 'patch', undefined], '0.2.0'],
+  ['two patches and an empty one', ['patch', undefined, 'patch'], '0.1.1'],
+  ['a major one among others', ['minor', 'major', undefined], '1.0.0'],
+])('%s make the version that Changesets says', (_, bumps, version) => {
+  rmSync(join(folder, '.changeset/one.md'))
+  bumps.forEach((bump, i) => { changeset(`x${i}`, bump) })
+  commit()
+  expect(opened(() => { release(version) })).toBe(true)
+})
+
+test('a minor changeset and an empty one make 0.1.0 the first release', () => {
+  rmSync(join(folder, changelog))
+  versions('0.0.0')
+  changeset('empty')
+  commit()
+  expect(opened(() => { release('0.1.0') })).toBe(true)
+})
+
+const unplanned: [string, () => void, string][] = [
+  ['a major version for a minor changeset', () => { release('1.0.0') }, '1.0.0, and the changesets make it 0.2.0'],
+  ['a patch for a minor changeset', () => { release('0.1.1') }, '0.1.1, and the changesets make it 0.2.0'],
+  ['a version that is one too far', () => { release('0.3.0') }, '0.3.0, and the changesets make it 0.2.0'],
+  ['the right version and all changesets left', () => { release(); changeset('one', 'minor'); changeset('two', 'patch'); changeset('empty') }, 'empty, one, two'],
+  ['the right version and one changeset left', () => { release(); changeset('two', 'patch') }, 'two'],
+  ['the right version and an empty changeset left', () => { release(); changeset('empty') }, 'empty'],
+]
+const withThree = () => { changeset('two', 'patch'); changeset('empty'); commit() }
+test.each(unplanned)('a release with %s fails', (_, change, message) => {
+  withThree()
+  expect(() => opened(change)).toThrow(message)
+})
+
+// The same again for the push, which `release.yml` asks about before it packs.
+const pushed = async (change: () => void, how?: Merge) => {
+  const version = await merged(change, how) ?? ''
+  planned({ cwd: folder, env: { GITHUB_EVENT_PATH: join(folder, '../event.json') } }, version)
+  return version
+}
+test.each<Merge>(['merge', 'squash', 'rebase'])('what is merged is what the changesets ask for (%s)', async (how) => {
+  withThree()
+  expect(await pushed(release, how)).toBe('0.2.0')
+})
+test('nothing is packed after a release that they do not ask for', async () => {
+  await expect(pushed(() => { release('1.0.0') })).rejects.toThrow('the changesets make it 0.2.0')
 })
 
 const source = () => { write('packages/ui/src/button.tsx', 'export const x = 1') }

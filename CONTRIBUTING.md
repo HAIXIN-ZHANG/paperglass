@@ -39,7 +39,7 @@ A pull request that touches the package without one fails. When an app cannot no
 
 Finish one release before you merge the next.
 
-Only the pull request that the workflow opened may change the version. It needs no changeset, and it fails when it brings anything along but versions, the changelog and the changesets it used up. To change something, merge that into `main` first. After any other change of the version, **Release** fails and sends nothing.
+Only the pull request that the workflow opened may change the version. It needs no changeset, and it fails when it brings anything along but versions, the changelog and the changesets it used up. It also fails when the version is not the one the changesets ask for, or when it leaves one of them behind. To change something, merge that into `main` first. After any other change of the version, **Release** fails and sends nothing.
 
 A version on npm cannot be replaced. When one is broken, run `npm deprecate paperglass@<version> "<what is wrong>"` and release a patch.
 
