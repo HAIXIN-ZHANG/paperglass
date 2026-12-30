@@ -3,13 +3,22 @@
   "version": "0.0.0",
   "description": "Quiet, compact React components. Content is the paper, controls are the glass.",
   "license": "MIT",
+  "homepage": "https://haixin-zhang.github.io/paperglass/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HAIXIN-ZHANG/paperglass.git",
+    "directory": "packages/ui"
+  },
+  "bugs": "https://github.com/HAIXIN-ZHANG/paperglass/issues",
+  "keywords": ["react", "components", "ui", "design-system", "accessible", "panda-css"],
   "type": "module",
   "sideEffects": [
     "**/*.css"
   ],
   "files": [
     "dist",
-    "styled-system"
+    "styled-system",
+    "CHANGELOG.md"
   ],
   "exports": {
     ".": {
@@ -61,7 +70,9 @@
   "scripts": {
     "codegen": "panda codegen --clean",
     "build": "npm run codegen && tsdown && panda lib --files './**/*.js' --max-warnings 0 && node scripts/build-css.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prepack": "cp ../../README.md ../../LICENSE .",
+    "try": "node scripts/try-package.ts"
   },
   "peerDependencies": {
     "@pandacss/dev": "^2.0.0",

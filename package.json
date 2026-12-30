@@ -12,9 +12,12 @@
     "lint": "eslint . --max-warnings 0",
     "typecheck": "npm run typecheck --workspaces",
     "test": "vitest run",
+    "try": "npm run build && npm run try -w paperglass",
+    "version-packages": "changeset version && npm install --package-lock-only",
     "check": "npm run build && npm run lint && npm run typecheck && npm run test"
   },
   "devDependencies": {
+    "@changesets/cli": "3.2.0",
     "@eslint/js": "10.0.1",
     "@types/node": "24.19.5",
     "@vitest/browser-playwright": "5.1.2",

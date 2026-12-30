@@ -1,0 +1,39 @@
+name: Version
+
+# Keeps one draft pull request with the next version and its changelog.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: version
+
+jobs:
+  pull-request:
+    name: Prepare the next release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        if: hashFiles('.changeset/*.md') != ''
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - if: hashFiles('.changeset/*.md') != ''
+        run: npm ci --ignore-scripts
+      - if: hashFiles('.changeset/*.md') != ''
+        uses: changesets/action/version@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
+        with:
+          script: npm run version-packages
+          commit-message: Release
+          pr-title: Release
+          pr-draft: always
