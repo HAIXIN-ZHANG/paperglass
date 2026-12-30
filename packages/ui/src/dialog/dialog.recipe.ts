@@ -1,4 +1,5 @@
 import { defineRecipe, defineSlotRecipe } from '@pandacss/dev/define'
+import { prefix } from '../prefix.ts'
 import { forcedColors, whenHidden } from '../states.ts'
 
 const canMove = '@media (prefers-reduced-motion: no-preference)'
@@ -16,7 +17,9 @@ export const dialogRecipe = defineSlotRecipe({
       boxSizing: 'border-box',
       width: 'window.dialog',
       maxWidth: `calc(100% - ${margins})`,
-      maxHeight: `calc(100dvh - ${margins})`,
+      // `stay-in-sight.ts` says how much a keyboard on the screen leaves.
+      maxHeight: `calc(var(--${prefix}-dialog-room, 100dvh) - ${margins})`,
+      '&:modal': { insetBlock: `var(--${prefix}-dialog-above, 0px) var(--${prefix}-dialog-below, 0px)` },
       margin: 'auto',
       padding: '0',
       border: '0',

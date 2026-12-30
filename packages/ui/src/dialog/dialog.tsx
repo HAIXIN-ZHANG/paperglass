@@ -5,6 +5,7 @@ import { cx } from '../../styled-system/css/cx.js'
 import { dialog } from '../../styled-system/recipes/dialog.js'
 import { IconButton } from '../icon-button/icon-button.tsx'
 import { showModal } from './show-modal.ts'
+import { stayInSight } from './stay-in-sight.ts'
 
 export interface DialogProps extends Omit<ComponentProps<'dialog'>, 'title' | 'onCancel' | 'onClose'> {
   /** Whether it is on the page. Your app holds it. */
@@ -68,7 +69,11 @@ function OpenDialog({ onOpenChange, title, closeLabel, children, className, onKe
     })
     observer.observe(cover)
     observer.observe(panel)
-    return () => { observer.disconnect() }
+    const stop = stayInSight(cover.closest('dialog') as HTMLDialogElement)
+    return () => {
+      observer.disconnect()
+      stop()
+    }
   }, [startFocus])
 
   const closeWithEscape = (event: KeyboardEvent | globalThis.KeyboardEvent, isOurs: () => boolean) => {
@@ -81,15 +86,18 @@ function OpenDialog({ onOpenChange, title, closeLabel, children, className, onKe
   }
 
   // Nothing has the focus when the button that had it is disabled or gone. Keys go to the body then.
-  // The app may have opened a dialog of its own over this one. A dialog under another cannot take the
-  // focus, so the one that can is the upper one, and the focus is back where it belongs.
+  // The app may have opened a dialog of its own over this one, and only the upper one is asked. It is
+  // the first that is hit in the middle of this one. The focus does not tell: Safari lets it go below.
   useEffect(() => {
     const panel = header.current?.parentElement as HTMLDivElement
     const listen = (event: globalThis.KeyboardEvent) => {
       if (event.target !== document.body) return
       closeWithEscape(event, () => {
+        const { left, top, width, height } = panel.getBoundingClientRect()
+        const hit = document.elementsFromPoint(left + width / 2, top + height / 2)
+        if (hit.find((element) => element.matches('dialog:modal')) !== panel.parentElement) return false
         panel.focus({ preventScroll: true })
-        return document.activeElement === panel
+        return true
       })
     }
     document.addEventListener('keydown', listen)

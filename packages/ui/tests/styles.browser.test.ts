@@ -11,7 +11,9 @@ const declared = new Set(declarations.map(({ name }) => name))
 test('no style asks for a token that does not exist', () => {
   const used = [...styles.matchAll(/var\((--[\w\\.-]+)/g)].map(([, name = '']) => name)
   expect(used.length).toBeGreaterThan(100)
-  expect(used.filter((name) => !declared.has(name) && name !== `${variable}overlay`)).toEqual([])
+  // `stay-in-sight.ts` sets the last three while a keyboard is on the screen.
+  const others = ['overlay', 'dialog-above', 'dialog-below', 'dialog-room'].map((name) => variable + name)
+  expect(used.filter((name) => !declared.has(name) && !others.includes(name))).toEqual([])
 })
 
 test('the browser understands every declaration', () => {
