@@ -189,10 +189,13 @@ for (const [name, trigger] of Object.entries(triggers)) for (const id of [undefi
       await open()
       await opened()
       await expect.poll(() => reachable(item('View'))).toBe(true)
-      const [box, from] = [menus()[0] as HTMLElement, button('Actions')].map((element) => element.getBoundingClientRect())
-      // Right under the button. At the side of the window it may move in a little.
-      expect(Math.abs((box?.top ?? 0) - (from?.bottom ?? Infinity) - 6)).toBeLessThan(2)
-      expect(Math.abs((box?.left ?? 0) - (from?.left ?? Infinity))).toBeLessThan(10)
+      const away = () => {
+        const [box, from] = [menus()[0] as HTMLElement, button('Actions')].map((element) => element.getBoundingClientRect())
+        return { down: Math.abs((box?.top ?? 0) - (from?.bottom ?? Infinity) - 6), across: Math.abs((box?.left ?? 0) - (from?.left ?? Infinity)) }
+      }
+      // Right under the button, once the dialog around it has come to rest. At the side of the window it may move in a little.
+      await expect.poll(() => away().down).toBeLessThan(2)
+      await expect.poll(() => away().across).toBeLessThan(10)
       expect(document.getElementById(menus()[0]?.getAttribute('aria-labelledby') ?? '')).toBe(button('Actions'))
       await userEvent.keyboard('{Escape}')
       await closed()
