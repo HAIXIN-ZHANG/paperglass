@@ -3,7 +3,7 @@ import { renderToString } from 'react-dom/server'
 import { expect, test, vi } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 import { Button, Dialog, IconButton, Menu, MenuGroup, MenuItem, MenuSeparator } from '../src/index.ts'
-import { button, emulate, press, show } from './browser.ts'
+import { atRest, button, emulate, press, show } from './browser.ts'
 
 const menus = () => [...document.querySelectorAll<HTMLElement>('[role="menu"]')]
 const item = (name: string) => page.getByRole('menuitem', { name }).element() as HTMLElement
@@ -72,7 +72,7 @@ test('in a dialog it lies over it, can be used, and Escape closes one thing at a
   const dialog = () => document.querySelector('dialog')
   await press(button('More'))
   await opened()
-  await new Promise((done) => { setTimeout(done, 400) })
+  await atRest()
   // The dialog is lower than the menu, and cuts off what goes past its edge.
   const [menuBox, dialogBox] = [menus()[0] as HTMLElement, dialog() as HTMLElement].map((element) => element.getBoundingClientRect())
   expect(menuBox?.bottom).toBeGreaterThan(dialogBox?.bottom ?? Infinity)

@@ -34,6 +34,11 @@ export const link = (name: string) => page.getByRole('link', { name }).element()
 /** Sets what the person chose in the system. Without a setting, the system is as it was. */
 export const emulate = (settings: Media = {}) => commands.media(settings)
 
+/** Waits until every dialog has come in. A slow computer measures it halfway otherwise. */
+export const atRest = async () => {
+  for (const dialog of document.querySelectorAll('dialog')) await Promise.allSettled(dialog.getAnimations().map((animation) => animation.finished))
+}
+
 /** Presses a button with the keyboard. In Safari a click does not give a button the focus. */
 export const press = async (element: HTMLElement) => {
   element.focus()

@@ -5,7 +5,7 @@ import { flushSync } from 'react-dom'
 import { expect, test, vi } from 'vitest'
 import { commands, page, userEvent } from 'vitest/browser'
 import { Button, Checkbox, Dialog, DialogActions, Field, TextField, type DialogProps } from '../src/index.ts'
-import { button, emulate, press, show } from './browser.ts'
+import { atRest, button, emulate, press, show } from './browser.ts'
 
 const dialogs = () => [...document.querySelectorAll('dialog')]
 const focused = () => document.activeElement
@@ -77,6 +77,7 @@ test('Tab does not reach the page behind it', async () => {
 test('a press outside closes it, and one that begins or ends inside does not', async () => {
   const ask = vi.fn()
   await openIt(<Example onAsk={ask} />)
+  await atRest()
   const words = middle(page.getByText('You cannot get it back.').element())
   await drag(words, corner)
   expect(document.getSelection()?.toString()).not.toBe('')
@@ -428,6 +429,7 @@ test('long content scrolls inside, and the title and the cross stay', async () =
       <DialogActions><Button>Send</Button></DialogActions>
     </Example>,
   )
+  await atRest()
   const panel = dialogs()[0]?.firstElementChild as HTMLElement
   expect(panel.scrollHeight).toBeGreaterThan(panel.clientHeight)
   expect(panel.scrollTop).toBeGreaterThan(0)
@@ -512,6 +514,7 @@ test.each([
         <DialogActions><Button autoFocus onClick={() => { chosen('keep') }}>Keep it</Button><Button onClick={() => { chosen('delete') }}>Delete</Button></DialogActions>
       </Example>,
     )
+    await atRest()
     const panel = dialogs()[0]?.firstElementChild as HTMLElement
     const frame = () => new Promise((done) => { requestAnimationFrame(() => requestAnimationFrame(done)) })
     /** Whether a press on the middle of it reaches it, and all of its height is in the panel. */
