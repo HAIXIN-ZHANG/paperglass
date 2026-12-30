@@ -31,8 +31,12 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - id: kind
+        name: Tell a release from a change
+        if: github.event_name == 'pull_request'
+        run: node packages/ui/scripts/release.ts pull-request
       - name: A change of the package says what changed
-        if: github.event_name == 'pull_request' && github.head_ref != 'changeset-release/main'
+        if: github.event_name == 'pull_request' && steps.kind.outputs.release != 'true'
         run: npx changeset status --since=origin/main
       - run: npx playwright install --with-deps --only-shell chromium
       - run: npm run check
