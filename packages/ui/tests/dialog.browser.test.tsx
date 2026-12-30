@@ -1,6 +1,6 @@
 import { StrictMode, useState, type ReactNode } from 'react'
 import { renderToString } from 'react-dom/server'
-import { hydrateRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import { flushSync } from 'react-dom'
 import { expect, test, vi } from 'vitest'
 import { cdp, page, userEvent } from 'vitest/browser'
@@ -239,6 +239,78 @@ test.each(each(['native, beside it', 'native, around it', 'Paperglass, beside it
   from[start](lower)
   await userEvent.keyboard('{Escape}')
   expect([ask.mock.calls.length, lowerAsk.mock.calls.length]).toEqual([4, 1])
+})
+
+/** Where the app is on the page. */
+const places = {
+  'the page': () => document.body.appendChild(document.createElement('div')),
+  'an open shadow root': () => document.body.appendChild(document.createElement('div')).attachShadow({ mode: 'open' }),
+  'a closed shadow root': () => document.body.appendChild(document.createElement('div')).attachShadow({ mode: 'closed' }),
+}
+const inPlaces = (Object.keys(places) as (keyof typeof places)[]).flatMap((place) => ([undefined, 'none'] as const).map((pointerEvents) => [place, pointerEvents] as const))
+/** Presses Escape with the focus nowhere, and says for each time whether the page is told that the key was used. */
+const escapeFromBody = async (times: number) => {
+  const used: boolean[] = []
+  const shortcut = (event: KeyboardEvent) => { used.push(event.defaultPrevented) }
+  document.addEventListener('keydown', shortcut)
+  for (let i = 0; i < times; i++) {
+    let inner = focused()
+    while (inner?.shadowRoot?.activeElement) inner = inner.shadowRoot.activeElement
+    ;(inner as HTMLElement).blur()
+    expect(focused()).toBe(document.body)
+    await userEvent.keyboard('{Escape}')
+  }
+  document.removeEventListener('keydown', shortcut)
+  return used
+}
+
+test.each(inPlaces)('in %s, with pointer-events %s, only the upper of two uses Escape when nothing has the focus', async (place, pointerEvents) => {
+  const [lower, upper] = [vi.fn(), vi.fn()]
+  const where = places[place]()
+  const root = createRoot(where)
+  const render = (open: boolean) => {
+    flushSync(() => {
+      root.render(
+        <StrictMode>
+          <Dialog open onOpenChange={lower} title="Edit" closeLabel="Close">Text</Dialog>
+          <Dialog open={open} onOpenChange={upper} title="Discard?" closeLabel="Close" style={{ pointerEvents }}>Text</Dialog>
+        </StrictMode>,
+      )
+    })
+  }
+  try {
+    render(false)
+    render(true)
+    expect(await escapeFromBody(4)).toEqual([true, true, true, true])
+    expect([upper.mock.calls.length, lower.mock.calls.length, where.querySelectorAll('dialog:modal').length]).toEqual([4, 0, 2])
+    render(false)
+    expect(await escapeFromBody(2)).toEqual([true, true])
+    expect([upper.mock.calls.length, lower.mock.calls.length]).toEqual([4, 2])
+  } finally {
+    root.unmount()
+  }
+})
+
+test.each(inPlaces)('in %s, it leaves Escape to a native dialog of the app over it, with pointer-events %s', async (place, pointerEvents) => {
+  const ask = vi.fn()
+  const root = createRoot(places[place]())
+  flushSync(() => { root.render(<Dialog open onOpenChange={ask} title="Edit" closeLabel="Close">Text</Dialog>) })
+  const upper = document.body.appendChild(document.createElement('dialog'))
+  upper.style.pointerEvents = pointerEvents ?? ''
+  upper.append('Text', document.createElement('input'))
+  const refuse = (event: Event) => { event.preventDefault() }
+  upper.addEventListener('cancel', refuse)
+  try {
+    upper.showModal()
+    // Nothing of Paperglass has used the key, and the browser asks the native one.
+    expect(await escapeFromBody(1)).toEqual([false])
+    expect([ask.mock.calls.length, upper.open]).toEqual([0, true])
+    upper.close()
+    expect(await escapeFromBody(1)).toEqual([true])
+    expect(ask).toHaveBeenCalledTimes(1)
+  } finally {
+    root.unmount()
+  }
 })
 
 test('what the dialog is written in sees that Escape was used, and the app can use it first', async () => {

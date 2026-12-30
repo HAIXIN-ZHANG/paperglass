@@ -4,6 +4,7 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, type ComponentP
 import { cx } from '../../styled-system/css/cx.js'
 import { dialog } from '../../styled-system/recipes/dialog.js'
 import { IconButton } from '../icon-button/icon-button.tsx'
+import { isUpper } from './is-upper.ts'
 import { showModal } from './show-modal.ts'
 import { stayInSight } from './stay-in-sight.ts'
 
@@ -86,16 +87,13 @@ function OpenDialog({ onOpenChange, title, closeLabel, children, className, onKe
   }
 
   // Nothing has the focus when the button that had it is disabled or gone. Keys go to the body then.
-  // The app may have opened a dialog of its own over this one, and only the upper one is asked. It is
-  // the first that is hit in the middle of this one. The focus does not tell: Safari lets it go below.
+  // The app may have opened a dialog of its own over this one, and only the upper one is asked.
   useEffect(() => {
     const panel = header.current?.parentElement as HTMLDivElement
     const listen = (event: globalThis.KeyboardEvent) => {
       if (event.target !== document.body) return
       closeWithEscape(event, () => {
-        const { left, top, width, height } = panel.getBoundingClientRect()
-        const hit = document.elementsFromPoint(left + width / 2, top + height / 2)
-        if (hit.find((element) => element.matches('dialog:modal')) !== panel.parentElement) return false
+        if (!isUpper(panel.parentElement as HTMLDialogElement)) return false
         panel.focus({ preventScroll: true })
         return true
       })

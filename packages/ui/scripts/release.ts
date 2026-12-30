@@ -4,12 +4,15 @@
  *
  * `node scripts/release.ts pull-request` says whether a pull request is a release, and fails when it brings more along.
  * `node scripts/release.ts push` says which version a push to main releases, if any, and fails when something is off.
+ * `node scripts/release.ts planned <version>` fails when that push is not what the changesets of main asked for.
  * `node scripts/release.ts packed <folder> <version>` fails when the packed file is not that version.
  */
 import { execFileSync } from 'node:child_process'
-import { appendFileSync, readdirSync, readFileSync } from 'node:fs'
+import { appendFileSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { setTimeout } from 'node:timers/promises'
+import { fileURLToPath } from 'node:url'
 
 export interface Pull {
   user: { login: string; type: string }
@@ -90,6 +93,30 @@ function checkRelease(cwd: string, before: string, after: string) {
   return version
 }
 
+/** What Changesets itself would release from this commit. It reads files, so it gets a copy of the repository. */
+function planAt(cwd: string, commit: string) {
+  const folder = mkdtempSync(join(tmpdir(), 'plan-'))
+  try {
+    git(cwd, 'clone', '--quiet', '--shared', '--no-checkout', '.', folder)
+    // It compares with a branch of this name, and nothing has changed since.
+    git(folder, 'checkout', '--quiet', '--no-track', '-B', 'main', git(cwd, 'rev-parse', commit).trim())
+    execFileSync(process.execPath, [fileURLToPath(import.meta.resolve('@changesets/cli/bin.js')), 'status', '--output', 'plan.json'], { cwd: folder, stdio: ['ignore', 'ignore', 'inherit'] })
+    return JSON.parse(readFileSync(join(folder, 'plan.json'), 'utf8')) as { changesets: { id: string }[]; releases: { name: string; newVersion: string }[] }
+  } finally {
+    rmSync(folder, { recursive: true, force: true })
+  }
+}
+
+/** Fails unless the version is the one that the changesets ask for, and all of them are used up. Needs what `npm ci` installs. */
+function checkPlan(cwd: string, before: string, after: string, version: string) {
+  const { changesets, releases } = planAt(cwd, before)
+  const planned = releases.find((release) => release.name === name)?.newVersion
+  if (version !== planned) throw new Error(`The release is ${version}, and the changesets make it ${planned ?? 'none'}`)
+  const used = changes(cwd, before, after).flatMap(([how, file]) => (how === 'D' ? [file] : []))
+  const left = changesets.map(({ id }) => id).filter((id) => !used.includes(`.changeset/${id}.md`)).sort()
+  if (left.length > 0) throw new Error(`The release leaves changesets that it has to use up: ${left.join(', ')}`)
+}
+
 /** The commit is where main stood after the merge, whether by a merge commit, a squash or a rebase. */
 async function mergedAsRelease({ env, wait = 5000 }: Context, commit: string) {
   const repository = env.GITHUB_REPOSITORY ?? ''
@@ -122,8 +149,14 @@ export async function push(context: Context) {
 export function pullRequest(context: Context) {
   const { pull_request: pull } = eventOf(context) as { pull_request: Pull }
   if (!isRelease(pull, context.env.GITHUB_REPOSITORY)) return false
-  checkRelease(context.cwd, 'HEAD^1', 'HEAD')
+  checkPlan(context.cwd, 'HEAD^1', 'HEAD', checkRelease(context.cwd, 'HEAD^1', 'HEAD'))
   return true
+}
+
+/** The same question for a push, before anything is sent. `push` cannot ask it, because it runs where nothing is installed. */
+export function planned(context: Context, version: string) {
+  const { before, after } = eventOf(context) as { before: string; after: string }
+  checkPlan(context.cwd, before, after, version)
 }
 
 export function packed(folder: string, version: string) {
@@ -137,13 +170,14 @@ export function packed(folder: string, version: string) {
 
 if (import.meta.main) {
   const context = { cwd: process.cwd(), env: process.env }
-  const [command, folder = '', version = ''] = process.argv.slice(2)
+  const [command, first = '', second = ''] = process.argv.slice(2)
   const tell = (line: string) => {
     console.log(line)
     if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `${line}\n`)
   }
   if (command === 'pull-request') tell(`release=${pullRequest(context)}`)
   else if (command === 'push') tell(`version=${await push(context) ?? ''}`)
-  else if (command === 'packed') packed(folder, version)
-  else throw new Error('Expected pull-request, push or packed')
+  else if (command === 'planned') planned(context, first)
+  else if (command === 'packed') packed(first, second)
+  else throw new Error('Expected pull-request, push, planned or packed')
 }
