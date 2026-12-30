@@ -7,6 +7,12 @@ export const forcedColors = '@media (forced-colors: active)'
 export const hover = '&:hover:not(:active, :disabled)'
 export const pressed = '&:active:not(:disabled)'
 
+/**
+ * A `display` of our own would show an element that has `hidden`, so every recipe that sets one adds this.
+ * What the search of the browser may still find stays laid out. The browser keeps it out of sight.
+ */
+export const whenHidden = { '&[hidden]:not([hidden="until-found"])': { display: 'none' } }
+
 export const fade = (...properties: string[]) =>
   properties.map((property) => `${property} token(durations.colour) token(easings.standard)`).join(', ')
 

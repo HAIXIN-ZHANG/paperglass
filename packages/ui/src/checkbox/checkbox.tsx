@@ -10,7 +10,7 @@ export interface CheckboxProps extends Omit<ComponentProps<'input'>, 'type'> {
 }
 
 /** Chooses one thing, or several from a list. */
-export function Checkbox({ children, onCheckedChange, onChange, className, style, ...props }: CheckboxProps) {
+export function Checkbox({ children, onCheckedChange, onChange, className, style, hidden, ...props }: CheckboxProps) {
   const styles = checkbox()
   // Without a listener there is no function here, so a server component can render the box.
   const change = onCheckedChange
@@ -21,7 +21,7 @@ export function Checkbox({ children, onCheckedChange, onChange, className, style
     : onChange
 
   return (
-    <label className={cx(styles.root, className)} style={style}>
+    <label className={cx(styles.root, className)} style={style} hidden={hidden}>
       <input {...props} type="checkbox" onChange={change} className={styles.box} />
       <span className={styles.words}>{children}</span>
     </label>

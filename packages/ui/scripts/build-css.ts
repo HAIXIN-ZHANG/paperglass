@@ -9,3 +9,5 @@ const file = 'dist/styles.css'
 
 execFileSync('panda', ['cssgen', '--outfile', file, '--max-warnings', '0'], { stdio: 'inherit' })
 writeFileSync(file, `@layer paperglass {\n${readFileSync(file, 'utf8')}}\n`)
+// TypeScript asks for the types of every import, also of one that has none to give.
+writeFileSync(`${file}.d.ts`, 'export {}\n')

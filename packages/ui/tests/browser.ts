@@ -17,6 +17,16 @@ afterEach(async () => {
 })
 
 export const show = (children: ReactNode) => { flushSync(() => { root.render(children) }) }
+
+/** The message of the error that stops React from rendering it. */
+export function failure(children: ReactNode) {
+  let message: string | undefined
+  const failing = createRoot(document.createElement('div'), { onUncaughtError: (error) => { message = error instanceof Error ? error.message : String(error) } })
+  flushSync(() => { failing.render(children) })
+  failing.unmount()
+  return message
+}
+
 export const button = (name: string) => page.getByRole('button', { name }).element() as HTMLButtonElement
 export const link = (name: string) => page.getByRole('link', { name }).element() as HTMLAnchorElement
 

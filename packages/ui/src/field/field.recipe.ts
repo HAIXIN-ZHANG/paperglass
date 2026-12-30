@@ -1,4 +1,5 @@
 import { defineSlotRecipe } from '@pandacss/dev/define'
+import { whenHidden } from '../states.ts'
 
 /** Where the words of a checkbox begin. */
 const besideTheBox = 'calc(token(sizes.control.checkbox) + token(spacing.3))'
@@ -10,7 +11,7 @@ export const fieldRecipe = defineSlotRecipe({
   jsx: ['Field'],
   staticCss: ['*'],
   base: {
-    root: { display: 'flex', flexDirection: 'column', minWidth: '0', overflowWrap: 'anywhere' },
+    root: { display: 'flex', flexDirection: 'column', minWidth: '0', overflowWrap: 'anywhere', ...whenHidden },
     label: { alignSelf: 'flex-start', color: 'fg.default', textStyle: 'note.strong' },
     error: { display: 'flex', alignItems: 'flex-start', color: 'fg.danger', textStyle: 'note.default' },
     sign: {

@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useId, useLayoutEffect, useRef, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react'
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react'
 import { cx } from '../../styled-system/css/cx.js'
 import { dialog } from '../../styled-system/recipes/dialog.js'
 import { IconButton } from '../icon-button/icon-button.tsx'
@@ -25,7 +25,7 @@ export function Dialog({ open, ...props }: DialogProps) {
 
 const fields = ':is(input:not([type="hidden"]), select, textarea):enabled'
 
-function OpenDialog({ onOpenChange, title, closeLabel, children, className, onPointerDown, onClick, ...props }: Omit<DialogProps, 'open'>) {
+function OpenDialog({ onOpenChange, title, closeLabel, children, className, onKeyDown, onPointerDown, onClick, ...props }: Omit<DialogProps, 'open'>) {
   const titleId = useId()
   const header = useRef<HTMLDivElement>(null)
   const content = useRef<HTMLDivElement>(null)
@@ -57,27 +57,55 @@ function OpenDialog({ onOpenChange, title, closeLabel, children, className, onPo
 
   useLayoutEffect(() => {
     startFocus()
-    // What gets the focus never hides under the header.
+    // What gets the focus never hides under the header. When that would take more than half of the
+    // room, on a low screen or with large text, it scrolls away with the content instead.
     const cover = header.current as HTMLDivElement
     const panel = cover.parentElement as HTMLDivElement
-    const observer = new ResizeObserver(() => { panel.style.scrollPaddingTop = `${cover.offsetHeight}px` })
+    const observer = new ResizeObserver(() => {
+      const stays = cover.offsetHeight <= panel.clientHeight / 2
+      cover.style.position = stays ? '' : 'static'
+      panel.style.scrollPaddingTop = stays ? `${cover.offsetHeight}px` : ''
+    })
     observer.observe(cover)
+    observer.observe(panel)
     return () => { observer.disconnect() }
   }, [startFocus])
 
-  const closeWithEscape = (event: KeyboardEvent) => {
+  const closeWithEscape = (event: KeyboardEvent | globalThis.KeyboardEvent, isOurs: () => boolean) => {
+    const { isComposing } = 'nativeEvent' in event ? event.nativeEvent : event
     // Something inside may have used the key, such as a menu, or an input method for Chinese.
-    if (event.key !== 'Escape' || event.defaultPrevented || event.nativeEvent.isComposing) return
+    if (event.key !== 'Escape' || event.defaultPrevented || isComposing || !isOurs()) return
     // Handled here, because Chromium closes a dialog by itself when a first Escape was refused.
     event.preventDefault()
     if (!event.repeat) onOpenChange(false)
   }
+
+  // Nothing has the focus when the button that had it is disabled or gone. Keys go to the body then.
+  // The app may have opened a dialog of its own over this one. A dialog under another cannot take the
+  // focus, so the one that can is the upper one, and the focus is back where it belongs.
+  useEffect(() => {
+    const panel = header.current?.parentElement as HTMLDivElement
+    const listen = (event: globalThis.KeyboardEvent) => {
+      if (event.target !== document.body) return
+      closeWithEscape(event, () => {
+        panel.focus({ preventScroll: true })
+        return document.activeElement === panel
+      })
+    }
+    document.addEventListener('keydown', listen)
+    return () => { document.removeEventListener('keydown', listen) }
+  })
 
   return (
     <dialog
       {...props}
       aria-labelledby={titleId}
       className={cx(styles.root, className)}
+      onKeyDown={(event) => {
+        onKeyDown?.(event)
+        // Another dialog may be written in this one, and its keys pass through here.
+        closeWithEscape(event, () => (event.target as Element).closest('dialog:modal') === event.currentTarget)
+      }}
       // The panel fills the dialog, so what hits the dialog itself is outside.
       onPointerDown={(event) => {
         onPointerDown?.(event)
@@ -104,7 +132,7 @@ function OpenDialog({ onOpenChange, title, closeLabel, children, className, onPo
       }}
     >
       {/* Takes the focus from a click on the words, so that keys still reach the dialog. */}
-      <div className={styles.panel} tabIndex={-1} onKeyDown={closeWithEscape}>
+      <div className={styles.panel} tabIndex={-1}>
         <div ref={show} className={styles.header}>
           <h2 id={titleId} className={styles.title}>{title}</h2>
           <div className={styles.close}>

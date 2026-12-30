@@ -1,6 +1,6 @@
 import { defineSlotRecipe } from '@pandacss/dev/define'
 import { overlay } from '../overlay.ts'
-import { fade, focusRing, forcedColors, pointer } from '../states.ts'
+import { fade, focusRing, forcedColors, pointer, whenHidden } from '../states.ts'
 
 // The words belong to the control, so a pointer on them shows on the box too.
 const hover = '&:is(:hover, :hover > *):not(:active, :active > *, :disabled)'
@@ -21,6 +21,7 @@ export const checkboxRecipe = defineSlotRecipe({
     root: {
       boxSizing: 'border-box',
       display: 'grid',
+      ...whenHidden,
       gridTemplateColumns: 'auto minmax(0, 1fr)',
       alignContent: 'center',
       alignItems: 'start',
