@@ -540,9 +540,11 @@ test.each([
       return names
     }
     const back = await visit(true)
-    // Where Tab goes on from the end of the page differs by browser, so the way forward begins inside.
+    // Where Tab goes on from the end of the page differs by browser, so the way forward begins inside. It begins at the
+    // cross, which is checked here by itself: on Linux, Playwright's Safari does not go back with Shift+Tab.
     button('Close').focus()
-    expect(new Set([...back, ...await visit(false)])).toEqual(new Set(['Reason', 'Close', 'Keep it', 'Delete']))
+    expect(await reached()).toEqual([true, true])
+    expect(new Set(['Close', ...back, ...await visit(false)])).toEqual(new Set(['Reason', 'Close', 'Keep it', 'Delete']))
 
     panel.scrollTop = panel.scrollHeight
     await frame()
