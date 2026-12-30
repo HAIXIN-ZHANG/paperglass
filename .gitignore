@@ -9,3 +9,7 @@ storybook-static/
 .DS_Store
 .env*
 .claude/
+
+# Copied from the root when the package is packed
+packages/ui/README.md
+packages/ui/LICENSE

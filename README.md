@@ -2,7 +2,7 @@
 
 Quiet, compact React components for content sites, admin tools and forms. Content is the paper, controls are the glass laid over it.
 
-**Status:** in development and not on npm yet.
+**Status:** early. It is on npm from version 0.1.0. Until 1.0 a new minor version may change how something works, and the [changelog](https://github.com/HAIXIN-ZHANG/paperglass/blob/main/packages/ui/CHANGELOG.md) says what to do.
 
 **[See it in Storybook](https://haixin-zhang.github.io/paperglass/)**
 
@@ -20,6 +20,10 @@ Quiet, compact React components for content sites, admin tools and forms. Conten
 They are native elements with their native props and `ref`. All of them render on a server, and only `Dialog` needs code in the browser.
 
 ## Use it
+
+```bash
+npm install paperglass
+```
 
 Needs React 19. It works without Panda CSS and with it.
 
@@ -77,25 +81,8 @@ The roles such as `fg.muted` are public. Raw colours such as `neutral.650` are n
 
 ## Work on it
 
-Needs Node 24.11 or later.
-
-```bash
-npm install
-npx playwright install --only-shell chromium
-npm run storybook   # http://localhost:6106
-npm run check       # build, lint, types and tests
-```
-
-| Folder | What it holds |
-| --- | --- |
-| `packages/ui` | The package: tokens, components and their tests |
-| `apps/storybook` | The documentation. Every story is also a test, and axe checks it |
-| `docs/decisions` | Why things are the way they are |
-
-Storybook reads components from the source and styles from the build. After a change to a token or a recipe, run `npm run build`.
-
-The prefix is set in `packages/ui/src/prefix.ts` only. Tests compare every token with the design (`packages/ui/tests/figma-variables.json`), compute the contrast in all four themes, and fail when the CSS asks for a token that does not exist.
+[CONTRIBUTING.md](https://github.com/HAIXIN-ZHANG/paperglass/blob/main/CONTRIBUTING.md) says how to run it, change it and release it.
 
 ## Licence
 
-[MIT](LICENSE)
+[MIT](https://github.com/HAIXIN-ZHANG/paperglass/blob/main/LICENSE)
