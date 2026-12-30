@@ -1,0 +1,51 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import * as TabsStories from './Tabs.stories'
+
+<Meta of={TabsStories} />
+
+# Tabs
+
+Parts of one page, of which one is in sight.
+
+```tsx
+import { Tab, TabList, TabPanel, Tabs } from 'paperglass'
+
+<Tabs defaultValue="overview">
+  <TabList label="Order">
+    <Tab value="overview">Overview</Tab>
+    <Tab value="messages" count={2}>Messages</Tab>
+  </TabList>
+  <TabPanel value="overview">…</TabPanel>
+  <TabPanel value="messages">…</TabPanel>
+</Tabs>
+```
+
+<Canvas of={TabsStories.Playground} sourceState="none" />
+
+## When to use it
+
+- For parts that a person does not need side by side.
+
+## When not to use it
+
+- For steps in an order. Those are `Steps`.
+- For pages with an address of their own. Those are links.
+
+## More than fit
+
+<Canvas of={TabsStories.Many} />
+
+## Keyboard
+
+- **Tab** moves to the row, and once more to the part in sight.
+- **The arrow keys** choose a part.
+
+## Props
+
+<Controls of={TabsStories.Playground} />
+
+## Good to know
+
+- All parts stay on the page, so a form in one keeps its answers.
+- When the tab in sight goes, or is switched off, the first one that can be used takes its place, and `onValueChange` is not called: it tells what a person chose. An app that holds `value` keeps it, and chooses another one itself.
+- Without `defaultValue`, the first tab that is not `disabled` is in sight. Give it when the tabs come from a server component or are inside a component of yours: a server cannot look in there, and shows no part until the page is ready.

@@ -1,0 +1,60 @@
+import { defineSlotRecipe } from '@pandacss/dev/define'
+import { layerMotion, layerRoot } from '../layer.ts'
+import { overlay } from '../overlay.ts'
+import { changeOfColour, focusRing, forcedColors, quietStates, whenHidden } from '../states.ts'
+
+export const datePickerRecipe = defineSlotRecipe({
+  className: 'date-picker',
+  description: 'A field for a day, and a calendar to find it.',
+  slots: ['root', 'layer', 'panel', 'header', 'view', 'table', 'weekday', 'cell', 'day'],
+  jsx: ['DatePicker'],
+  staticCss: ['*'],
+  base: {
+    root: { display: 'block', width: '100%', minWidth: '0', ...whenHidden },
+    layer: layerRoot,
+    panel: {
+      boxSizing: 'border-box',
+      padding: '3',
+      borderRadius: 'menu',
+      maxWidth: '100vw',
+      maxHeight: 'var(--available-height, 100dvh)',
+      overflow: 'auto',
+      backgroundColor: 'bg.surface',
+      boxShadow: 'window',
+      outline: 'none',
+      ...layerMotion,
+      [forcedColors]: { border: 'token(borderWidths.stroke.subtle) solid CanvasText' },
+    },
+    header: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1', marginBlockEnd: '1' },
+    view: { '&[hidden]': { display: 'none' } },
+    table: { width: '100%', borderCollapse: 'collapse', '&:focus': { outline: 'none' } },
+    weekday: { height: 'token(spacing.6)', padding: '0', color: 'fg.muted', textAlign: 'center', textStyle: 'caption.strong' },
+    cell: { padding: '0', textAlign: 'center' },
+    day: {
+      boxSizing: 'border-box',
+      position: 'relative',
+      display: 'inline-flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      minWidth: 'control.tool',
+      height: 'control.tool',
+      borderRadius: 'full',
+      color: 'fg.default',
+      backgroundImage: overlay.image,
+      textStyle: 'label.plain',
+      fontVariantNumeric: 'tabular-nums',
+      cursor: 'pointer',
+      userSelect: 'none',
+      WebkitTapHighlightColor: 'transparent',
+      transition: changeOfColour,
+      ...quietStates,
+      '&:focus-visible': focusRing,
+      '&:not([data-view="day"])': { width: '100%', minWidth: 'token(spacing.16)' },
+      // Days of the month before and the one after.
+      '&[data-outside-range]': { color: 'fg.muted' },
+      '&[data-today]::after': { content: '""', position: 'absolute', insetBlockEnd: '1', width: 'token(spacing.1)', height: 'token(spacing.1)', borderRadius: 'full', backgroundColor: 'currentcolor' },
+      '&[data-selected]': { color: 'fg.onAccent', backgroundColor: 'accent.default', '&:active': { color: 'fg.onAccent' }, [forcedColors]: { color: 'HighlightText', backgroundColor: 'Highlight', forcedColorAdjust: 'none' } },
+      '&[data-disabled]': { color: 'fg.disabled', cursor: 'default', textDecoration: 'line-through', [overlay.name]: 'transparent', [forcedColors]: { color: 'GrayText' } },
+    },
+  },
+})

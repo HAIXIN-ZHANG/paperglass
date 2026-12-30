@@ -1,0 +1,41 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import * as SwitchStories from './Switch.stories'
+
+<Meta of={SwitchStories} />
+
+# Switch
+
+Turns one thing on or off, at once.
+
+```tsx
+import { Switch } from 'paperglass'
+
+<Switch checked={mail} onCheckedChange={setMail}>Send tracking by email</Switch>
+```
+
+<Canvas of={SwitchStories.Playground} sourceState="none" />
+
+## When to use it
+
+- For a setting that takes effect at once.
+
+## When not to use it
+
+- For an answer that is sent later with a form. That is a `Checkbox`.
+
+## Several
+
+<Canvas of={SwitchStories.Several} />
+
+## Keyboard
+
+- **Tab** moves to the switch.
+- **Space** changes it.
+
+## Props
+
+<Controls of={SwitchStories.Playground} />
+
+## Good to know
+
+- It is a native checkbox with the role of a switch, so a form and a server component work without anything else.

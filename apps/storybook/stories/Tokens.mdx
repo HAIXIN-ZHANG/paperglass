@@ -1,0 +1,55 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import * as TokenStories from './Tokens.stories'
+
+<Meta of={TokenStories} />
+
+# Tokens
+
+A token names what a value is for. An app uses the name, so a theme can change the value.
+
+```css
+.note { color: var(--pg-colors-fg-muted); }
+```
+
+With Panda, write `color: 'fg.muted'`. Change the theme and the device in the bar above, and these tables follow.
+
+A name is public once it is released, and it is not renamed or removed without a warning first. The value of a token that no component uses yet may still change. Raw colours such as `neutral.650` are not public.
+
+## Colours
+
+<Canvas of={TokenStories.Colours} sourceState="none" />
+
+## Type
+
+Sizes are in `rem`, so they follow the text size that the reader chose in the browser.
+
+<Canvas of={TokenStories.Type} sourceState="none" />
+
+## Sizes
+
+A finger gets the larger size of the two. What looks smaller than 44 px for a finger still answers in an area of 44.
+
+<Canvas of={TokenStories.Sizes} sourceState="none" />
+
+Below a width of 480 px the buttons of a dialog share its width. That is the only break point here, and it is not a token: a media query cannot read one.
+
+## Spacing
+
+<Canvas of={TokenStories.Spacing} sourceState="none" />
+
+## Corners
+
+<Canvas of={TokenStories.Corners} sourceState="none" />
+
+## Shadows
+
+<Canvas of={TokenStories.Shadows} sourceState="none" />
+
+## Lines
+
+<Canvas of={TokenStories.Lines} sourceState="none" />
+
+## Motion
+
+<Canvas of={TokenStories.Durations} sourceState="none" />
+<Canvas of={TokenStories.Curves} sourceState="none" />

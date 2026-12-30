@@ -37,6 +37,7 @@ export const durations = defineTokens.durations({
   colour: { value: '120ms', description: 'A change of colour.' },
   popover: { value: '200ms', description: 'A menu or a popover opens.' },
   window: { value: '320ms', description: 'A dialog, a sheet or a side panel opens.' },
+  turn: { value: '900ms', description: 'One turn of the ring while something loads.' },
 })
 
 export const easings = defineTokens.easings({

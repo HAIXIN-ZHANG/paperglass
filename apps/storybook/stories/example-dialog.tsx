@@ -12,7 +12,7 @@ export function DeleteDraft({ onDelete }: { onDelete: () => void }) {
         <DialogActions>
           {/* The focus starts here, so that Enter does not delete by accident. */}
           <Button autoFocus variant="secondary" onClick={() => { setOpen(false) }}>Keep it</Button>
-          <Button onClick={() => { onDelete(); setOpen(false) }}>Delete</Button>
+          <Button variant="danger" onClick={() => { onDelete(); setOpen(false) }}>Delete</Button>
         </DialogActions>
       </Dialog>
     </>

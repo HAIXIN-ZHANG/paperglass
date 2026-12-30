@@ -1,0 +1,39 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import * as CodeFieldStories from './CodeField.stories'
+
+<Meta of={CodeFieldStories} />
+
+# CodeField
+
+A short code from an email or a message.
+
+```tsx
+import { CodeField, Field } from 'paperglass'
+
+<Field label="Code from your email">
+  <CodeField name="code" length={6} />
+</Field>
+```
+
+<Canvas of={CodeFieldStories.Playground} sourceState="none" />
+
+## When to use it
+
+- For a code that is used once.
+
+## When not to use it
+
+- For a password.
+
+## In a field
+
+<Canvas of={CodeFieldStories.InAField} />
+
+## Props
+
+<Controls of={CodeFieldStories.Playground} />
+
+## Good to know
+
+- It is one field and not six. It can be pasted, corrected and read aloud, and a phone offers the code by itself.
+- For a code with letters, set `inputMode="text"`.

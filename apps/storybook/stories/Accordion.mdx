@@ -1,0 +1,43 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import * as AccordionStories from './Accordion.stories'
+
+<Meta of={AccordionStories} />
+
+# Accordion
+
+Titles in a list, each with more under it.
+
+```tsx
+import { Accordion, AccordionItem } from 'paperglass'
+
+<Accordion>
+  <AccordionItem title="How do I wash it?">By hand.</AccordionItem>
+</Accordion>
+```
+
+<Canvas of={AccordionStories.Playground} sourceState="none" />
+
+## When to use it
+
+- For questions of which a person needs one or two.
+
+## When not to use it
+
+- For something that everybody needs. Put it on the page.
+
+## One at a time
+
+<Canvas of={AccordionStories.OneAtATime} />
+
+## Keyboard
+
+- **Tab** goes from title to title.
+- **Enter** or **Space** opens one.
+
+## Props
+
+<Controls of={AccordionStories.Playground} />
+
+## Good to know
+
+- Each item is a native `details`. The browser opens it when a person searches the page for words in it, and it works before React runs.

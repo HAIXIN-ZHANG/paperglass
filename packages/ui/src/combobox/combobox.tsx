@@ -1,0 +1,147 @@
+'use client'
+
+import { Combobox as Ark, createListCollection } from '@ark-ui/react/combobox'
+import { useFilter } from '@ark-ui/react/locale'
+import { useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { cx } from '../../styled-system/css/cx.js'
+import { combobox } from '../../styled-system/recipes/combobox.js'
+import { menuItem } from '../../styled-system/recipes/menu-item.js'
+import { textField } from '../../styled-system/recipes/text-field.js'
+import { textFieldFrame } from '../../styled-system/recipes/text-field-frame.js'
+import { InnerInput, isInvalid, type FromField } from '../control.tsx'
+import { IconButton } from '../icon-button/icon-button.tsx'
+import { toTopLayer } from '../layer.ts'
+import { Down, Tick } from '../signs.tsx'
+import { browserSays } from '../validity.ts'
+
+export interface ComboboxOption {
+  /** What this answer is called in your app. */
+  value: string
+  /** The answer in words. A person finds it by any part of them. */
+  label: string
+  disabled?: boolean
+}
+
+export interface ComboboxProps extends FromField {
+  options: readonly ComboboxOption[]
+  /** The `value` of the answer, or `null` for none, when your app holds it. */
+  value?: string | null
+  /** The first answer, when the field holds it. */
+  defaultValue?: string | null
+  onValueChange?: (value: string | null) => void
+  labels: {
+    /** The name of the sign that opens the list, for a screen reader. */
+    open: string
+    /** In sight when nothing fits. A screen reader says it too. */
+    empty: string
+    /** What a screen reader says while the list gets shorter, such as "3 results". */
+    results: (count: number) => string
+  }
+  /** The `value` is sent with its form under this name. */
+  name?: string
+  placeholder?: string
+  disabled?: boolean
+  required?: boolean
+  className?: string
+}
+
+const isOpen = (input: HTMLInputElement) => input.ariaExpanded === 'true'
+
+/** One answer from a long list, found by writing a part of it. Put it in a `Field`. For a short list, use a `Select`. */
+export function Combobox({ options, value, defaultValue, onValueChange, labels, name, placeholder, disabled, required, className, id: givenId, ...field }: ComboboxProps) {
+  const ownId = useId()
+  const id = givenId ?? ownId
+  const root = useRef<HTMLDivElement>(null)
+  const input = useRef<HTMLInputElement>(null)
+  // The answer is the one of the app, or our own. What a person is writing is not an answer: it makes the list shorter,
+  // and goes when they choose, when they leave and when the answer changes.
+  const [own, setOwn] = useState(defaultValue ?? null)
+  const chosen = value === undefined ? own : value
+  const [draft, setDraft] = useState<string | null>(null)
+  const query = draft ?? ''
+  // An app that looks for the options itself may not give the chosen one again, so its words are kept.
+  const words = options.find((option) => option.value === chosen)?.label
+  const [last, setLast] = useState({ chosen, words })
+  if (last.chosen !== chosen) setDraft(null)
+  if (last.chosen !== chosen || (words !== undefined && last.words !== words)) setLast({ chosen, words })
+  const said = words ?? last.words ?? ''
+  // The browser sees words in the box and is content, but the form would send the answer from before, or none. So it
+  // waits until the person has chosen or has left.
+  const isWriting = draft !== null && draft !== said
+  useLayoutEffect(() => { input.current?.setCustomValidity(isWriting ? browserSays({ required: '' }) || '…' : '') }, [isWriting])
+  const { contains } = useFilter({ sensitivity: 'base' })
+  const collection = useMemo(
+    () => createListCollection({ items: options.filter((option) => query === '' || contains(option.label, query)) }),
+    [options, query, contains],
+  )
+  const styles = combobox()
+  const row = menuItem()
+  const box = textFieldFrame()
+  return (
+    <Ark.Root
+      ref={root}
+      collection={collection}
+      value={chosen === null ? [] : [chosen]}
+      inputValue={draft ?? said}
+      onValueChange={(details) => {
+        const next = details.value[0] ?? null
+        setOwn(next)
+        onValueChange?.(next)
+      }}
+      onSelect={() => { setDraft(null) }}
+      // Ark puts words in too, such as those of a choice that the app may still refuse. Only what is really there counts.
+      onInputValueChange={({ inputValue, reason }) => { setDraft(reason === 'input-change' && input.current?.value === inputValue ? inputValue : null) }}
+      ids={{ input: id }}
+      disabled={disabled}
+      required={required}
+      invalid={isInvalid(field)}
+      openOnClick
+      positioning={{ sameWidth: true, gutter: 4, fitViewport: true }}
+      translations={{ triggerLabel: labels.open, noResults: labels.empty, resultsCount: labels.results, highlightedItem: ({ label }) => label ?? '' }}
+      lazyMount
+      unmountOnExit
+      className={cx(styles.root, className)}
+    >
+      {name !== undefined && <input type="hidden" name={name} value={chosen ?? ''} disabled={disabled} />}
+      <Ark.Control className={box.root}>
+        <Ark.Input
+          {...field}
+          ref={input}
+          placeholder={placeholder}
+          // Ark puts the words back too, but later, and not when the list is closed already. A button of the form that
+          // is pressed next has to find them there. Someone who presses the list or its button has not left.
+          onBlur={() => { if (!root.current?.matches(':active')) setDraft(null) }}
+          onKeyDown={(event) => {
+            if (event.key !== 'Enter' || event.nativeEvent.isComposing || isOpen(event.currentTarget)) return
+            setDraft(null)
+            // It takes those words away. The next one is for the form, when the person has seen what it will send.
+            if (isWriting) event.preventDefault()
+          }}
+          className={textField()}
+          asChild
+        >
+          <InnerInput usesEscape={isOpen} />
+        </Ark.Input>
+        <span className={box.action} data-side="end">
+          <Ark.Trigger asChild><IconButton label={labels.open}><Down /></IconButton></Ark.Trigger>
+        </span>
+      </Ark.Control>
+      {/* Ark takes it away with the next frame that is drawn, for a list that fades. This one goes at once. */}
+      <Ark.Context>{({ open }) => open && (
+        <Ark.Positioner ref={toTopLayer} popover="manual" className={styles.layer}>
+          <div className={styles.panel}>
+            <Ark.Content className={styles.list} aria-label={field['aria-label'] ?? labels.open}>
+              {collection.items.map((option) => (
+                <Ark.Item key={option.value} item={option} className={row.root}>
+                  <Ark.ItemText className={row.words}>{option.label}</Ark.ItemText>
+                  <Ark.ItemIndicator className={styles.sign}><Tick /></Ark.ItemIndicator>
+                </Ark.Item>
+              ))}
+            </Ark.Content>
+            {collection.size === 0 && <div className={styles.empty}>{labels.empty}</div>}
+          </div>
+        </Ark.Positioner>
+      )}</Ark.Context>
+    </Ark.Root>
+  )
+}

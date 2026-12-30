@@ -3,7 +3,7 @@ import { ButtonLink, type ButtonLinkProps } from 'paperglass'
 import { FourThemes, Row, StateSheet } from './sheet.tsx'
 
 const meta = {
-  title: 'Components/ButtonLink',
+  title: 'Actions/ButtonLink',
   component: ButtonLink,
   args: { children: 'Read the guide', href: '#guide' },
   argTypes: {

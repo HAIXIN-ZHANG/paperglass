@@ -1,0 +1,35 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import * as BreadcrumbsStories from './Breadcrumbs.stories'
+
+<Meta of={BreadcrumbsStories} />
+
+# Breadcrumbs
+
+The way from the first page to this one.
+
+```tsx
+import { Breadcrumbs, TextLink } from 'paperglass'
+
+<Breadcrumbs label="You are here">
+  <TextLink href="/orders">Orders</TextLink>
+  <span aria-current="page">Order 1042</span>
+</Breadcrumbs>
+```
+
+<Canvas of={BreadcrumbsStories.Playground} sourceState="none" />
+
+## When to use it
+
+- For pages that lie three levels deep or more.
+
+## When not to use it
+
+- For one level. A link back is enough.
+
+## Props
+
+<Controls of={BreadcrumbsStories.Playground} />
+
+## Good to know
+
+- On a small screen it goes on to a second line. It hides nothing.

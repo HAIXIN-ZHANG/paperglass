@@ -1,6 +1,7 @@
-import { Children, cloneElement, Fragment, isValidElement, useId, type ComponentProps, type ReactElement, type ReactNode } from 'react'
+import { Children, cloneElement, Fragment, useId, type ComponentProps, type ReactElement, type ReactNode } from 'react'
 import { cx } from '../../styled-system/css/cx.js'
 import { field } from '../../styled-system/recipes/field.js'
+import { Notes, notesOf, says } from './notes.tsx'
 
 type ControlProps = Pick<ComponentProps<'input'>, 'id' | 'aria-describedby' | 'aria-invalid'>
 
@@ -15,16 +16,9 @@ export interface FieldProps extends Omit<ComponentProps<'div'>, 'children'> {
    * yourself: `error={hasError ? <Message /> : null}`.
    */
   error?: ReactNode
-  /** One `TextField` or `Checkbox`, or a component of your own that hands its props on to one. */
+  /** One `TextField`, `TextArea`, `Select` or `Checkbox`, or a component of your own that hands its props on to one. */
   children: ReactElement<ControlProps>
 }
-
-/** Whether there is something to show. A text of spaces says nothing. What a component will render is not known here, so it counts. */
-const says = (node: ReactNode): boolean =>
-  Children.toArray(node).some((part) => {
-    if (typeof part === 'string') return part.trim() !== ''
-    return isValidElement<{ children?: ReactNode }>(part) && part.type === Fragment ? says(part.props.children) : true
-  })
 
 /** Gives a control its name, a hint and an error. */
 export function Field({ label, description, error, children, className, ...props }: FieldProps) {
@@ -38,10 +32,7 @@ export function Field({ label, description, error, children, className, ...props
   }
 
   const id = control.props.id ?? ownId
-  // Not made from the id of the app, which may have given `email-error` to something else.
-  const errorId = says(error) ? `${ownId}-error` : undefined
-  const descriptionId = says(description) ? `${ownId}-description` : undefined
-  const describedBy = [control.props['aria-describedby'], errorId, descriptionId].filter(Boolean).join(' ')
+  const { describedBy, ...notes } = notesOf(ownId, { error, description, describedBy: control.props['aria-describedby'] })
   const labelled = says(label)
   const styles = field({ labelled })
 
@@ -51,18 +42,9 @@ export function Field({ label, description, error, children, className, ...props
       {cloneElement(control, {
         id,
         ...(describedBy && { 'aria-describedby': describedBy }),
-        ...(errorId && { 'aria-invalid': true }),
+        ...(notes.errorId && { 'aria-invalid': true }),
       })}
-      {errorId && (
-        <div className={styles.error}>
-          <svg className={styles.sign} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
-            <circle cx="10" cy="10" r="7" />
-            <path d="M10 6.5v4M10 13.4v.1" />
-          </svg>
-          <span id={errorId} className={styles.words}>{error}</span>
-        </div>
-      )}
-      {descriptionId && <div id={descriptionId} className={styles.description}>{description}</div>}
+      <Notes {...notes} error={error} description={description} styles={styles} />
     </div>
   )
 }

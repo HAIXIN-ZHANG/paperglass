@@ -2,12 +2,12 @@ import { type ComponentProps, createRef, type ElementType } from 'react'
 import { expect, test, vi } from 'vitest'
 import { userEvent } from 'vitest/browser'
 import { Button, ButtonLink } from '../src/index.ts'
-import { emulate, link, show } from './browser.ts'
+import { emulate, link, show, tabToLink } from './browser.ts'
 
 test('it is a link: Enter follows it and Space does not', async () => {
   const follow = vi.fn((event: { preventDefault: () => void }) => { event.preventDefault() })
   show(<ButtonLink href="/guide" onClick={follow}>Read the guide</ButtonLink>)
-  await userEvent.tab()
+  await tabToLink(link('Read the guide'))
   expect(document.activeElement).toBe(link('Read the guide'))
   await userEvent.keyboard(' ')
   expect(follow).not.toHaveBeenCalled()
@@ -97,7 +97,7 @@ test('a component around it asks for the props of a link', () => {
 })
 
 test('it keeps an edge when the system replaces the colours', async () => {
-  await emulate({ 'forced-colors': 'active' })
+  await emulate({ forcedColors: 'active' })
   show(<ButtonLink href="/" variant="plain">Back</ButtonLink>)
   expect(getComputedStyle(link('Back')).borderTopStyle).toBe('solid')
 })

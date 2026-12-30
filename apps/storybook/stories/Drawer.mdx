@@ -1,0 +1,38 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import * as DrawerStories from './Drawer.stories'
+
+<Meta of={DrawerStories} />
+
+# Drawer
+
+A dialog at one side, for more than fits in the middle.
+
+```tsx
+import { Drawer } from 'paperglass'
+
+<Drawer open={open} onOpenChange={setOpen} title="Filters" closeLabel="Close">…</Drawer>
+```
+
+<Canvas of={DrawerStories.Playground} sourceState="none" />
+
+## When to use it
+
+- For filters or a form that belongs to the page behind it.
+- With `side="bottom"` on a phone.
+
+## When not to use it
+
+- For a question. That is a `Dialog`.
+
+## From the lower edge
+
+<Canvas of={DrawerStories.FromBelow} />
+
+## Props
+
+<Controls of={DrawerStories.Playground} />
+
+## Good to know
+
+- It is a `Dialog` in another place. How it opens, closes and moves the focus is the same.
+- It cannot be dragged away with a finger. The cross and a press outside close it.

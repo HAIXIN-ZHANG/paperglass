@@ -8,12 +8,14 @@ const pressed = '&:is(:active, :active > *):not(:disabled)'
 
 const tick = 'polygon(5.11px 10.92px, 8.73px 14.42px, 14.93px 7.89px, 13.47px 6.51px, 8.67px 11.58px, 6.49px 9.48px)'
 
+const dash = 'polygon(5.5px 9px, 14.5px 9px, 14.5px 11px, 5.5px 11px)'
+
 /** Drawn inside the box, so it takes no room and is as thin as designed on every screen. */
 const edge = (colour: string) => `inset 0 0 0 token(borderWidths.stroke.control) token(colors.${colour})`
 
 export const checkboxRecipe = defineSlotRecipe({
   className: 'checkbox',
-  description: 'A box with a tick, and the words beside it.',
+  description: 'A box with a tick or a dash, and the words beside it.',
   slots: ['root', 'box', 'words'],
   jsx: ['Checkbox'],
   staticCss: ['*'],
@@ -56,7 +58,7 @@ export const checkboxRecipe = defineSlotRecipe({
       [pressed]: { [overlay.name]: 'token(colors.state.pressed)' },
       '&:focus-visible': focusRing,
       '&[aria-invalid="true"]': { boxShadow: edge('fg.danger') },
-      '&:checked': {
+      '&:is(:checked, :indeterminate)': {
         backgroundColor: 'accent.default',
         boxShadow: 'none',
         [pointer]: { [hover]: { [overlay.name]: 'token(colors.button.hover)' } },
@@ -69,6 +71,7 @@ export const checkboxRecipe = defineSlotRecipe({
           backgroundColor: 'fg.onAccent',
         },
       },
+      '&:indeterminate::before': { clipPath: dash },
       '&:disabled': {
         backgroundColor: 'bg.disabled',
         boxShadow: edge('border.default'),

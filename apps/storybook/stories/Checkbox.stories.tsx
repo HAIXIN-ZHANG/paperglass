@@ -1,15 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Checkbox } from 'paperglass'
+import { useState } from 'react'
 import { fn } from 'storybook/test'
 import { FourThemes, StateSheet } from './sheet.tsx'
 
 const meta = {
-  title: 'Components/Checkbox',
+  title: 'Fields/Checkbox',
   component: Checkbox,
   args: { children: 'Keep me signed in', onCheckedChange: fn() },
   argTypes: {
     children: { control: 'text', table: { type: { summary: 'ReactNode' } } },
     onCheckedChange: { control: false, table: { type: { summary: '(checked: boolean) => void' } } },
+    indeterminate: { control: 'boolean', table: { type: { summary: 'boolean' } } },
     checked: { control: false, description: 'The value, when your app holds it. Set it again in `onCheckedChange`.', table: { type: { summary: 'boolean' } } },
     defaultChecked: { control: false, description: 'The first value, when the box holds it.', table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } } },
     name: { control: false, description: 'The native attribute. A checked box is sent with its form under this name.', table: { type: { summary: 'string' } } },
@@ -27,11 +29,12 @@ type Story = StoryObj<typeof meta>
 const kinds = {
   empty: {},
   checked: { defaultChecked: true },
+  mixed: { indeterminate: true },
   invalid: { 'aria-invalid': true },
 } as const
 
 const States = () => (
-  <StateSheet rows={['empty', 'checked', 'invalid']} states={['rest', 'hover', 'pressed', 'focus', 'disabled']} show={(kind, state) =>
+  <StateSheet rows={['empty', 'checked', 'mixed', 'invalid']} states={['rest', 'hover', 'pressed', 'focus', 'disabled']} show={(kind, state) =>
     kind === 'invalid' && state === 'disabled' ? null : (
       <Checkbox {...kinds[kind]} data-shown={state} disabled={state === 'disabled'}>Add</Checkbox>
     )
@@ -50,6 +53,27 @@ export const Several: Story = {
       <Checkbox name="mail" value="offers">Offers</Checkbox>
     </fieldset>
   ),
+}
+
+const folders = ['Letters', 'Invoices', 'Photos']
+
+/** The box above stands for the list. It is mixed while only some of the list are chosen. */
+export const Mixed: Story = {
+  render: function Folders() {
+    const [chosen, setChosen] = useState(['Letters'])
+    const all = chosen.length === folders.length
+    return (
+      <fieldset style={{ margin: 0, padding: 0, border: 0, font: '400 1rem/1.5rem var(--pg-fonts-ui)' }}>
+        <legend style={{ padding: 0, fontWeight: 600 }}>Keep a copy of</legend>
+        <Checkbox checked={all} indeterminate={chosen.length > 0 && !all} onCheckedChange={(checked) => { setChosen(checked ? folders : []) }}>All folders</Checkbox>
+        <div style={{ paddingInlineStart: 'var(--pg-spacing-8)' }}>
+          {folders.map((name) => (
+            <Checkbox key={name} checked={chosen.includes(name)} onCheckedChange={(checked) => { setChosen(checked ? [...chosen, name] : chosen.filter((other) => other !== name)) }}>{name}</Checkbox>
+          ))}
+        </div>
+      </fieldset>
+    )
+  },
 }
 
 /** Long words wrap beside the box, and the box stays on the first line. */

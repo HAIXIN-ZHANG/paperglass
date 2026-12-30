@@ -4,7 +4,8 @@ import type { ReactNode } from 'react'
 import { flushSync } from 'react-dom'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach } from 'vitest'
-import { cdp, page } from 'vitest/browser'
+import { commands, page, userEvent } from 'vitest/browser'
+import type { Media } from './commands.ts'
 
 let root: Root
 beforeEach(() => {
@@ -30,6 +31,26 @@ export function failure(children: ReactNode) {
 export const button = (name: string) => page.getByRole('button', { name }).element() as HTMLButtonElement
 export const link = (name: string) => page.getByRole('link', { name }).element() as HTMLAnchorElement
 
-/** Sets media features such as prefers-reduced-motion. Without any, the system is as it was. */
-export const emulate = (features: Record<string, string> = {}) =>
-  cdp().send('Emulation.setEmulatedMedia', { features: Object.entries(features).map(([name, value]) => ({ name, value })) })
+/** Sets what the person chose in the system. Without a setting, the system is as it was. */
+export const emulate = (settings: Media = {}) => commands.media(settings)
+
+/** Waits until every dialog has come in. A slow computer measures it halfway otherwise. */
+export const atRest = async () => {
+  for (const dialog of document.querySelectorAll('dialog')) await Promise.allSettled(dialog.getAnimations().map((animation) => animation.finished))
+}
+
+/** Presses a button with the keyboard. In Safari a click does not give a button the focus. */
+export const press = async (element: HTMLElement) => {
+  element.focus()
+  await userEvent.keyboard('{Enter}')
+}
+
+/** Tab, from the top of the page or from what has the focus. Safari may pass over a link unless Alt is held. */
+export const tabToLink = async (target: HTMLAnchorElement) => {
+  const from = document.activeElement
+  await userEvent.tab()
+  if (document.activeElement === target) return
+  if (from instanceof HTMLElement && from !== document.body) from.focus()
+  else (document.activeElement as HTMLElement).blur()
+  await userEvent.keyboard('{Alt>}{Tab}{/Alt}')
+}

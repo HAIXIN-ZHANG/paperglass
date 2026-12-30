@@ -1,0 +1,46 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import * as TagsFieldStories from './TagsField.stories'
+
+<Meta of={TagsFieldStories} />
+
+# TagsField
+
+Several short answers that a person makes up.
+
+```tsx
+import { Field, TagsField } from 'paperglass'
+
+<Field label="Labels">
+  <TagsField name="label" defaultValue={['cup']} labels={labels} />
+</Field>
+```
+
+<Canvas of={TagsFieldStories.Playground} sourceState="none" />
+
+## When to use it
+
+- For the labels of a product, or a few names.
+
+## When not to use it
+
+- For answers from a list that you know. Those are several `Checkbox`.
+
+## In a field
+
+<Canvas of={TagsFieldStories.InAField} />
+
+## Keyboard
+
+- **Enter** or a comma ends one.
+- **Backspace** goes back to the last one, and once more takes it away.
+- **The left arrow** goes through them.
+
+## Props
+
+<Controls of={TagsFieldStories.Playground} />
+
+## Good to know
+
+- Pasted words with commas become several.
+- A form gets one entry for each, all under the same name.
+- `form.reset()` does not bring back its first value. Hold the value in your app, or give the component a new `key`.

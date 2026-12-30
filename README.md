@@ -8,16 +8,18 @@ Quiet, compact React components for content sites, admin tools and forms. Conten
 
 ## Components
 
-- `Button` does something on the page.
-- `ButtonLink` goes to another page, with the look of a button.
-- `TextLink` is a second way to go, beside a button or under a list.
-- `IconButton` is an action with an icon that everyone knows. It asks for a name, which a screen reader says.
-- `Checkbox` chooses one thing, or several from a list.
-- `TextField` takes one line of text.
-- `Field` gives a control its name, a hint and an error.
-- `Dialog` holds something to settle before going on. `DialogActions` places its buttons.
+| | |
+| --- | --- |
+| **Actions** | `Button`, `ButtonLink`, `IconButton`, `TextLink`, `CopyButton` |
+| **Fields** | `Field`, `TextField`, `TextArea`, `PasswordField`, `NumberField`, `CodeField`, `Select`, `Combobox`, `DatePicker`, `TagsField`, `FileUpload`, `Checkbox`, `RadioGroup`, `Switch`, `SegmentedControl`, `Slider` |
+| **Overlays** | `Dialog`, `Drawer`, `Menu`, `Popover`, `Tooltip` |
+| **Navigation** | `Tabs`, `Breadcrumbs`, `Pagination`, `Steps` |
+| **Content** | `Card`, `Accordion`, `Avatar`, `Badge` |
+| **Feedback** | `Notice`, `Toaster`, `Progress`, `Skeleton` |
 
-They are native elements with their native props and `ref`. All of them render on a server, and only `Dialog` needs code in the browser.
+Where the browser has a good element, the component is that element, with its native props and `ref`. Where it has none, such as a menu or a combobox, [Ark UI](https://ark-ui.com) does the keyboard and the focus inside. All of them render on a server.
+
+The words come from your app, those for a screen reader too, so the library works in every language. It brings no icons: use the set that you like.
 
 ## Use it
 
@@ -25,7 +27,7 @@ They are native elements with their native props and `ref`. All of them render o
 npm install paperglass
 ```
 
-Needs React 19. It works without Panda CSS and with it.
+Needs React 19. Ark UI comes with it, and an app that uses no part of it does not load it. It works without Panda CSS and with it.
 
 ### With plain CSS
 
@@ -40,6 +42,13 @@ All styles are in one cascade layer, `paperglass`, so the styles of your app win
 
 ```css
 @layer theme, base, paperglass, components, utilities;
+```
+
+A reset that is **not** in a layer wins too, and a rule such as `* { padding: 0 }` then takes the padding out of the buttons. Put it in a layer that comes first:
+
+```css
+@layer reset, paperglass;
+@layer reset { * { margin: 0; padding: 0; } }
 ```
 
 ### With Panda CSS 2
@@ -63,6 +72,24 @@ Set these attributes on `<html>`:
 | `data-theme` | `dark`. Light is the default. |
 | `data-accent` | `blue`. Graphite is the default. |
 | `data-corners` | `small`, `large` |
+
+The library styles its components and not your page. Give the page its ground and its words, and tell the browser about the dark, or its scroll bars stay light:
+
+```css
+body { background: var(--pg-colors-bg-canvas); color: var(--pg-colors-fg-default); }
+[data-theme='dark'] { color-scheme: dark; }
+```
+
+To follow the system, set the attribute before the page is drawn, with a script in the `<head>`:
+
+```html
+<script>
+  const dark = matchMedia('(prefers-color-scheme: dark)')
+  const follow = () => { document.documentElement.dataset.theme = dark.matches ? 'dark' : 'light' }
+  follow()
+  dark.addEventListener('change', follow)
+</script>
+```
 
 Any other accent takes one role and two values. Links, the focus ring and chosen rows follow it.
 

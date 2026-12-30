@@ -60,7 +60,7 @@ jobs:
         run: node packages/ui/scripts/release.ts planned "$VERSION"
         env:
           VERSION: ${{ needs.release.outputs.version }}
-      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npx playwright install --with-deps --only-shell chromium webkit
       - run: npm run check
       - run: npm run try -w paperglass -- "$RUNNER_TEMP/packed"
       - run: node packages/ui/scripts/release.ts packed "$RUNNER_TEMP/packed" "$VERSION"

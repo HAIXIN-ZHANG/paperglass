@@ -1,0 +1,33 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import * as BadgeStories from './Badge.stories'
+
+<Meta of={BadgeStories} />
+
+# Badge
+
+A word or two about the state of something.
+
+```tsx
+import { Badge } from 'paperglass'
+
+<Badge tone="success">Paid</Badge>
+```
+
+<Canvas of={BadgeStories.Playground} sourceState="none" />
+
+## When to use it
+
+- For a state that changes, such as paid, late or sent.
+
+## When not to use it
+
+- For a choice. That is a `TagsField` or a `Checkbox`.
+- For a long sentence. That is a `Notice`.
+
+## Tones
+
+<Canvas of={BadgeStories.Tones} />
+
+## Props
+
+<Controls of={BadgeStories.Playground} />

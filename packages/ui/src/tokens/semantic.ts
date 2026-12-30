@@ -57,7 +57,7 @@ export const colors = defineSemanticTokens.colors({
   border: {
     default: role('neutral.150', 'neutral.700', 'A hairline between things, and the edge of a disabled control. Decoration only.'),
     control: role('neutral.600', 'neutral.300', 'The edge of a checkbox or a radio.'),
-    field: role('neutral.450', 'neutral.450', 'The edge of a text field. At least 3:1 on every ground.'),
+    field: role('neutral.450', 'neutral.450', 'The edge of a text field, a text area or a select. At least 3:1 on every ground.'),
     rim: role('shadeLight.5', 'white.5', 'The faint edge of a groove.'),
   },
   state: {
@@ -67,6 +67,7 @@ export const colors = defineSemanticTokens.colors({
   },
   button: {
     hover: role('navy.8', 'white.14', 'Laid over a solid button under the pointer. It carries its own transparency: do not multiply it by an opacity.'),
+    danger: role('red.light', 'red.dark', 'The ground of a solid button that destroys something.'),
     pressed: role('navy.16', 'navyDeep.14', 'Laid over a solid button while pressed. It carries its own transparency: do not multiply it by an opacity.'),
   },
 })
@@ -86,7 +87,7 @@ export const sizes = defineSemanticTokens.sizes({
     field: control('40px', '44px', 'A text field.'),
     row: control('48px', '52px', 'A row of a list.'),
     menuRow: control('34px', '44px', 'A row of a menu.'),
-    choice: control('34px', '38px', 'One part of a segmented choice.'),
+    choice: control('34px', '38px', 'One part of a segmented choice. The area that answers a finger is 44.'),
     chip: control('32px', '32px', 'A chip. The area that answers a finger is 44.'),
     touch: control('44px', '44px', 'The least a finger can hit.'),
     checkbox: control('20px', '20px', 'The box of a checkbox. The whole row answers, and it is 44 high.'),

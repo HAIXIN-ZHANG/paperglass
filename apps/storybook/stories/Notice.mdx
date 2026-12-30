@@ -1,0 +1,37 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import * as NoticeStories from './Notice.stories'
+
+<Meta of={NoticeStories} />
+
+# Notice
+
+Something to know, in its place on the page.
+
+```tsx
+import { Notice } from 'paperglass'
+
+<Notice tone="warning" title="Two days late">We send it on Monday.</Notice>
+```
+
+<Canvas of={NoticeStories.Playground} sourceState="none" />
+
+## When to use it
+
+- For news about this part of the page that stays until it is over.
+
+## When not to use it
+
+- For something that went well just now. That is a toast, from `Toaster`.
+- For the error of one field. That goes in its `Field`.
+
+## Tones
+
+<Canvas of={NoticeStories.Tones} />
+
+## Props
+
+<Controls of={NoticeStories.Playground} />
+
+## Good to know
+
+- When it appears later, give it `role="status"`, or `role="alert"` if it cannot wait. A screen reader then says it.

@@ -1,0 +1,38 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import * as SkeletonStories from './Skeleton.stories'
+
+<Meta of={SkeletonStories} />
+
+# Skeleton
+
+Keeps the place of something that is on its way.
+
+```tsx
+import { Skeleton } from 'paperglass'
+
+<Skeleton style={{ width: '60%' }} />
+```
+
+<Canvas of={SkeletonStories.Playground} sourceState="none" />
+
+## When to use it
+
+- While a part of the page loads and its shape is known.
+
+## When not to use it
+
+- For a button that works. Set `loading` on the `Button`.
+- For something with a known end. That is a `Progress`.
+
+## With the real shape
+
+<Canvas of={SkeletonStories.Person} />
+
+## Props
+
+<Controls of={SkeletonStories.Playground} />
+
+## Good to know
+
+- It does not move. A still page is easier to read around.
+- A screen reader passes it by. Put `aria-busy="true"` on the part that loads.

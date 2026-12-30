@@ -1,0 +1,43 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import * as SliderStories from './Slider.stories'
+
+<Meta of={SliderStories} />
+
+# Slider
+
+A value between two ends, for when about right is enough.
+
+```tsx
+import { Field, Slider } from 'paperglass'
+
+<Field label="Deliver within">
+  <Slider min={1} max={50} defaultValue={12} />
+</Field>
+```
+
+<Canvas of={SliderStories.Playground} sourceState="none" />
+
+## When to use it
+
+- For a volume, a distance or a size that a person tries out.
+
+## When not to use it
+
+- For an exact number. That is a `NumberField`.
+
+## With the value in words
+
+<Canvas of={SliderStories.InAField} />
+
+## Keyboard
+
+- **The arrow keys** move it by one `step`.
+- **Home** and **End** go to the ends.
+
+## Props
+
+<Controls of={SliderStories.Playground} />
+
+## Good to know
+
+- It is a native `input`, so it has one thumb. There is none for a range with two ends.

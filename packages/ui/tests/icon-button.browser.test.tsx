@@ -46,8 +46,16 @@ test('it is a square of 36 px for a mouse, with an icon of 20 px', () => {
 })
 
 test('it keeps an edge when the system replaces the colours', async () => {
-  await emulate({ 'forced-colors': 'active' })
+  await emulate({ forcedColors: 'active' })
   show(<><IconButton label="Close">{icon}</IconButton><IconButton label="Search" disabled>{icon}</IconButton></>)
   expect(getComputedStyle(button('Close')).borderTopStyle).toBe('solid')
   expect(getComputedStyle(button('Search')).color).not.toBe(getComputedStyle(button('Close')).color)
+})
+
+test('one that stays on looks it, also when the system replaces the colours', async () => {
+  show(<><IconButton label="Pin" aria-pressed>{icon}</IconButton><IconButton label="Mute" aria-pressed={false}>{icon}</IconButton></>)
+  const ground = (name: string) => getComputedStyle(button(name)).backgroundColor
+  expect(ground('Pin')).not.toBe(ground('Mute'))
+  await emulate({ forcedColors: 'active' })
+  expect(ground('Pin')).not.toBe(ground('Mute'))
 })

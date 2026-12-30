@@ -1,0 +1,44 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import * as TooltipStories from './Tooltip.stories'
+
+<Meta of={TooltipStories} />
+
+# Tooltip
+
+A few words about a control, for a pointer and for the keyboard.
+
+```tsx
+import { IconButton, Tooltip } from 'paperglass'
+
+<Tooltip words="Print the label">
+  <IconButton label="Print the label"><Printer /></IconButton>
+</Tooltip>
+```
+
+<Canvas of={TooltipStories.Playground} sourceState="none" />
+
+## When to use it
+
+- For the name of an `IconButton`.
+
+## When not to use it
+
+- For something that a person needs. **A finger never sees it.**
+- On text or on something that cannot have the focus.
+
+## More than the name
+
+<Canvas of={TooltipStories.MoreWords} />
+
+## Keyboard
+
+- It comes when the control has the focus.
+- **Escape** takes it away.
+
+## Props
+
+<Controls of={TooltipStories.Playground} />
+
+## Good to know
+
+- When the words are the same as the `label` of the `IconButton`, a screen reader says them once.

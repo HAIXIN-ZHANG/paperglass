@@ -1,16 +1,18 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Button, type ButtonProps } from 'paperglass'
+import { useEffect, useState } from 'react'
 import { fn } from 'storybook/test'
 import { FourThemes, Row, StateSheet } from './sheet.tsx'
 
 const meta = {
-  title: 'Components/Button',
+  title: 'Actions/Button',
   component: Button,
   args: { children: 'Save', onClick: fn() },
   argTypes: {
     children: { control: 'text', description: 'The words, and an icon before them if it helps.', table: { type: { summary: 'ReactNode' } } },
-    variant: { control: 'inline-radio', options: ['primary', 'secondary', 'plain'] },
+    variant: { control: 'inline-radio', options: ['primary', 'secondary', 'plain', 'danger'] },
     size: { control: 'inline-radio', options: ['md', 'lg'] },
+    loading: { control: 'boolean' },
     disabled: {
       control: 'boolean',
       description: 'The native attribute. The button cannot be pressed and Tab passes over it.',
@@ -29,8 +31,8 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-const variants = ['primary', 'secondary', 'plain'] as const
-const states = ['rest', 'hover', 'pressed', 'focus', 'disabled'] as const
+const variants = ['primary', 'secondary', 'plain', 'danger'] as const
+const states = ['rest', 'hover', 'pressed', 'focus', 'disabled', 'loading'] as const
 
 const PlusIcon = () => (
   <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
@@ -40,7 +42,7 @@ const PlusIcon = () => (
 
 const States = (props: Pick<ButtonProps, 'size'>) => (
   <StateSheet rows={variants} states={states} show={(variant, state) => (
-    <Button {...props} variant={variant} data-shown={state} disabled={state === 'disabled'}>Add</Button>
+    <Button {...props} variant={variant} data-shown={state} disabled={state === 'disabled'} loading={state === 'loading'}>Add</Button>
   )} />
 )
 
@@ -77,6 +79,24 @@ export const WithIcon: Story = {
       <Button variant="plain"><PlusIcon />New</Button>
     </Row>
   ),
+}
+
+/** The ring takes the place of the words, and the button keeps its width and the focus. Press it. */
+export const Loading: Story = {
+  render: function Saves() {
+    const [saving, setSaving] = useState(false)
+    useEffect(() => {
+      if (!saving) return
+      const done = setTimeout(() => { setSaving(false) }, 2000)
+      return () => { clearTimeout(done) }
+    }, [saving])
+    return (
+      <Row>
+        <Button loading={saving} onClick={() => { setSaving(true) }}>Save changes</Button>
+        <span role="status">{saving ? 'Saving…' : ''}</span>
+      </Row>
+    )
+  },
 }
 
 export const Disabled: Story = {

@@ -3,7 +3,7 @@ import { ButtonLink, TextLink, type TextLinkProps } from 'paperglass'
 import { FourThemes, Row, StateSheet } from './sheet.tsx'
 
 const meta = {
-  title: 'Components/TextLink',
+  title: 'Actions/TextLink',
   component: TextLink,
   args: { children: 'See all updates', href: '#updates' },
   argTypes: {

@@ -1,0 +1,52 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import * as MenuStories from './Menu.stories'
+
+<Meta of={MenuStories} />
+
+# Menu
+
+A list of things to do.
+
+```tsx
+import { IconButton, Menu, MenuItem, MenuSeparator } from 'paperglass'
+
+<Menu trigger={<IconButton label="More"><Dots /></IconButton>}>
+  <MenuItem onSelect={edit}>Edit</MenuItem>
+  <MenuItem href="/orders/1042">Open</MenuItem>
+  <MenuSeparator />
+  <MenuItem tone="danger" onSelect={cancel}>Cancel the order</MenuItem>
+</Menu>
+```
+
+<Canvas of={MenuStories.Playground} sourceState="none" />
+
+## When to use it
+
+- For things to do that are used less often than the buttons in sight.
+
+## When not to use it
+
+- For an answer in a form. That is a `Select`.
+- For the first action of a page. That is a `Button`.
+
+## In groups
+
+<Canvas of={MenuStories.Groups} />
+
+## In a dialog
+
+<Canvas of={MenuStories.InsideADialog} />
+
+## Keyboard
+
+- **Enter** or **Down** opens it.
+- **The arrow keys** go through it, and a letter jumps to a word.
+- **Escape** closes it, and not the dialog around it.
+
+## Props
+
+<Controls of={MenuStories.Playground} />
+
+## Good to know
+
+- There is no menu in a menu.

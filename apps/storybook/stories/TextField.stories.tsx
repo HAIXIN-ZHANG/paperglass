@@ -1,12 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { TextField } from 'paperglass'
+import { IconButton, TextField } from 'paperglass'
 import { FourThemes, StateSheet } from './sheet.tsx'
+import { Cross, Glass } from './signs.tsx'
 
 const native = (description: string, type: string, value?: string) =>
   ({ description, table: { type: { summary: type }, ...(value && { defaultValue: { summary: value } }) } })
 
 const meta = {
-  title: 'Components/TextField',
+  title: 'Fields/TextField',
   component: TextField,
   args: { 'aria-label': 'Email', placeholder: 'name@example.com' },
   argTypes: {
@@ -48,6 +49,9 @@ export const ReadOnly: Story = { args: { readOnly: true, defaultValue: 'jo@examp
 
 /** Every state side by side, held in place. */
 export const AllStates: Story = { render: () => <States /> }
+
+/** An icon for the eye, and one control. */
+export const WithIcon: Story = { render: () => <div style={{ maxWidth: '20rem' }}><TextField type="search" aria-label="Search orders" defaultValue="Mia" icon={<Glass />} action={<IconButton label="Empty the field"><Cross /></IconButton>} /></div> }
 
 /** The four themes at once. */
 export const Themes: Story = {

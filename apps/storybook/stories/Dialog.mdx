@@ -16,7 +16,7 @@ import { Button, Dialog, DialogActions } from 'paperglass'
   <p>You cannot get it back.</p>
   <DialogActions>
     <Button autoFocus variant="secondary" onClick={() => setOpen(false)}>Keep it</Button>
-    <Button onClick={remove}>Delete</Button>
+    <Button variant="danger" onClick={remove}>Delete</Button>
   </DialogActions>
 </Dialog>
 ```
@@ -31,8 +31,8 @@ import { Button, Dialog, DialogActions } from 'paperglass'
 ## When not to use it
 
 - For extra information. Put it on the page.
-- For a long form or several steps. Give them a page of their own.
-- To say that something went well.
+- For a long form or several steps. Give them a page of their own, or a `Drawer`.
+- To say that something went well. Use a `Toaster`.
 
 ## Open and close
 
@@ -102,7 +102,7 @@ Every other prop of a native `dialog` works too, and so does `ref`, apart from `
 
 ## On a server
 
-`Dialog` is the only component here that runs in the browser. With `open` set from the start, the server sends its content hidden, and it opens when React takes over. Without JavaScript it stays closed.
+`Dialog` runs in the browser. With `open` set from the start, the server sends its content hidden, and it opens when React takes over. Without JavaScript it stays closed.
 
 ## Known limits
 
@@ -111,4 +111,3 @@ Every other prop of a native `dialog` works too, and so does `ref`, apart from `
 - Safari does not move the focus to a button that was clicked. After a click there the focus has no button to go back to.
 - When the browser closes the dialog by itself and your app refuses, it opens again and the focus starts anew. This can happen with the back gesture of a phone.
 - Keep the title short. A long one leaves little room on a low screen, or scrolls away with the cross.
-- There is no button for dangerous actions yet, and no sheet from the lower edge of a phone.

@@ -1,0 +1,57 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import * as DatePickerStories from './DatePicker.stories'
+
+<Meta of={DatePickerStories} />
+
+# DatePicker
+
+One day, written or found in a calendar.
+
+```tsx
+import { DatePicker, Field } from 'paperglass'
+
+<Field label="Day of delivery">
+  <DatePicker name="day" locale="en-GB" placeholder="dd/mm/yyyy" labels={labels} />
+</Field>
+```
+
+<Canvas of={DatePickerStories.Playground} sourceState="none" />
+
+## When to use it
+
+- For a day near today.
+
+## When not to use it
+
+- For a birthday. Three fields for the day, the month and the year are faster.
+
+## In a field
+
+<Canvas of={DatePickerStories.InAField} />
+
+## In another language
+
+<Canvas of={DatePickerStories.Chinese} />
+
+## Keyboard
+
+- **The arrow keys** move by a day or a week.
+- **Page Up** and **Page Down** move by a month.
+- **Escape** closes the calendar.
+
+## Props
+
+<Controls of={DatePickerStories.Playground} />
+
+## Good to know
+
+- Your app and the form always get `2026-12-30`, in every language.
+- Press the month above the days to choose another month, and once more to choose a year.
+- It takes one day. There is nothing yet for a first and a last day.
+- `form.reset()` does not bring back its first value. Hold the value in your app, or give the component a new `key`.
+
+## Good to know
+
+- A day is taken when the person leaves the field or presses Enter. Nothing is guessed: `31/02/2026`, a word, or a day before `min` or after `max` stays in sight as it was written. Your app gets `null`, nothing is sent, and the browser holds the form back and says why, also when the field is not `required`.
+- Until a day is taken, the browser holds the form back too, so the day from before is not sent by mistake. A form with `noValidate` does not wait.
+- `2026-12-30` can be written in every language.

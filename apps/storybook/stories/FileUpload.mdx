@@ -1,0 +1,43 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import * as FileUploadStories from './FileUpload.stories'
+
+<Meta of={FileUploadStories} />
+
+# FileUpload
+
+A place to drop files or to choose them.
+
+```tsx
+import { Field, FileUpload } from 'paperglass'
+
+<Field label="Photos">
+  <FileUpload maxFiles={3} accept={['image/png']} onFilesChange={setPhotos}
+    labels={{ choose: 'Choose files', remove: (name) => `Remove ${name}` }}>
+    Drop photos here, PNG only.
+  </FileUpload>
+</Field>
+```
+
+<Canvas of={FileUploadStories.Playground} sourceState="none" />
+
+## When to use it
+
+- For one file or a few.
+
+## With an error
+
+<Canvas of={FileUploadStories.InAField} />
+
+## Keyboard
+
+- **Tab** moves to the button. Nobody has to drop anything.
+
+## Props
+
+<Controls of={FileUploadStories.Playground} />
+
+## Good to know
+
+- It holds the files. Sending them, and saying how far that is, belongs to your app. Use a `Progress`.
+- Files that do not fit are turned away. Say why in the `error`, from `onReject`.
+- A check in the browser is a help and no protection. Check on the server too.

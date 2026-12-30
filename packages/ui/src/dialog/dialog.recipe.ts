@@ -6,6 +6,16 @@ const canMove = '@media (prefers-reduced-motion: no-preference)'
 const opens = 'token(durations.window) token(easings.standard)'
 const margins = 'calc(2 * token(spacing.4))'
 
+/** From edge to edge, and a strip of the page stays in sight, which closes it. */
+const atTheSide = {
+  width: `min(token(sizes.window.dialog), 100% - token(spacing.10))`,
+  maxWidth: 'none',
+  height: `var(--${prefix}-dialog-room, 100dvh)`,
+  maxHeight: 'none',
+  marginBlock: '0',
+}
+const slidesFrom = (transform: string) => ({ '@starting-style': { transform } })
+
 export const dialogRecipe = defineSlotRecipe({
   className: 'dialog',
   description: 'A window over the page.',
@@ -85,6 +95,27 @@ export const dialogRecipe = defineSlotRecipe({
       '& > p': { margin: '0' },
     },
   },
+  variants: {
+    place: {
+      center: {},
+      start: { root: { ...atTheSide, marginInline: '0 auto', borderStartStartRadius: '0', borderEndStartRadius: '0', [canMove]: slidesFrom('translateX(calc(-1 * token(spacing.12)))') } },
+      end: { root: { ...atTheSide, marginInline: 'auto 0', borderStartEndRadius: '0', borderEndEndRadius: '0', [canMove]: slidesFrom('translateX(token(spacing.12))') } },
+      bottom: {
+        root: {
+          width: '100%',
+          maxWidth: '100%',
+          marginBlock: 'auto 0',
+          borderEndStartRadius: '0',
+          borderEndEndRadius: '0',
+          boxShadow: 'sheet',
+          [canMove]: slidesFrom('translateY(token(spacing.12))'),
+        },
+        // Clear of the bar at the lower edge of a phone.
+        content: { paddingBlockEnd: 'max(token(spacing.6), env(safe-area-inset-bottom))' },
+      },
+    },
+  },
+  defaultVariants: { place: 'center' },
 })
 
 export const dialogActionsRecipe = defineRecipe({
