@@ -9,13 +9,17 @@ export interface FieldProps extends Omit<ComponentProps<'div'>, 'children'> {
   label?: ReactNode
   /** A hint that stays, such as what the answer is for. */
   description?: ReactNode
-  /** What is wrong and how to put it right. Empty means that nothing is wrong. */
+  /**
+   * What is wrong and how to put it right. Nothing is wrong with `null`, `false`, spaces, or a list or a
+   * fragment of only those. A component always counts, also when it renders nothing, so leave it out
+   * yourself: `error={hasError ? <Message /> : null}`.
+   */
   error?: ReactNode
   /** One `TextField` or `Checkbox`, or a component of your own that hands its props on to one. */
   children: ReactElement<ControlProps>
 }
 
-/** Whether React would show anything for it. A text of spaces says nothing. */
+/** Whether there is something to show. A text of spaces says nothing. What a component will render is not known here, so it counts. */
 const says = (node: ReactNode): boolean =>
   Children.toArray(node).some((part) => {
     if (typeof part === 'string') return part.trim() !== ''
@@ -26,13 +30,17 @@ const says = (node: ReactNode): boolean =>
 export function Field({ label, description, error, children, className, ...props }: FieldProps) {
   const ownId = useId()
   const control = Children.only(children)
+  if (control.type === Fragment) {
+    throw new Error('Field needs the control itself as its child, not a fragment around it, which cannot hand on the name and the error. Take the fragment away, or move what is in it into a component that hands its props on to the control.')
+  }
   if (typeof control.type === 'string' && !['input', 'select', 'textarea'].includes(control.type)) {
     throw new Error(`Field needs the control itself as its child, not a <${control.type}> around it. Move the wrapper into a component that hands its props on to the control. If this is a Checkbox that a server component gave to a client component, put the Field in the server component too.`)
   }
 
   const id = control.props.id ?? ownId
-  const errorId = says(error) ? `${id}-error` : undefined
-  const descriptionId = says(description) ? `${id}-description` : undefined
+  // Not made from the id of the app, which may have given `email-error` to something else.
+  const errorId = says(error) ? `${ownId}-error` : undefined
+  const descriptionId = says(description) ? `${ownId}-description` : undefined
   const describedBy = [control.props['aria-describedby'], errorId, descriptionId].filter(Boolean).join(' ')
   const labelled = says(label)
   const styles = field({ labelled })

@@ -26,20 +26,24 @@ function lockPage() {
   const root = document.documentElement
   // A page scrolls by the `overflow` of the body, unless the root has one of its own.
   const page = getComputedStyle(root).overflow === 'visible' ? document.body : root
-  const { overflow } = page.style
+  // Each may be the only one that says something: `overflow` is empty when the page has set one direction,
+  // and a direction is empty when `overflow` holds a variable.
+  const overflow = ['overflow', 'overflow-x', 'overflow-y'].map((name) => [name, page.style.getPropertyValue(name), page.style.getPropertyPriority(name)] as const)
   const { scrollbarGutter, paddingRight } = root.style
   const width = () => root.getBoundingClientRect().width
   const before = width()
 
   // The place of a scroll bar stays free, so nothing moves sideways.
   if (window.innerWidth > root.clientWidth) root.style.scrollbarGutter = 'stable'
-  page.style.overflow = 'hidden'
+  // Important, because a style sheet may insist that the page scrolls.
+  page.style.setProperty('overflow', 'hidden', 'important')
   // Chromium keeps no place for a scroll bar that the app has drawn itself.
   const gained = width() - before
   if (gained > 0) root.style.paddingRight = `calc(${getComputedStyle(root).paddingRight} + ${gained}px)`
 
   return () => {
-    page.style.overflow = overflow
+    page.style.removeProperty('overflow')
+    for (const [name, value, priority] of overflow) if (value) page.style.setProperty(name, value, priority)
     Object.assign(root.style, { scrollbarGutter, paddingRight })
   }
 }

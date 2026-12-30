@@ -74,7 +74,7 @@ The buttons are inside the `form`, so **Enter** in the field sends it. An error 
 
 ## Size
 
-420 px wide, and on a phone as wide as the screen with 16 px on each side. Long content scrolls, and the title and the cross stay.
+420 px wide, and on a phone as wide as the screen with 16 px on each side. Long content scrolls, and the title and the cross stay. When they would take more than half of the height, on a low screen or with large text, they scroll away with the content.
 
 <Canvas of={DialogStories.LongContent} sourceState="none" />
 
@@ -110,5 +110,5 @@ Every other prop of a native `dialog` works too, and so does `ref`, apart from `
 - An element that is hidden, such as a closed menu, also hides the dialog inside it.
 - Safari does not move the focus to a button that was clicked. After a click there the focus has no button to go back to.
 - When the browser closes the dialog by itself and your app refuses, it opens again and the focus starts anew. This can happen with the back gesture of a phone.
-- Keep the title short. It stays on top, so a long one leaves little room on a low screen.
+- Keep the title short. A long one leaves little room on a low screen, or scrolls away with the cross.
 - There is no button for dangerous actions yet, and no sheet from the lower edge of a phone.

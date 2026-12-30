@@ -38,7 +38,19 @@ Around a `Checkbox`, leave it out. The words of the checkbox are its name, and a
 
 ## The error
 
-Say what is wrong and how to put it right. While there is an error, the field shows it with a sign, the edge is red, and a screen reader hears it with the control. When `error` is empty again, all of that goes. Spaces, `false` and an empty list count as empty.
+Say what is wrong and how to put it right. While there is an error, the field shows it with a sign, the edge is red, and a screen reader hears it with the control. When `error` is empty again, all of that goes.
+
+Empty is `null`, `undefined`, `false`, a text of spaces, and a list or a fragment of only those. The number `0` is not empty.
+
+A component is never empty, also when it renders nothing: `Field` cannot know that before React renders it. So decide outside of it:
+
+```tsx
+<Field label="Email" error={hasError ? <Message /> : null}>
+  <TextField name="email" />
+</Field>
+```
+
+With `error={<Message />}` alone, the field is always marked as wrong. The same goes for `label` and `description`.
 
 `Field` does not check anything. Your app decides when something is wrong.
 
@@ -54,7 +66,11 @@ After a failed submit, move the focus to the first field with an error. A screen
 
 ## The control
 
-`Field` takes one child: the control, or a component of yours that hands its props on to the control.
+`Field` takes one child: the control, or a component of yours that hands its props on to the control. It gives that child three props:
+
+- `id`, which ties the label to it. An `id` that you put on the child stays.
+- `aria-describedby`, with the ids of the error and the hint. The ids that you put on the child stay in front of them.
+- `aria-invalid`, only while there is an error.
 
 ```tsx
 function PriceField(props: TextFieldProps) {
@@ -64,7 +80,19 @@ function PriceField(props: TextFieldProps) {
 <Field label="Price"><PriceField name="price" /></Field>
 ```
 
-It gives the child an `id`, `aria-describedby` and `aria-invalid`. An `id` of yours stays, and so do the ids that you put in `aria-describedby`.
+When your component describes the control too, join its id with the ones it gets. Setting `aria-describedby` after `{...props}` without them would lose the error.
+
+```tsx
+function PriceField({ 'aria-describedby': describedBy, ...props }: TextFieldProps) {
+  const currencyId = useId()
+  return (
+    <div className="price">
+      <TextField {...props} inputMode="decimal" aria-describedby={[describedBy, currencyId].filter(Boolean).join(' ')} />
+      <span id={currencyId}>In euros</span>
+    </div>
+  )
+}
+```
 
 `required`, `disabled` and `name` belong on the control and not on the field.
 
@@ -87,6 +115,6 @@ Every other prop of a native `div` works too, and so does `ref`. Change a value 
 
 - An error that appears while the focus is somewhere else is not announced, for example one that comes from the server after a while. Move the focus to the field, as above.
 - A component of yours that drops the props it gets leaves the control without a name. `Field` cannot see that.
-- An element around the control, such as a `div`, is an error. Put it in a component of yours.
+- An element around the control, such as a `div`, throws an error, and so does a fragment. Put it in a component of yours.
 - `Field` works in a server component. One mix does not: a client component with a `Field` cannot take a `Checkbox` from a server component, because it gets the finished `label` and not the control. It throws an error that says so. Put both on the same side.
 - There is no mark for a required field. Say it in the label, or say which fields may stay empty.

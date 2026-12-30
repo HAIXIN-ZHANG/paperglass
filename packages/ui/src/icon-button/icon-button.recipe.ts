@@ -1,6 +1,6 @@
 import { defineRecipe } from '@pandacss/dev/define'
 import { overlay } from '../overlay.ts'
-import { changeOfColour, focusRing, forcedColors, quietStates } from '../states.ts'
+import { changeOfColour, focusRing, forcedColors, quietStates, whenHidden } from '../states.ts'
 
 export const iconButtonRecipe = defineRecipe({
   className: 'icon-button',
@@ -13,6 +13,7 @@ export const iconButtonRecipe = defineRecipe({
     display: 'inline-flex',
     alignItems: 'center',
     justifyContent: 'center',
+    ...whenHidden,
     flex: 'none',
     width: 'control.tool',
     height: 'control.tool',

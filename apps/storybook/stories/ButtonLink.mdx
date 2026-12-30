@@ -46,6 +46,25 @@ import { Link } from 'react-router'
 
 The component has to pass `className` and the other props on to its `a`.
 
+When you write the type yourself, as in `<ButtonLink<typeof Link>>`, `as` is still needed. Without it there would be a plain `a` that goes nowhere.
+
+### A link with an `as` of its own
+
+The `Link` of Next.js has an `as` too: the address that the browser shows. Here `as` names the component, so give the other one a new name in a component of yours:
+
+```tsx
+import Link from 'next/link'
+import type { ComponentProps } from 'react'
+
+type NextLinkProps = ComponentProps<typeof Link>
+
+function AppLink({ shownAs, ...props }: Omit<NextLinkProps, 'as'> & { shownAs?: NextLinkProps['as'] }) {
+  return <Link {...props} as={shownAs} />
+}
+
+<ButtonLink as={AppLink} href="/guide?chapter=3" shownAs="/guide/3">Read chapter 3</ButtonLink>
+```
+
 ## Sizes
 
 `md` is 40 px high for a mouse and 44 px for a finger. `lg` is always 44 px and is meant for the first action of a page.

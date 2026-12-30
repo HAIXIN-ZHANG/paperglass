@@ -1,6 +1,6 @@
 import { defineRecipe } from '@pandacss/dev/define'
 import { overlay } from '../overlay.ts'
-import { changeOfColour, focusRing, hover, pointer, pressed } from '../states.ts'
+import { changeOfColour, focusRing, hover, pointer, pressed, whenHidden } from '../states.ts'
 
 export const textLinkRecipe = defineRecipe({
   className: 'text-link',
@@ -11,6 +11,7 @@ export const textLinkRecipe = defineRecipe({
     boxSizing: 'border-box',
     display: 'inline-flex',
     alignItems: 'center',
+    ...whenHidden,
     position: 'relative',
     // Keeps the ground below on top of whatever the link lies on.
     isolation: 'isolate',

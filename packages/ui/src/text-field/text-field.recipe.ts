@@ -1,5 +1,5 @@
 import { defineRecipe } from '@pandacss/dev/define'
-import { fade, forcedColors, pointer } from '../states.ts'
+import { fade, forcedColors, pointer, whenHidden } from '../states.ts'
 
 const invalid = '&[aria-invalid="true"]'
 
@@ -12,6 +12,7 @@ export const textFieldRecipe = defineRecipe({
     appearance: 'none',
     boxSizing: 'border-box',
     display: 'block',
+    ...whenHidden,
     width: '100%',
     minWidth: '0',
     minHeight: 'control.field',

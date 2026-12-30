@@ -1,6 +1,6 @@
 import { defineRecipe } from '@pandacss/dev/define'
 import { overlay } from '../overlay.ts'
-import { changeOfColour, focusRing, forcedColors, hover, pointer, pressed, quietStates } from '../states.ts'
+import { changeOfColour, focusRing, forcedColors, hover, pointer, pressed, quietStates, whenHidden } from '../states.ts'
 
 const canMove = '@media (prefers-reduced-motion: no-preference)'
 
@@ -27,6 +27,7 @@ export const buttonRecipe = defineRecipe({
     display: 'inline-flex',
     alignItems: 'center',
     justifyContent: 'center',
+    ...whenHidden,
     gap: '2',
     margin: '0',
     paddingBlock: '1',

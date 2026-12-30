@@ -1,5 +1,5 @@
 import { defineRecipe, defineSlotRecipe } from '@pandacss/dev/define'
-import { forcedColors } from '../states.ts'
+import { forcedColors, whenHidden } from '../states.ts'
 
 const canMove = '@media (prefers-reduced-motion: no-preference)'
 const opens = 'token(durations.window) token(easings.standard)'
@@ -39,7 +39,7 @@ export const dialogRecipe = defineSlotRecipe({
         },
       },
     },
-    // All of it scrolls, so the arrow keys work from the cross too. The header stays on top.
+    // All of it scrolls, so the arrow keys work from the cross too. The header stays on top while there is room.
     panel: {
       boxSizing: 'border-box',
       flex: '1',
@@ -94,6 +94,7 @@ export const dialogActionsRecipe = defineRecipe({
     flexWrap: 'wrap',
     justifyContent: 'flex-end',
     gap: '2',
+    ...whenHidden,
     '@media (width < 480px)': { '& > *': { flex: '1' } },
   },
 })

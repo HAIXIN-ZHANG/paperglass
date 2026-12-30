@@ -13,7 +13,7 @@ const optimizeDeps = { include: ['react-dom', 'react-dom/server'] }
 export default defineConfig({
   test: {
     projects: [
-      { test: { name: 'tokens', root: 'packages/ui', include: ['tests/tokens.test.ts'] } },
+      { test: { name: 'tokens', root: 'packages/ui', include: ['tests/tokens.test.ts', 'tests/package.test.ts'] } },
       {
         optimizeDeps,
         test: { name: 'browser', root: 'packages/ui', include: ['tests/*.browser.test.{ts,tsx}'], browser: chromium() },
