@@ -126,19 +126,22 @@ export function Combobox({ options, value, defaultValue, onValueChange, labels, 
           <Ark.Trigger asChild><IconButton label={labels.open}><Down /></IconButton></Ark.Trigger>
         </span>
       </Ark.Control>
-      <Ark.Positioner ref={toTopLayer} popover="manual" className={styles.layer}>
-        <div className={styles.panel}>
-          <Ark.Content className={styles.list} aria-label={field['aria-label'] ?? labels.open}>
-            {collection.items.map((option) => (
-              <Ark.Item key={option.value} item={option} className={row.root}>
-                <Ark.ItemText className={row.words}>{option.label}</Ark.ItemText>
-                <Ark.ItemIndicator className={styles.sign}><Tick /></Ark.ItemIndicator>
-              </Ark.Item>
-            ))}
-          </Ark.Content>
-          {collection.size === 0 && <div className={styles.empty}>{labels.empty}</div>}
-        </div>
-      </Ark.Positioner>
+      {/* Ark takes it away with the next frame that is drawn, for a list that fades. This one goes at once. */}
+      <Ark.Context>{({ open }) => open && (
+        <Ark.Positioner ref={toTopLayer} popover="manual" className={styles.layer}>
+          <div className={styles.panel}>
+            <Ark.Content className={styles.list} aria-label={field['aria-label'] ?? labels.open}>
+              {collection.items.map((option) => (
+                <Ark.Item key={option.value} item={option} className={row.root}>
+                  <Ark.ItemText className={row.words}>{option.label}</Ark.ItemText>
+                  <Ark.ItemIndicator className={styles.sign}><Tick /></Ark.ItemIndicator>
+                </Ark.Item>
+              ))}
+            </Ark.Content>
+            {collection.size === 0 && <div className={styles.empty}>{labels.empty}</div>}
+          </div>
+        </Ark.Positioner>
+      )}</Ark.Context>
     </Ark.Root>
   )
 }

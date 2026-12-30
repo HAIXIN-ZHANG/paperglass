@@ -191,6 +191,18 @@ test('a combobox does not keep words that are no answer, also when its list was 
   await expect.poll(state).toEqual(['', '', false])
 })
 
+test('the list of a combobox goes when it closes, also while the browser draws nothing', async () => {
+  show(<App first={null} control={kinds[0].control} decide={accept} />)
+  await userEvent.fill(input(), 'Bo')
+  await userEvent.keyboard('{ArrowDown}')
+  await expect.poll(() => options()[0]?.hasAttribute('data-highlighted')).toBe(true)
+  const frame = vi.spyOn(window, 'requestAnimationFrame').mockReturnValue(0)
+  try {
+    await userEvent.keyboard('{Enter}')
+    await expect.poll(() => [input().value, input().ariaExpanded, options().length]).toEqual(['Bob', 'false', 0])
+  } finally { frame.mockRestore() }
+})
+
 test('a combobox can be written in from the middle', async () => {
   show(<App first={null} control={kinds[0].control} decide={accept} />)
   await userEvent.fill(input(), 'Crol')
