@@ -25,8 +25,11 @@ const kinds: [Kind, Kind] = [
       await expect.poll(() => options().map((option) => option.textContent)).toEqual(['Bob'])
       await userEvent.keyboard('{ArrowDown}')
       await expect.poll(() => options()[0]?.hasAttribute('data-highlighted')).toBe(true)
+      // Enter goes to what has the focus, so a lost focus is told apart from a list that does not close.
+      const place = () => [document.activeElement?.id, field.ariaExpanded, options().length]
+      await expect.poll(place).toEqual([field.id, 'true', 1])
       await userEvent.keyboard('{Enter}')
-      await expect.poll(options).toHaveLength(0)
+      await expect.poll(place).toEqual([field.id, 'false', 0])
     },
   },
   {
