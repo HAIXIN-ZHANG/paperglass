@@ -1,0 +1,33 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import * as StepsStories from './Steps.stories'
+
+<Meta of={StepsStories} />
+
+# Steps
+
+The parts of a longer way, and where one is.
+
+```tsx
+import { Steps } from 'paperglass'
+
+<Steps label="Checkout" steps={['Cart', 'Address', 'Pay']} current={1} doneLabel="Done" />
+```
+
+<Canvas of={StepsStories.Playground} sourceState="none" />
+
+## When to use it
+
+- For three to five steps in a fixed order.
+
+## When not to use it
+
+- For parts that can be opened in any order. Those are `Tabs`.
+
+## Props
+
+<Controls of={StepsStories.Playground} />
+
+## Good to know
+
+- It shows the steps and does not lead there.
+- On a phone the steps stand under each other.

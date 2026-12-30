@@ -1,0 +1,28 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import * as CopyButtonStories from './CopyButton.stories'
+
+<Meta of={CopyButtonStories} />
+
+# CopyButton
+
+Puts a text on the clipboard, and shows a tick for a moment.
+
+```tsx
+import { CopyButton } from 'paperglass'
+
+<CopyButton label="Copy the link" copiedLabel="Copied" value="https://example.com" />
+```
+
+<Canvas of={CopyButtonStories.Playground} sourceState="none" />
+
+## When to use it
+
+- Beside a link, a number or a piece of code.
+
+## Props
+
+<Controls of={CopyButtonStories.Playground} />
+
+## Good to know
+
+- A screen reader hears `copiedLabel`.

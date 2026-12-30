@@ -57,9 +57,17 @@ Every prop of a native `input` works too, and so does `ref`. Change a value here
 <Canvas of={TextFieldStories.Playground} />
 <Controls of={TextFieldStories.Playground} />
 
+## With an icon or a control
+
+`icon` stands at the start and is for the eye only. `action` is one `IconButton` at the end. The library brings no icons: use the set that you like.
+
+An `action` that comes and goes is always written, `action={words ? <IconButton … /> : undefined}`. Then the `input` stays the same one, with its words and its focus.
+
+<Canvas of={TextFieldStories.WithIcon} />
+
 ## Known limits
 
-- There is no place for an icon or a unit inside the field yet.
-- The small arrows of `number` and the cross of `search` are those of the browser, and look different in each.
-- For a date or a time there is nothing yet.
+- There is no place for a unit inside the field yet.
+- The small arrows of `number` are those of the browser, and look different in each. A `NumberField` has buttons of its own.
+- For a day, use a `DatePicker`. For a time there is nothing yet.
 - A disabled field cannot take the focus, so a keyboard user may miss it. Use `readOnly` for a value that matters.

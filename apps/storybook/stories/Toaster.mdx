@@ -1,0 +1,49 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import * as ToasterStories from './Toaster.stories'
+
+<Meta of={ToasterStories} />
+
+# Toaster
+
+Says that something has just happened.
+
+```tsx
+import { createToaster, Toaster } from 'paperglass'
+
+// news.ts
+export const news = createToaster()
+
+// Near the end of the page, once
+<Toaster queue={news} label="News" closeLabel="Close" />
+
+// Anywhere
+news.show({ title: 'Address saved', tone: 'success' })
+```
+
+<Canvas of={ToasterStories.Playground} sourceState="none" />
+
+## When to use it
+
+- When something went well and the person goes on.
+- With `action`, for a way back such as "Undo".
+
+## When not to use it
+
+- For an error in a form. That goes in its `Field`.
+- For something that must be read. That is a `Notice` or a `Dialog`.
+
+## Bad news
+
+<Canvas of={ToasterStories.BadNews} />
+
+## Props
+
+<Controls of={ToasterStories.Playground} />
+
+## Good to know
+
+- The focus stays where it was. <kbd>Alt</kbd> + <kbd>T</kbd> goes to the news, and <kbd>Tab</kbd> from one to the next.
+- Good news goes after 6 seconds, or 10 with an action. A pointer on it stops the clock.
+- `danger` stays until the person closes it.
+- Four at most are in sight. The others wait.
+- What the action does has to be possible elsewhere too, because the news goes.

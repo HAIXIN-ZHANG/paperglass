@@ -1,0 +1,36 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import * as AvatarStories from './Avatar.stories'
+
+<Meta of={AvatarStories} />
+
+# Avatar
+
+A person or a team, as a picture or a letter or two.
+
+```tsx
+import { Avatar } from 'paperglass'
+
+<Avatar name="Mia Chen" letters="MC" src="/mia.jpg" />
+```
+
+<Canvas of={AvatarStories.Playground} sourceState="none" />
+
+## When to use it
+
+- Beside a name, or in place of it where there is no room.
+
+## When not to use it
+
+- For the picture of a product.
+
+## Beside a name
+
+<Canvas of={AvatarStories.BesideAName} />
+
+## Props
+
+<Controls of={AvatarStories.Playground} />
+
+## Good to know
+
+- Your app chooses the letters. How a name is shortened differs between languages.

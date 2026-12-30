@@ -1,0 +1,45 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import * as RadioGroupStories from './RadioGroup.stories'
+
+<Meta of={RadioGroupStories} />
+
+# RadioGroup
+
+One answer from a few that are all in sight.
+
+```tsx
+import { Radio, RadioGroup } from 'paperglass'
+
+<RadioGroup label="Speed" name="speed" defaultValue="standard">
+  <Radio value="standard" description="2 to 4 days">Standard</Radio>
+  <Radio value="express">Express</Radio>
+</RadioGroup>
+```
+
+<Canvas of={RadioGroupStories.Playground} sourceState="none" />
+
+## When to use it
+
+- For two to about five answers that a person should compare.
+
+## When not to use it
+
+- For a long list. That is a `Select` or a `Combobox`.
+- For yes or no. That is a `Checkbox`.
+
+## With an error
+
+<Canvas of={RadioGroupStories.WithError} />
+
+## Keyboard
+
+- **Tab** moves to the chosen answer, and once more leaves the group.
+- **The arrow keys** choose.
+
+## Props
+
+<Controls of={RadioGroupStories.Playground} />
+
+## Good to know
+
+- The group has its own label, hint and error, so it does not go in a `Field`.

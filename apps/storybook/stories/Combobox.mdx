@@ -1,0 +1,49 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import * as ComboboxStories from './Combobox.stories'
+
+<Meta of={ComboboxStories} />
+
+# Combobox
+
+One answer from a long list, found by writing a part of it.
+
+```tsx
+import { Combobox, Field } from 'paperglass'
+
+<Field label="City">
+  <Combobox name="city" options={[{ value: 'syd', label: 'Sydney' }]}
+    labels={{ open: 'Show cities', empty: 'No city fits', results: (count) => `${count} cities` }} />
+</Field>
+```
+
+<Canvas of={ComboboxStories.Playground} sourceState="none" />
+
+## When to use it
+
+- For more than about ten answers.
+
+## When not to use it
+
+- For a short list. A `Select` is simpler, and a phone shows its own list.
+
+## In a field
+
+<Canvas of={ComboboxStories.InAField} />
+
+## Keyboard
+
+- **Down** opens the list and goes through it.
+- **Enter** chooses.
+- **Escape** closes the list, and not the dialog around it.
+
+## Props
+
+<Controls of={ComboboxStories.Playground} />
+
+## Good to know
+
+- The accents of letters do not matter: "zu" finds "Zürich".
+- What a person made up does not stay. The field goes back to the last answer.
+- While the words are not an answer yet, the browser holds the form back, so the answer from before is not sent by mistake. A form with `noValidate` does not wait.
+- It takes one answer, and all of the list has to be there. It does not ask a server while a person writes.
+- `form.reset()` does not bring back its first value. Hold the value in your app, or give the component a new `key`.

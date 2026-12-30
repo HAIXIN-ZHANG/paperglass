@@ -31,8 +31,8 @@ import { Button, Dialog, DialogActions } from 'paperglass'
 ## When not to use it
 
 - For extra information. Put it on the page.
-- For a long form or several steps. Give them a page of their own.
-- To say that something went well.
+- For a long form or several steps. Give them a page of their own, or a `Drawer`.
+- To say that something went well. Use a `Toaster`.
 
 ## Open and close
 
@@ -111,4 +111,3 @@ Every other prop of a native `dialog` works too, and so does `ref`, apart from `
 - Safari does not move the focus to a button that was clicked. After a click there the focus has no button to go back to.
 - When the browser closes the dialog by itself and your app refuses, it opens again and the focus starts anew. This can happen with the back gesture of a phone.
 - Keep the title short. A long one leaves little room on a low screen, or scrolls away with the cross.
-- There is no sheet from the lower edge of a phone yet.

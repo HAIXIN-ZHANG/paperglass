@@ -1,0 +1,58 @@
+import { defineSlotRecipe } from '@pandacss/dev/define'
+import { fade, focusRing, forcedColors, pointer, whenHidden } from '../states.ts'
+
+export const tabsRecipe = defineSlotRecipe({
+  className: 'tabs',
+  description: 'Parts of one page, one of them in sight.',
+  slots: ['root', 'list', 'tab', 'count', 'panel'],
+  jsx: ['Tabs', 'TabList', 'Tab', 'TabPanel'],
+  staticCss: ['*'],
+  base: {
+    root: { minWidth: '0', color: 'fg.default' },
+    list: {
+      display: 'flex',
+      minWidth: '0',
+      // More tabs than fit scroll sideways, and the page does not.
+      overflowX: 'auto',
+      scrollbarWidth: 'none',
+      boxShadow: 'inset 0 -1px 0 token(colors.border.default)',
+    },
+    tab: {
+      appearance: 'none',
+      boxSizing: 'border-box',
+      position: 'relative',
+      flex: 'none',
+      display: 'inline-flex',
+      alignItems: 'center',
+      gap: '2',
+      ...whenHidden,
+      height: 'control.touch',
+      margin: '0',
+      paddingInline: '3',
+      paddingBlock: '0',
+      border: '0',
+      borderRadius: 'control',
+      color: 'fg.muted',
+      background: 'none',
+      textStyle: 'label.plain',
+      textDecoration: 'none',
+      whiteSpace: 'nowrap',
+      cursor: 'pointer',
+      WebkitTapHighlightColor: 'transparent',
+      transition: fade('color'),
+      '& > svg': { flex: 'none', width: 'icon.default', height: 'icon.default' },
+      '&::after': { content: '""', position: 'absolute', insetInline: '3', insetBlockEnd: '0', height: '2px', borderRadius: 'full', transition: fade('background-color') },
+      [pointer]: { '&:hover:not([data-disabled])': { color: 'fg.default', '&::after': { backgroundColor: 'border.default' } } },
+      '&:focus-visible': { ...focusRing, outlineOffset: '-4px' },
+      '&[data-selected]': {
+        color: 'fg.default',
+        '&::after': { backgroundColor: 'accent.default' },
+        [pointer]: { '&:hover::after': { backgroundColor: 'accent.default' } },
+      },
+      '&[data-disabled]': { color: 'fg.disabled', cursor: 'default' },
+      [forcedColors]: { '&[data-selected]::after': { backgroundColor: 'Highlight', forcedColorAdjust: 'none' }, '&[data-disabled]': { color: 'GrayText' } },
+    },
+    count: { minWidth: 'token(spacing.5)', boxSizing: 'border-box', paddingInline: '1.5', borderRadius: 'full', backgroundColor: 'state.current', textAlign: 'center', textStyle: 'caption.strong' },
+    panel: { paddingBlockStart: '5', '&:focus-visible': focusRing, '&[hidden]': { display: 'none' } },
+  },
+})

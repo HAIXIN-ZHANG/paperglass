@@ -5,7 +5,7 @@ import { fn } from 'storybook/test'
 import { FourThemes, Row, StateSheet } from './sheet.tsx'
 
 const meta = {
-  title: 'Components/Button',
+  title: 'Actions/Button',
   component: Button,
   args: { children: 'Save', onClick: fn() },
   argTypes: {

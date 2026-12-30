@@ -1,0 +1,40 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import * as PopoverStories from './Popover.stories'
+
+<Meta of={PopoverStories} />
+
+# Popover
+
+More about one thing, or a control or two.
+
+```tsx
+import { Button, Popover } from 'paperglass'
+
+<Popover trigger={<Button variant="plain">Two parcels</Button>} title="Two parcels">
+  <p>Both arrive on the same day.</p>
+</Popover>
+```
+
+<Canvas of={PopoverStories.Playground} sourceState="none" />
+
+## When to use it
+
+- For something a person may want to know here and now.
+
+## When not to use it
+
+- For a list of things to do. That is a `Menu`.
+- For something that has to be settled first. That is a `Dialog`.
+
+## Keyboard
+
+- **Enter** on the button opens it, and the focus goes in.
+- **Escape** closes it, and the focus goes back.
+
+## Props
+
+<Controls of={PopoverStories.Playground} />
+
+## Good to know
+
+- It lies over an open dialog too.

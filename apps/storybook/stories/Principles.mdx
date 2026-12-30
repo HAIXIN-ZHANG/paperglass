@@ -10,7 +10,7 @@ What makes a page look like Paperglass. Everything else follows from these five.
 2. **Tone makes the layers.** Change the ground first. If that is not enough, add a line. A shadow comes last.
 3. **Compact, but easy to hit.** A button is 40 px for a mouse and 44 px for a finger.
 4. **States are clear, not loud.** A light tint under the pointer, a deeper one when pressed, the accent when chosen. What is chosen also changes in weight or shape, not in colour alone.
-5. **Move only when something changes.** Nothing asks for attention, and only the ring of a loading button goes round. When the system asks for less motion, nothing moves.
+5. **Move only when something changes.** Nothing asks for attention, and only a ring or a bar moves while something loads. When the system asks for less motion, nothing moves.
 
 ## The layers
 
@@ -20,20 +20,48 @@ Tokens → controls → composed parts → your app. Each uses only the ones bef
 
 **Stable** means that its props and its look change only with a word in the changelog on what to do. **New** means that it is in its first version and something may still turn out to be missing.
 
-| Component | Layer | Since | State |
+| Component | Group | Since | State |
 | --- | --- | --- | --- |
-| Button | Control | 0.1 | Stable. `danger` and `loading` are new in 0.2 |
-| ButtonLink | Control | 0.1 | Stable |
-| TextLink | Control | 0.1 | Stable |
-| IconButton | Control | 0.1 | Stable. Its look with `aria-pressed` is new in 0.2 |
-| Checkbox | Control | 0.1 | Stable. `indeterminate` is new in 0.2 |
-| TextField | Control | 0.1 | Stable |
-| TextArea | Control | 0.2 | New |
-| Select | Control | 0.2 | New |
-| Field | Composed | 0.1 | Stable |
-| Dialog | Composed | 0.1 | Stable |
+| Button | Actions | 0.1 | Stable |
+| ButtonLink | Actions | 0.1 | Stable |
+| IconButton | Actions | 0.1 | Stable |
+| TextLink | Actions | 0.1 | Stable |
+| CopyButton | Actions | 0.3 | New |
+| Field | Fields | 0.1 | Stable |
+| TextField | Fields | 0.1 | Stable |
+| TextArea | Fields | 0.2 | Stable |
+| PasswordField | Fields | 0.3 | New |
+| NumberField | Fields | 0.3 | New |
+| CodeField | Fields | 0.3 | New |
+| Select | Fields | 0.2 | Stable |
+| Combobox | Fields | 0.3 | New |
+| DatePicker | Fields | 0.3 | New |
+| TagsField | Fields | 0.3 | New |
+| FileUpload | Fields | 0.3 | New |
+| Checkbox | Fields | 0.1 | Stable |
+| RadioGroup | Fields | 0.3 | New |
+| Switch | Fields | 0.3 | New |
+| SegmentedControl | Fields | 0.3 | New |
+| Slider | Fields | 0.3 | New |
+| Dialog | Overlays | 0.1 | Stable |
+| Drawer | Overlays | 0.3 | New |
+| Menu | Overlays | 0.3 | New |
+| Popover | Overlays | 0.3 | New |
+| Tooltip | Overlays | 0.3 | New |
+| Tabs | Navigation | 0.3 | New |
+| Breadcrumbs | Navigation | 0.3 | New |
+| Pagination | Navigation | 0.3 | New |
+| Steps | Navigation | 0.3 | New |
+| Card | Content | 0.3 | New |
+| Accordion | Content | 0.3 | New |
+| Avatar | Content | 0.3 | New |
+| Badge | Content | 0.3 | New |
+| Notice | Feedback | 0.3 | New |
+| Toaster | Feedback | 0.3 | New |
+| Progress | Feedback | 0.3 | New |
+| Skeleton | Feedback | 0.3 | New |
 
-Not here yet: radio buttons, a switch, a menu, tabs, a tooltip, a popover, a table.
+Not here yet: a table, and icons. The library brings no icons, because every app has a set that it likes.
 
 ## Browsers
 

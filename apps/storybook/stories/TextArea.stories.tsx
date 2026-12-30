@@ -6,7 +6,7 @@ const native = (description: string, type: string, value?: string) =>
   ({ description, table: { type: { summary: type }, ...(value && { defaultValue: { summary: value } }) } })
 
 const meta = {
-  title: 'Components/TextArea',
+  title: 'Fields/TextArea',
   component: TextArea,
   args: { 'aria-label': 'What happened?', placeholder: 'What happened?' },
   argTypes: {

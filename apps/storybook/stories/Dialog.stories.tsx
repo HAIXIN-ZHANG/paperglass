@@ -10,7 +10,7 @@ import { FourThemes } from './sheet.tsx'
 const fadeIn = (dialog: HTMLElement) => Promise.allSettled(dialog.getAnimations({ subtree: true }).map(({ finished }) => finished))
 
 const meta = {
-  title: 'Components/Dialog',
+  title: 'Overlays/Dialog',
   component: Dialog,
   argTypes: {
     open: { control: false, table: { type: { summary: 'boolean' } } },

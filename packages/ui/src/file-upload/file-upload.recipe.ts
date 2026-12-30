@@ -1,0 +1,48 @@
+import { defineSlotRecipe } from '@pandacss/dev/define'
+import { fade, forcedColors, whenHidden } from '../states.ts'
+
+export const fileUploadRecipe = defineSlotRecipe({
+  className: 'file-upload',
+  description: 'A place to drop files, and the ones that were chosen.',
+  slots: ['root', 'place', 'words', 'list', 'file', 'name', 'size'],
+  jsx: ['FileUpload'],
+  staticCss: ['*'],
+  base: {
+    root: { display: 'flex', flexDirection: 'column', gap: '3', width: '100%', minWidth: '0', ...whenHidden },
+    place: {
+      boxSizing: 'border-box',
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: '3',
+      padding: '6',
+      border: 'token(borderWidths.stroke.control) dashed token(colors.border.field)',
+      borderRadius: 'menu',
+      color: 'fg.muted',
+      textAlign: 'center',
+      textStyle: 'note.default',
+      transition: fade('border-color', 'background-color'),
+      '&[data-invalid]': { borderColor: 'fg.danger' },
+      '&[data-dragging]': { borderStyle: 'solid', borderColor: 'accent.default', backgroundColor: 'state.hover' },
+      '&[data-disabled]': { borderColor: 'border.default', color: 'fg.disabled', [forcedColors]: { color: 'GrayText' } },
+    },
+    words: { overflowWrap: 'anywhere', '& > p': { margin: '0' } },
+    list: { display: 'flex', flexDirection: 'column', gap: '1', margin: '0', padding: '0', listStyle: 'none' },
+    file: {
+      boxSizing: 'border-box',
+      display: 'flex',
+      alignItems: 'center',
+      gap: '3',
+      minHeight: 'control.row',
+      paddingInlineStart: '4',
+      paddingInlineEnd: '1',
+      borderRadius: 'control',
+      backgroundColor: 'bg.subtle',
+      textStyle: 'note.default',
+      [forcedColors]: { border: 'token(borderWidths.stroke.subtle) solid CanvasText' },
+    },
+    name: { flex: '1', minWidth: '0', color: 'fg.default', overflowWrap: 'anywhere' },
+    size: { flex: 'none', color: 'fg.muted', fontVariantNumeric: 'tabular-nums' },
+  },
+})

@@ -29,6 +29,8 @@ export const iconButtonRecipe = defineRecipe({
     transition: changeOfColour,
     ...quietStates,
     '&:focus-visible': focusRing,
+    // What it opened is still there.
+    '&[aria-expanded="true"]': { [overlay.name]: 'token(colors.state.hover)' },
     // Something stays on. The tint of a pointer or a press is laid over this ground.
     '&[aria-pressed="true"]': { color: 'fg.link', backgroundColor: 'state.current', [pressed]: { color: 'fg.link' } },
     [disabled]: { color: 'fg.disabled', cursor: 'default', '&[aria-pressed="true"]': { backgroundColor: 'bg.disabled' } },

@@ -15,7 +15,8 @@ const webkit = () => ({ ...settings, provider: playwright(), instances: [{ brows
 const components = ['tests/*.browser.test.{ts,tsx}']
 
 // Found only while the tests run, these would make Vite load them again halfway.
-const optimizeDeps = { include: ['react-dom', 'react-dom/server'] }
+const ark = ['avatar', 'clipboard', 'combobox', 'date-picker', 'file-upload', 'locale', 'menu', 'pagination', 'popover', 'tabs', 'tags-input', 'toast', 'tooltip']
+const optimizeDeps = { include: ['react-dom', 'react-dom/server', 'react-dom/client', ...ark.map((part) => `@ark-ui/react/${part}`)] }
 
 export default defineConfig({
   test: {

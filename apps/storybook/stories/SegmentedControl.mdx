@@ -1,0 +1,35 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import * as SegmentedControlStories from './SegmentedControl.stories'
+
+<Meta of={SegmentedControlStories} />
+
+# SegmentedControl
+
+A few short choices side by side that change what is in sight at once.
+
+```tsx
+import { SegmentedControl } from 'paperglass'
+
+<SegmentedControl label="View" value={view} onValueChange={setView}
+  options={[{ value: 'list', label: 'List' }, { value: 'grid', label: 'Grid' }]} />
+```
+
+<Canvas of={SegmentedControlStories.Playground} sourceState="none" />
+
+## When to use it
+
+- For two to four short choices, such as a list or a grid.
+
+## When not to use it
+
+- For parts of a page. Those are `Tabs`.
+- For words that do not fit on one line.
+
+## Keyboard
+
+- **Tab** moves to the chosen one.
+- **The arrow keys** choose.
+
+## Props
+
+<Controls of={SegmentedControlStories.Playground} />

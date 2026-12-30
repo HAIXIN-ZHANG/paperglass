@@ -8,17 +8,18 @@ Quiet, compact React components for content sites, admin tools and forms. Conten
 
 ## Components
 
-- `Button` does something on the page.
-- `ButtonLink` goes to another page, with the look of a button.
-- `TextLink` is a second way to go, beside a button or under a list.
-- `IconButton` is an action with an icon that everyone knows. It asks for a name, which a screen reader says, and it can stay on.
-- `Checkbox` chooses one thing, or several from a list.
-- `TextField` takes one line of text, and `TextArea` more than one.
-- `Select` chooses one from a list that opens.
-- `Field` gives a control its name, a hint and an error.
-- `Dialog` holds something to settle before going on. `DialogActions` places its buttons.
+| | |
+| --- | --- |
+| **Actions** | `Button`, `ButtonLink`, `IconButton`, `TextLink`, `CopyButton` |
+| **Fields** | `Field`, `TextField`, `TextArea`, `PasswordField`, `NumberField`, `CodeField`, `Select`, `Combobox`, `DatePicker`, `TagsField`, `FileUpload`, `Checkbox`, `RadioGroup`, `Switch`, `SegmentedControl`, `Slider` |
+| **Overlays** | `Dialog`, `Drawer`, `Menu`, `Popover`, `Tooltip` |
+| **Navigation** | `Tabs`, `Breadcrumbs`, `Pagination`, `Steps` |
+| **Content** | `Card`, `Accordion`, `Avatar`, `Badge` |
+| **Feedback** | `Notice`, `Toaster`, `Progress`, `Skeleton` |
 
-They are native elements with their native props and `ref`. All of them render on a server. Only `Dialog`, and a `Checkbox` with `indeterminate`, need code in the browser.
+Where the browser has a good element, the component is that element, with its native props and `ref`. Where it has none, such as a menu or a combobox, [Ark UI](https://ark-ui.com) does the keyboard and the focus inside. All of them render on a server.
+
+The words come from your app, those for a screen reader too, so the library works in every language. It brings no icons: use the set that you like.
 
 ## Use it
 
@@ -26,7 +27,7 @@ They are native elements with their native props and `ref`. All of them render o
 npm install paperglass
 ```
 
-Needs React 19. It works without Panda CSS and with it.
+Needs React 19. Ark UI comes with it, and an app that uses no part of it does not load it. It works without Panda CSS and with it.
 
 ### With plain CSS
 

@@ -10,7 +10,7 @@ const PinIcon = ({ filled }: { filled: boolean }) => <svg {...line} fill={filled
 const SearchIcon = () => <svg {...line}><circle cx="8.75" cy="8.75" r="5.25" /><path d="m12.75 12.75 3.75 3.75" /></svg>
 
 const meta = {
-  title: 'Components/IconButton',
+  title: 'Actions/IconButton',
   component: IconButton,
   args: { label: 'Close', children: null, onClick: fn() },
   argTypes: {

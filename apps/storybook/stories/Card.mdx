@@ -1,0 +1,37 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import * as CardStories from './Card.stories'
+
+<Meta of={CardStories} />
+
+# Card
+
+Holds together what belongs together.
+
+```tsx
+import { Card } from 'paperglass'
+
+<Card title="Customer">Mia Chen</Card>
+```
+
+<Canvas of={CardStories.Playground} sourceState="none" />
+
+## When to use it
+
+- For parts of a page that a person compares or looks for.
+
+## When not to use it
+
+- Around everything. A heading and some space are often enough.
+- In another card.
+
+## With one control
+
+<Canvas of={CardStories.WithAction} />
+
+## Props
+
+<Controls of={CardStories.Playground} />
+
+## Good to know
+
+- The card itself is not a link. Put a `TextLink` in it.

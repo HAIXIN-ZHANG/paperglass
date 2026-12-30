@@ -5,7 +5,7 @@ import { fn } from 'storybook/test'
 import { FourThemes, StateSheet } from './sheet.tsx'
 
 const meta = {
-  title: 'Components/Checkbox',
+  title: 'Fields/Checkbox',
   component: Checkbox,
   args: { children: 'Keep me signed in', onCheckedChange: fn() },
   argTypes: {

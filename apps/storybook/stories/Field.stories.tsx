@@ -5,7 +5,7 @@ import { ExampleForm } from './example-form.tsx'
 import { FourThemes } from './sheet.tsx'
 
 const meta = {
-  title: 'Components/Field',
+  title: 'Fields/Field',
   component: Field,
   argTypes: {
     label: { control: 'text', table: { type: { summary: 'ReactNode' } } },

@@ -53,7 +53,7 @@ try {
   console.log('✓ Types in a strict app')
 
   inApp('npx', 'vite', 'build', '--logLevel', 'error', '--ssr', 'server.tsx', '--outDir', 'server')
-  contains('HTML from a server', inApp('node', 'server/server.js'), 'href="/guide"', 'href="/updates"', 'aria-label="Search"', 'pg-button')
+  contains('HTML from a server', inApp('node', 'server/server.js'), 'href="/guide"', 'href="/updates"', 'aria-label="Search"', 'pg-button', 'role="tab"', 'role="combobox"', 'value="30/12/2026"')
 
   inApp('npx', 'vite', 'build', '--logLevel', 'error')
   const assets = readdirSync(join(app, 'dist/assets'))

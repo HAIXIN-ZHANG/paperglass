@@ -20,12 +20,21 @@ const wheel: BrowserCommand<[x: number, y: number, down: number]> = async ({ pag
   await page.mouse.wheel(0, down)
 }
 
-export const commands = { media, mouse, wheel }
+/** Writes as an input method for Chinese does: the letters are there first, under a line, and then the words. Chromium only. */
+const compose: BrowserCommand<[letters: string[], words?: string]> = async ({ page }, letters, words) => {
+  const session = await page.context().newCDPSession(page)
+  for (const text of letters) await session.send('Input.imeSetComposition', { text, selectionStart: text.length, selectionEnd: text.length })
+  if (words !== undefined) await session.send('Input.insertText', { text: words })
+  await session.detach()
+}
+
+export const commands = { media, mouse, wheel, compose }
 
 declare module 'vitest/browser' {
   interface BrowserCommands {
     media: (settings: Media) => Promise<void>
     mouse: (action: 'press' | 'move' | 'release', x: number, y: number) => Promise<void>
+    compose: (letters: string[], words?: string) => Promise<void>
     wheel: (x: number, y: number, down: number) => Promise<void>
   }
 }

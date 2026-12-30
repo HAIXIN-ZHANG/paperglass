@@ -1,6 +1,6 @@
 # 1. Native elements first
 
-30 December 2026. Accepted.
+30 December 2026. Accepted. [Decision 2](0002-ark-ui-inside.md) replaces React Aria Components with Ark UI.
 
 ## Context
 

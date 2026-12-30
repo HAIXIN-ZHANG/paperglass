@@ -8,7 +8,7 @@ const native = (description: string, type: string, value?: string) =>
 const Countries = () => <><option value="">Choose one</option><option value="au">Australia</option><option value="nz">New Zealand</option></>
 
 const meta = {
-  title: 'Components/Select',
+  title: 'Fields/Select',
   component: Select,
   args: { 'aria-label': 'Country', children: null },
   argTypes: {

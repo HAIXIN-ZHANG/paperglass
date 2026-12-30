@@ -1,0 +1,36 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import * as ProgressStories from './Progress.stories'
+
+<Meta of={ProgressStories} />
+
+# Progress
+
+How far something is that takes a while.
+
+```tsx
+import { Progress } from 'paperglass'
+
+<Progress label="Uploading photos" value={3} max={8} valueText="3 of 8" />
+```
+
+<Canvas of={ProgressStories.Playground} sourceState="none" />
+
+## When to use it
+
+- For more than about four seconds.
+
+## When not to use it
+
+- For a part of the page that loads. That is a `Skeleton`.
+
+## When nobody knows
+
+<Canvas of={ProgressStories.Unknown} />
+
+## Props
+
+<Controls of={ProgressStories.Playground} />
+
+## Good to know
+
+- With reduced motion the bar stands still.

@@ -22,19 +22,32 @@ export interface DialogProps extends Omit<ComponentProps<'dialog'>, 'title' | 'o
 
 /** Something to settle before going on. The page behind it waits. */
 export function Dialog({ open, ...props }: DialogProps) {
-  return open ? <OpenDialog {...props} /> : null
+  return open ? <OpenDialog {...props} place="center" /> : null
+}
+
+export interface DrawerProps extends DialogProps {
+  /**
+   * Where it comes from.
+   * @default 'end'
+   */
+  side?: 'start' | 'end' | 'bottom'
+}
+
+/** A dialog at one side, for more than fits in the middle, such as filters or a form. The page behind it waits. */
+export function Drawer({ open, side = 'end', ...props }: DrawerProps) {
+  return open ? <OpenDialog {...props} place={side} /> : null
 }
 
 const fields = ':is(input:not([type="hidden"]), select, textarea):enabled'
 
-function OpenDialog({ onOpenChange, title, closeLabel, children, className, onKeyDown, onPointerDown, onClick, ...props }: Omit<DialogProps, 'open'>) {
+function OpenDialog({ place, onOpenChange, title, closeLabel, children, className, onKeyDown, onPointerDown, onClick, ...props }: Omit<DialogProps, 'open'> & { place: 'center' | 'start' | 'end' | 'bottom' }) {
   const titleId = useId()
   const header = useRef<HTMLDivElement>(null)
   const content = useRef<HTMLDivElement>(null)
   const close = useRef<HTMLButtonElement>(null)
   const lastFocus = useRef<Element>(null)
   const pressedOutside = useRef(false)
-  const styles = dialog()
+  const styles = dialog({ place })
 
   /**
    * Opens it. React calls this for the header before it gets to the content below, so the dialog is
@@ -70,9 +83,13 @@ function OpenDialog({ onOpenChange, title, closeLabel, children, className, onKe
     })
     observer.observe(cover)
     observer.observe(panel)
+    // Safari brings only the words of a field into view, and cuts off the box around them.
+    const showField = ({ target }: FocusEvent) => { if ((target as Element).matches(fields)) (target as Element).scrollIntoView({ block: 'nearest' }) }
+    panel.addEventListener('focusin', showField)
     const stop = stayInSight(cover.closest('dialog') as HTMLDialogElement)
     return () => {
       observer.disconnect()
+      panel.removeEventListener('focusin', showField)
       stop()
     }
   }, [startFocus])

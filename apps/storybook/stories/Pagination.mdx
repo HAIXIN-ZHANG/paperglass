@@ -1,0 +1,40 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import * as PaginationStories from './Pagination.stories'
+
+<Meta of={PaginationStories} />
+
+# Pagination
+
+The pages of a long list.
+
+```tsx
+import { Pagination } from 'paperglass'
+
+<Pagination pages={12} page={page} onPageChange={setPage} labels={labels} />
+```
+
+<Canvas of={PaginationStories.Playground} sourceState="none" />
+
+## When to use it
+
+- For a list that a person comes back to, because a page has a place.
+
+## When not to use it
+
+- For fewer rows than fit on one page.
+
+## As links
+
+<Canvas of={PaginationStories.AsLinks} />
+
+## Keyboard
+
+- **Tab** goes from page to page.
+
+## Props
+
+<Controls of={PaginationStories.Playground} />
+
+## Good to know
+
+- It counts pages and not rows. Divide first.
