@@ -487,3 +487,45 @@ test('it moves for 320 ms, and not at all with reduced motion', async () => {
   await userEvent.click(button('Open'))
   expect(moving()).toEqual([])
 })
+
+test('a keyboard on the screen hides neither the dialog nor what has the focus', async () => {
+  // Chromium has no such keyboard here, so the part of the page that is left to see is told by hand.
+  const seen = Object.assign(new EventTarget(), { offsetTop: 0, height: window.innerHeight, scale: 1 })
+  const see = async (offsetTop: number, height: number, scale = 1) => {
+    Object.assign(seen, { offsetTop, height, scale })
+    seen.dispatchEvent(new Event('resize'))
+    await new Promise((done) => { requestAnimationFrame(() => { requestAnimationFrame(done) }) })
+  }
+  const native = vi.spyOn(window, 'visualViewport', 'get').mockReturnValue(seen as unknown as VisualViewport)
+  const [width, height] = [window.innerWidth, window.innerHeight]
+  await page.viewport(400, 700)
+  try {
+    await see(0, 700)
+    show(
+      <Dialog open onOpenChange={() => undefined} title="Rename" closeLabel="Close" style={{ transition: 'none' }}>
+        {Array.from({ length: 4 }, (_, i) => <Field key={i} label={`Field ${i}`}><TextField /></Field>)}
+        <DialogActions><Button>Save</Button></DialogActions>
+      </Dialog>,
+    )
+    const box = () => (document.querySelector('dialog') as HTMLElement).getBoundingClientRect()
+    const before = box()
+    page.getByLabelText('Field 3').element().focus()
+
+    for (const [top, room] of [[0, 380], [200, 380], [0, 160]] as const) {
+      await see(top, room)
+      expect(box().top).toBeGreaterThanOrEqual(top)
+      expect(box().bottom).toBeLessThanOrEqual(top + room)
+      const field = (document.activeElement as HTMLElement).getBoundingClientRect()
+      expect(field.top).toBeGreaterThanOrEqual(box().top)
+      expect(field.bottom).toBeLessThanOrEqual(box().bottom)
+    }
+    // Two fingers make the page larger. That is not a keyboard, and the dialog stays where it is.
+    await see(100, 350, 2)
+    expect(box()).toEqual(before)
+    await see(0, 700)
+    expect(box()).toEqual(before)
+  } finally {
+    native.mockRestore()
+    await page.viewport(width, height)
+  }
+})
