@@ -7,6 +7,7 @@ const source = fileURLToPath(new URL('../../../packages/ui/src/index.ts', import
 const config: StorybookConfig = {
   framework: '@storybook/react-vite',
   stories: ['../stories/**/*.mdx', '../stories/**/*.stories.tsx'],
+  storySorts: [{ order: ['Foundations', ['Principles', 'Tokens'], 'Components'] }],
   addons: ['@storybook/addon-docs', '@storybook/addon-a11y', '@storybook/addon-vitest'],
   features: { sidebarOnboardingChecklist: false },
   core: { disableTelemetry: true },

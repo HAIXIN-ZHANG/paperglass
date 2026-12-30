@@ -54,7 +54,6 @@ const preview: Preview = {
     backgrounds: { disabled: true },
     a11y: { test: 'error' },
     controls: { expanded: true },
-    options: { storySort: { order: ['Foundations', ['Principles', 'Tokens'], 'Components'] } },
     docs: { source: { transform: importOnlyThePackage } },
   },
 }
