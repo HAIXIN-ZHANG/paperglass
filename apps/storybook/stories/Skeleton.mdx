@@ -5,7 +5,7 @@ import * as SkeletonStories from './Skeleton.stories'
 
 # Skeleton
 
-Keeps the place of something that is on its way.
+A placeholder that reserves space for content while it loads.
 
 ```tsx
 import { Skeleton } from 'paperglass'
@@ -17,14 +17,14 @@ import { Skeleton } from 'paperglass'
 
 ## When to use it
 
-- While a part of the page loads and its shape is known.
+- While a section of the page is loading and its shape is known.
 
 ## When not to use it
 
-- For a button that works. Set `loading` on the `Button`.
-- For something with a known end. That is a `Progress`.
+- For a button in progress. Set `loading` on the `Button`.
+- For a task with measurable progress. Use a `Progress`.
 
-## With the real shape
+## Matching the content
 
 <Canvas of={SkeletonStories.Person} />
 
@@ -32,7 +32,7 @@ import { Skeleton } from 'paperglass'
 
 <Controls of={SkeletonStories.Playground} />
 
-## Good to know
+## Notes
 
-- It does not move. A still page is easier to read around.
-- A screen reader passes it by. Put `aria-busy="true"` on the part that loads.
+- It is not animated, so it does not distract from the rest of the page.
+- Screen readers ignore it. Set `aria-busy="true"` on the section that is loading.

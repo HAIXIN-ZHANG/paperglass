@@ -6,7 +6,7 @@ import * as FieldStories from './Field.stories'
 
 # Field
 
-Gives a control its name, a hint and an error.
+Adds a label, a description and an error message to a control.
 
 ```tsx
 import { Field, TextField } from 'paperglass'
@@ -21,28 +21,28 @@ import { Field, TextField } from 'paperglass'
 ## When to use it
 
 - Around every `TextField`, `TextArea` and `Select`.
-- Around a `Checkbox` that may need a message, such as a required one.
+- Around a `Checkbox` that may show a message, such as a required one.
 
 ## When not to use it
 
-- Around a checkbox that needs no message. The checkbox has its own words.
+- Around a checkbox that needs no message. The checkbox has its own label.
 - Around several controls. Use a `fieldset` with a `legend`.
 
 ## The label
 
-A `TextField`, a `TextArea` and a `Select` always need one. A click on it moves the focus to the control.
+A `TextField`, a `TextArea` and a `Select` always need a label. Clicking it moves the focus to the control.
 
-Around a `Checkbox`, leave it out. The words of the checkbox are its name, and a second one would be read twice.
+Omit it around a `Checkbox`. The checkbox already has a label, and a screen reader would read both.
 
 <Canvas of={FieldStories.AroundACheckbox} />
 
 ## The error
 
-Say what is wrong and how to put it right. While there is an error, the field shows it with a sign, the edge is red, and a screen reader hears it with the control. When `error` is empty again, all of that goes.
+Describe the problem and how to fix it. While there is an error, the field shows the message with an icon and a red border, and a screen reader reads it with the control. All of this is removed when `error` is empty.
 
-Empty is `null`, `undefined`, `false`, a text of spaces, and a list or a fragment of only those. The number `0` is not empty.
+Empty values are `null`, `undefined`, `false`, a string of spaces, and an array or fragment that contains only these. The number `0` is not empty.
 
-A component is never empty, also when it renders nothing: `Field` cannot know that before React renders it. So decide outside of it:
+A component always counts as content, even when it renders nothing, because `Field` cannot know the result before React renders it. Make the decision outside the component:
 
 ```tsx
 <Field label="Email" error={hasError ? <Message /> : null}>
@@ -50,26 +50,26 @@ A component is never empty, also when it renders nothing: `Field` cannot know th
 </Field>
 ```
 
-With `error={<Message />}` alone, the field is always marked as wrong. The same goes for `label` and `description`.
+With `error={<Message />}` alone, the field is always marked as invalid. The same applies to `label` and `description`.
 
-`Field` does not check anything. Your app decides when something is wrong.
+`Field` does not validate. Your app decides when to show an error.
 
 ## In a form
 
-Try to send this one empty.
+Submit this form while it is empty to see the errors.
 
 <Canvas of={FieldStories.Form} sourceState="none" />
 
-After a failed submit, move the focus to the first field with an error. A screen reader then says its name, that it is invalid, and the error. Do it when the errors are on the page, as `flushSync` does here. Take an error away when its answer changes.
+After a failed submission, move the focus to the first field with an error. A screen reader then announces its label, the invalid state and the error. Move the focus once the errors are rendered, as `flushSync` ensures here. Remove an error when its value changes.
 
 <Source code={exampleForm} language="tsx" />
 
 ## The control
 
-`Field` takes one child: the control, or a component of yours that hands its props on to the control. It gives that child three props:
+`Field` takes one child: the control, or your own component that passes its props to the control. The child receives three props:
 
-- `id`, which ties the label to it. An `id` that you put on the child stays.
-- `aria-describedby`, with the ids of the error and the hint. The ids that you put on the child stay in front of them.
+- `id`, which connects the label. An `id` that you set on the child is kept.
+- `aria-describedby`, with the ids of the error and the description. Ids that you set on the child are kept and come first.
 - `aria-invalid`, only while there is an error.
 
 ```tsx
@@ -80,7 +80,7 @@ function PriceField(props: TextFieldProps) {
 <Field label="Price"><PriceField name="price" /></Field>
 ```
 
-When your component describes the control too, join its id with the ones it gets. Setting `aria-describedby` after `{...props}` without them would lose the error.
+If your component also describes the control, combine its id with the ones it receives. Setting `aria-describedby` after `{...props}` without them would drop the error.
 
 ```tsx
 function PriceField({ 'aria-describedby': describedBy, ...props }: TextFieldProps) {
@@ -94,7 +94,7 @@ function PriceField({ 'aria-describedby': describedBy, ...props }: TextFieldProp
 }
 ```
 
-`required`, `disabled` and `name` belong on the control and not on the field.
+Set `required`, `disabled` and `name` on the control, not on the field.
 
 ## States
 
@@ -102,19 +102,19 @@ function PriceField({ 'aria-describedby': describedBy, ...props }: TextFieldProp
 
 ## Keyboard
 
-The field adds no stop of its own. **Tab** moves to the control.
+The field adds no tab stop. **Tab** moves to the control.
 
 ## Props
 
-Every other prop of a native `div` works too, and so does `ref`. Change a value here and see it in this example.
+All other props of the native `div` element are supported, including `ref`. Change a value below to see its effect.
 
 <Canvas of={FieldStories.Playground} />
 <Controls of={FieldStories.Playground} />
 
-## Known limits
+## Limitations
 
-- An error that appears while the focus is somewhere else is not announced, for example one that comes from the server after a while. Move the focus to the field, as above.
-- A component of yours that drops the props it gets leaves the control without a name. `Field` cannot see that.
-- An element around the control, such as a `div`, throws an error, and so does a fragment. Put it in a component of yours.
-- `Field` works in a server component. One mix does not: a client component with a `Field` cannot take a `Checkbox` from a server component, because it gets the finished `label` and not the control. It throws an error that says so. Put both on the same side.
-- There is no mark for a required field. Say it in the label, or say which fields may stay empty.
+- An error that appears while the focus is elsewhere is not announced, for example a delayed response from the server. Move the focus to the field, as shown above.
+- If your component does not pass on the props it receives, the control has no accessible name. `Field` cannot detect this.
+- Wrapping the control in an element such as a `div`, or in a fragment, throws an error. Use your own component instead.
+- `Field` works in a server component. However, a `Field` in a client component cannot take a `Checkbox` from a server component, because it receives the rendered `label` and not the control. This throws a descriptive error. Render both on the same side.
+- Required fields have no visual marker. State it in the label, or state which fields are optional.

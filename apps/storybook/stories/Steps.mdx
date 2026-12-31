@@ -5,7 +5,7 @@ import * as StepsStories from './Steps.stories'
 
 # Steps
 
-The parts of a longer way, and where one is.
+Shows the stages of a process and the current one.
 
 ```tsx
 import { Steps } from 'paperglass'
@@ -21,13 +21,13 @@ import { Steps } from 'paperglass'
 
 ## When not to use it
 
-- For parts that can be opened in any order. Those are `Tabs`.
+- For sections that can be opened in any order. Use `Tabs`.
 
 ## Props
 
 <Controls of={StepsStories.Playground} />
 
-## Good to know
+## Notes
 
-- It shows the steps and does not lead there.
-- On a phone the steps stand under each other.
+- It is an indicator only. The steps are not links.
+- On a phone the steps are stacked vertically.

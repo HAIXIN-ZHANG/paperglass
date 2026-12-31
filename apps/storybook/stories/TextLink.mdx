@@ -5,7 +5,7 @@ import * as TextLinkStories from './TextLink.stories'
 
 # TextLink
 
-A second way to go, beside a button or under a list.
+A standalone link for secondary navigation, beside a button or below a list.
 
 ```tsx
 import { TextLink } from 'paperglass'
@@ -17,18 +17,18 @@ import { TextLink } from 'paperglass'
 
 ## When to use it
 
-- Beside a button, for the way that fewer people take.
+- Beside a button, for a less common path.
 
 <Canvas of={TextLinkStories.BesideAButton} />
 
-- Under a list, to reach the rest of it. The words line up with the list.
+- Below a list, to reach the rest of it. The text aligns with the list.
 
 <Canvas of={TextLinkStories.UnderAList} />
 
 ## When not to use it
 
-- Inside running text. The style of the article looks after those links, and they need an underline at rest.
-- To do something on the page. That is a `Button`, and `plain` is the quiet one.
+- Inside running text. Style those links with the article. They need a permanent underline.
+- To perform an action on the page. Use a `Button` with the variant `plain`.
 
 ## With a router
 
@@ -40,13 +40,13 @@ import Link from 'next/link'
 <TextLink as={Link} href="/updates">See all updates</TextLink>
 ```
 
-The component has to pass `className` and the other props on to its `a`.
+The component must pass `className` and its other props to its `a` element.
 
-When you write the type yourself, as in `<TextLink<typeof Link>>`, `as` is still needed. Without it there would be a plain `a` that goes nowhere.
+If you write the type argument yourself, as in `<TextLink<typeof Link>>`, `as` is still required. Without it, a plain `a` without a destination would be rendered.
 
 ### A link with an `as` of its own
 
-The `Link` of Next.js has an `as` too: the address that the browser shows. Here `as` names the component, so give the other one a new name in a component of yours:
+The Next.js `Link` also has an `as` prop, for the address shown in the browser. Because `as` names the component here, wrap `Link` and rename its prop:
 
 ```tsx
 import Link from 'next/link'
@@ -63,11 +63,11 @@ function AppLink({ shownAs, ...props }: Omit<NextLinkProps, 'as'> & { shownAs?: 
 
 ## Size
 
-The words are 15 px. The area that answers is higher than they are: 32 px for a mouse and 44 px for a finger.
+The text is 15 px. The clickable area is taller: 32 px for a mouse and 44 px on touch devices.
 
 ## States
 
-The underline appears under a mouse only. A pressed link has a ground that reaches 4 px past the words on each side.
+The underline appears on hover only. A pressed link has a background that extends 4 px beyond the text on each side.
 
 <Canvas of={TextLinkStories.AllStates} />
 
@@ -78,13 +78,13 @@ The underline appears under a mouse only. A pressed link has a ground that reach
 
 ## Props
 
-Every prop of a native `a` works too, and so does `ref`. Change a value here and see it in this example.
+All props of the native `a` element are supported, including `ref`. Change a value below to see its effect.
 
 <Canvas of={TextLinkStories.Playground} />
 <Controls of={TextLinkStories.Playground} />
 
-## Known limits
+## Limitations
 
-- At rest only the colour and the place show that it is a link, so keep it apart from other text.
-- The area is as wide as the words. A very short word is narrower than 44 px.
-- Leave at least 8 px between two links side by side, or their grounds touch.
+- At rest, only its colour and position identify it as a link, so keep it separate from other text.
+- The clickable area is as wide as the text. Very short text is narrower than 44 px.
+- Leave at least 8 px between adjacent links, so that their backgrounds do not touch.

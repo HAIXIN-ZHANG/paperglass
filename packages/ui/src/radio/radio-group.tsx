@@ -17,27 +17,27 @@ interface Group {
 const GroupContext = createContext<Group | null>(null)
 
 export interface RadioGroupProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange' | 'role'> {
-  /** The question. */
+  /** The label of the group. */
   label: ReactNode
-  /** `Radio`, one for each answer. */
+  /** One `Radio` for each option. */
   children: ReactNode
-  /** A hint that stays. */
+  /** Help text that stays visible. */
   description?: ReactNode
-  /** What is wrong and how to put it right. */
+  /** The error message. Describe the problem and how to fix it. */
   error?: ReactNode
-  /** The answer is sent with its form under this name. */
+  /** The name under which the value is submitted with a form. */
   name?: string
-  /** The answer, when your app holds it. */
+  /** The selected value. Use it when your app controls the selection. */
   value?: string
-  /** The first answer, when the group holds it. */
+  /** The initial value. Use it when the group controls its own value. */
   defaultValue?: string
-  /** Called with the `value` of the chosen `Radio`. */
+  /** Called with the `value` of the selected `Radio`. */
   onValueChange?: (value: string) => void
   required?: boolean
   disabled?: boolean
 }
 
-/** One answer from a few that are all in sight. */
+/** Selects one option from a short, fully visible list. */
 export function RadioGroup({ label, children, description, error, name, value, defaultValue, onValueChange, required, disabled, className, ...props }: RadioGroupProps) {
   const id = useId()
   const styles = field({ labelled: true })
@@ -54,15 +54,15 @@ export function RadioGroup({ label, children, description, error, name, value, d
 }
 
 export interface RadioProps extends Omit<ComponentProps<'input'>, 'type' | 'name' | 'value' | 'checked' | 'defaultChecked' | 'required'> {
-  /** What this answer is called in your app. */
+  /** The value of this option in your app. */
   value: string
-  /** The answer in words. A click on them counts too. */
+  /** The label of the option. Clicking it also selects the option. */
   children: ReactNode
-  /** More about this answer, such as its price. */
+  /** Additional information about this option, such as its price. */
   description?: ReactNode
 }
 
-/** One answer in a `RadioGroup`. */
+/** One option in a `RadioGroup`. */
 export function Radio({ value, children, description, disabled, onChange, className, style, hidden, ...props }: RadioProps) {
   const group = useContext(GroupContext)
   if (!group) throw new Error('Radio needs a RadioGroup around it, which holds the question and the answer.')

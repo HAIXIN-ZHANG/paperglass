@@ -3,13 +3,13 @@ import { cx } from '../../styled-system/css/cx.js'
 import { breadcrumbs } from '../../styled-system/recipes/breadcrumbs.js'
 
 export interface BreadcrumbsProps extends ComponentProps<'nav'> {
-  /** What this row is, such as "You are here". Nobody sees it, but a screen reader says it. */
+  /** The accessible name of the navigation, such as "You are here". It is not visible. */
   label: string
-  /** A `TextLink` for each page above, then the name of this page in a `span` with `aria-current="page"`. */
+  /** A `TextLink` for each parent page, followed by the current page in a `span` with `aria-current="page"`. */
   children: ReactNode
 }
 
-/** The way from the first page to this one. */
+/** Shows where the current page sits in the hierarchy of a site. */
 export function Breadcrumbs({ label, children, className, ...props }: BreadcrumbsProps) {
   const styles = breadcrumbs()
   return (

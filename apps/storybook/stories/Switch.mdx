@@ -5,7 +5,7 @@ import * as SwitchStories from './Switch.stories'
 
 # Switch
 
-Turns one thing on or off, at once.
+Turns a setting on or off with immediate effect.
 
 ```tsx
 import { Switch } from 'paperglass'
@@ -17,11 +17,11 @@ import { Switch } from 'paperglass'
 
 ## When to use it
 
-- For a setting that takes effect at once.
+- For a setting that takes effect immediately.
 
 ## When not to use it
 
-- For an answer that is sent later with a form. That is a `Checkbox`.
+- For a choice that is submitted with a form. Use a `Checkbox`.
 
 ## Several
 
@@ -30,12 +30,12 @@ import { Switch } from 'paperglass'
 ## Keyboard
 
 - **Tab** moves to the switch.
-- **Space** changes it.
+- **Space** toggles it.
 
 ## Props
 
 <Controls of={SwitchStories.Playground} />
 
-## Good to know
+## Notes
 
-- It is a native checkbox with the role of a switch, so a form and a server component work without anything else.
+- It is a native checkbox with the role `switch`, so it works in forms and server components without extra code.

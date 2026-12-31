@@ -8,11 +8,11 @@ import { IconButton } from '../icon-button/icon-button.tsx'
 import { Minus, Plus } from '../signs.tsx'
 
 export interface NumberFieldProps extends Omit<ComponentProps<'input'>, 'type' | 'ref'> {
-  /** The names of the two buttons for a screen reader, such as "Fewer" and "More". */
+  /** The accessible names of the two buttons, such as "Fewer" and "More". */
   labels: { less: string; more: string }
 }
 
-/** A number that a person writes, or moves by a `step`. The browser keeps it between `min` and `max`. Put it in a `Field`. */
+/** A numeric field with buttons that change the value by one `step`. The browser validates `min` and `max`. Use it inside a `Field`. */
 export function NumberField({ labels, className, style, hidden, ...props }: NumberFieldProps) {
   const input = useRef<HTMLInputElement>(null)
   const styles = numberField()

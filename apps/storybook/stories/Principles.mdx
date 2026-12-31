@@ -4,65 +4,29 @@ import { Meta } from '@storybook/addon-docs/blocks'
 
 # Principles
 
-What makes a page look like Paperglass. Everything else follows from these five.
+Five principles shape the design of Paperglass.
 
-1. **Content first, controls second.** One area has at most one solid button.
-2. **Tone makes the layers.** Change the ground first. If that is not enough, add a line. A shadow comes last.
-3. **Compact, but easy to hit.** A button is 40 px for a mouse and 44 px for a finger.
-4. **States are clear, not loud.** A light tint under the pointer, a deeper one when pressed, the accent when chosen. What is chosen also changes in weight or shape, not in colour alone.
-5. **Move only when something changes.** Nothing asks for attention, and only a ring or a bar moves while something loads. When the system asks for less motion, nothing moves.
+1. **Content first, controls second.** Each area has at most one solid button.
+2. **Tone creates depth.** Layers differ in background colour first, then by a border, and only last by a shadow.
+3. **Compact, but easy to use.** A button is 40 px high for a mouse and 44 px on touch devices.
+4. **States are clear, not loud.** Hover adds a light tint, pressing a deeper one, and selection the accent colour. Selection also changes weight or shape, so it never depends on colour alone.
+5. **Motion follows change.** Animation responds to a change or shows that something is loading. With reduced motion there is none.
 
-## The layers
+## Architecture
 
-Tokens → controls → composed parts → your app. Each uses only the ones before it. What belongs to one product stays in that product.
+Tokens → controls → composed components → your app. Each layer uses only the layers before it. Anything specific to one product stays in that product.
 
-## What is here, and how settled it is
+## Components
 
-**Stable** means that its props and its look change only with a word in the changelog on what to do. **New** means that it is in its first version and something may still turn out to be missing.
+- **Actions:** `Button`, `ButtonLink`, `IconButton`, `TextLink`, `CopyButton`
+- **Fields:** `Field`, `TextField`, `TextArea`, `PasswordField`, `NumberField`, `CodeField`, `Select`, `Combobox`, `DatePicker`, `TagsField`, `FileUpload`, `Checkbox`, `RadioGroup`, `Switch`, `SegmentedControl`, `Slider`
+- **Overlays:** `Dialog`, `Drawer`, `Menu`, `Popover`, `Tooltip`
+- **Navigation:** `Tabs`, `Breadcrumbs`, `Pagination`, `Steps`
+- **Content:** `Card`, `Accordion`, `Avatar`, `Badge`
+- **Feedback:** `Notice`, `Toaster`, `Progress`, `Skeleton`
 
-| Component | Group | Since | State |
-| --- | --- | --- | --- |
-| Button | Actions | 0.1 | Stable |
-| ButtonLink | Actions | 0.1 | Stable |
-| IconButton | Actions | 0.1 | Stable |
-| TextLink | Actions | 0.1 | Stable |
-| CopyButton | Actions | 0.3 | New |
-| Field | Fields | 0.1 | Stable |
-| TextField | Fields | 0.1 | Stable |
-| TextArea | Fields | 0.2 | Stable |
-| PasswordField | Fields | 0.3 | New |
-| NumberField | Fields | 0.3 | New |
-| CodeField | Fields | 0.3 | New |
-| Select | Fields | 0.2 | Stable |
-| Combobox | Fields | 0.3 | New |
-| DatePicker | Fields | 0.3 | New |
-| TagsField | Fields | 0.3 | New |
-| FileUpload | Fields | 0.3 | New |
-| Checkbox | Fields | 0.1 | Stable |
-| RadioGroup | Fields | 0.3 | New |
-| Switch | Fields | 0.3 | New |
-| SegmentedControl | Fields | 0.3 | New |
-| Slider | Fields | 0.3 | New |
-| Dialog | Overlays | 0.1 | Stable |
-| Drawer | Overlays | 0.3 | New |
-| Menu | Overlays | 0.3 | New |
-| Popover | Overlays | 0.3 | New |
-| Tooltip | Overlays | 0.3 | New |
-| Tabs | Navigation | 0.3 | New |
-| Breadcrumbs | Navigation | 0.3 | New |
-| Pagination | Navigation | 0.3 | New |
-| Steps | Navigation | 0.3 | New |
-| Card | Content | 0.3 | New |
-| Accordion | Content | 0.3 | New |
-| Avatar | Content | 0.3 | New |
-| Badge | Content | 0.3 | New |
-| Notice | Feedback | 0.3 | New |
-| Toaster | Feedback | 0.3 | New |
-| Progress | Feedback | 0.3 | New |
-| Skeleton | Feedback | 0.3 | New |
+Paperglass does not include icons and works with any icon set.
 
-Not here yet: a table, and icons. The library brings no icons, because every app has a set that it likes.
+## Browser support
 
-## Browsers
-
-The current versions of Chrome, Edge, Safari and Firefox. The tests run in the engines of Chrome and Safari. Firefox is not tested yet.
+Current versions of Chrome, Edge, Safari and Firefox. Automated tests run in Chromium and WebKit.

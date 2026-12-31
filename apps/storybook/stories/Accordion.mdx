@@ -5,7 +5,7 @@ import * as AccordionStories from './Accordion.stories'
 
 # Accordion
 
-Titles in a list, each with more under it.
+A list of headings, each of which opens to show more content.
 
 ```tsx
 import { Accordion, AccordionItem } from 'paperglass'
@@ -19,11 +19,11 @@ import { Accordion, AccordionItem } from 'paperglass'
 
 ## When to use it
 
-- For questions of which a person needs one or two.
+- For content of which most readers need only one or two parts, such as frequently asked questions.
 
 ## When not to use it
 
-- For something that everybody needs. Put it on the page.
+- For content that every reader needs. Show it on the page.
 
 ## One at a time
 
@@ -31,13 +31,13 @@ import { Accordion, AccordionItem } from 'paperglass'
 
 ## Keyboard
 
-- **Tab** goes from title to title.
-- **Enter** or **Space** opens one.
+- **Tab** moves between headings.
+- **Enter** or **Space** opens or closes an item.
 
 ## Props
 
 <Controls of={AccordionStories.Playground} />
 
-## Good to know
+## Notes
 
-- Each item is a native `details`. The browser opens it when a person searches the page for words in it, and it works before React runs.
+- Each item is a native `details`. The browser opens it when a page search matches its content, and it works before React hydrates.

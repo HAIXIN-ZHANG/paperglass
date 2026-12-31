@@ -1,5 +1,9 @@
-# Security
+# Security policy
 
-Fixes go into the newest version.
+## Supported versions
 
-Please do not open an issue for a weakness that others could use. [Report it privately](https://github.com/HAIXIN-ZHANG/paperglass/security/advisories/new): say which version, what can happen and how to see it.
+Security fixes are released for the latest version only.
+
+## Reporting a vulnerability
+
+Please do not report vulnerabilities in public issues. [Report them privately on GitHub](https://github.com/HAIXIN-ZHANG/paperglass/security/advisories/new) and include the affected version, the possible impact and the steps to reproduce the problem.

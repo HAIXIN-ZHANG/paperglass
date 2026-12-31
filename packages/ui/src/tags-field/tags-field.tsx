@@ -8,32 +8,32 @@ import { InnerInput, isInvalid, type FromField } from '../control.tsx'
 import { Cross } from '../signs.tsx'
 
 export interface TagsFieldProps extends FromField {
-  /** The answers, when your app holds them. */
+  /** The current values. Use them when your app controls the field. */
   value?: readonly string[]
-  /** The first answers, when the field holds them. */
+  /** The initial values. Use them when the field controls its own value. */
   defaultValue?: readonly string[]
   onValueChange?: (value: string[]) => void
-  /** What a screen reader says. Nobody sees these words. */
+  /** Text for screen readers. It is not visible. */
   labels: {
-    /** The cross of one answer, such as "Remove red". */
+    /** The accessible name of the button that removes a value, such as "Remove red". */
     remove: (tag: string) => string
-    /** One answer has come, such as "Added red". */
+    /** Announced when a value is added, such as "Added red". */
     added: (tag: string) => string
-    /** One answer has gone, such as "Removed red". */
+    /** Announced when a value is removed, such as "Removed red". */
     removed: (tag: string) => string
-    /** The arrow keys are on one answer, such as "red, press Delete to remove". */
+    /** Announced when a value is highlighted, such as "red, press Delete to remove". */
     selected: (tag: string) => string
   }
-  /** Each answer is sent with its form under this name. */
+  /** The name under which each value is submitted with a form. */
   name?: string
-  /** No more answers than this. */
+  /** The maximum number of values. */
   max?: number
   placeholder?: string
   disabled?: boolean
   className?: string
 }
 
-/** Several short answers, such as the labels of a product. Enter or a comma ends one, and Backspace goes back to it. Put it in a `Field`. */
+/** Collects several short values, such as product labels. Enter or a comma adds a value, and Backspace returns to the last one. Use it inside a `Field`. */
 export function TagsField({ value, defaultValue, onValueChange, labels, name, max, placeholder, disabled, className, id: givenId, ...field }: TagsFieldProps) {
   const ownId = useId()
   const styles = tagsField()

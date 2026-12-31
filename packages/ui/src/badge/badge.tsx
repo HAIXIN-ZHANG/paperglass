@@ -4,13 +4,13 @@ import { badge } from '../../styled-system/recipes/badge.js'
 
 export interface BadgeProps extends ComponentProps<'span'> {
   /**
-   * What kind of news it is. The words have to say it too, for whoever does not see the colour.
+   * The tone of the badge. The text must convey the meaning too, because not everyone sees the colour.
    * @default 'neutral'
    */
   tone?: 'neutral' | 'info' | 'success' | 'warning' | 'danger'
 }
 
-/** A word or two about the state of something, such as "Paid". An `svg` in it is 14 px wide. */
+/** A short label that shows a status, such as "Paid". An `svg` inside it is 14 px wide. */
 export function Badge({ tone, className, ...props }: BadgeProps) {
   return <span {...props} className={cx(badge({ tone }), className)} />
 }

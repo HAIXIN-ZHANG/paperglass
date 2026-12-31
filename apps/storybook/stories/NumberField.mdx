@@ -5,7 +5,7 @@ import * as NumberFieldStories from './NumberField.stories'
 
 # NumberField
 
-A number that a person writes, or moves by a step.
+A numeric field with buttons that change the value in steps.
 
 ```tsx
 import { Field, NumberField } from 'paperglass'
@@ -19,11 +19,11 @@ import { Field, NumberField } from 'paperglass'
 
 ## When to use it
 
-- For an amount, such as how many cups.
+- For a quantity, such as the number of items in an order.
 
 ## When not to use it
 
-- For a phone number, a postcode or a card. Those are texts of digits: use a `TextField` with `inputMode="numeric"`.
+- For a phone number, a postcode or a card number. These are text, not quantities. Use a `TextField` with `inputMode="numeric"`.
 
 ## In a field
 
@@ -31,13 +31,13 @@ import { Field, NumberField } from 'paperglass'
 
 ## Keyboard
 
-- **The arrow keys** move it by one `step`.
+- **The up and down arrow keys** change the value by one `step`.
 
 ## Props
 
 <Controls of={NumberFieldStories.Playground} />
 
-## Good to know
+## Notes
 
-- The two buttons are not a stop for **Tab**, because the arrow keys do the same.
-- A person can write a number outside `min` and `max`. The browser says so when the form is sent.
+- The two buttons are not tab stops, because the arrow keys provide the same function.
+- A number outside `min` and `max` can be typed. The browser reports it when the form is submitted.

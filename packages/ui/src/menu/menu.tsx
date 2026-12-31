@@ -8,22 +8,22 @@ import { menuItem } from '../../styled-system/recipes/menu-item.js'
 import { toTopLayer } from '../layer.ts'
 
 export interface MenuProps {
-  /** The button that opens it, such as a `Button` or an `IconButton`. Its words are the name of the menu. */
+  /** The button that opens it, such as a `Button` or an `IconButton`. Its text is also the accessible name of the menu. */
   trigger: ReactElement
   /** `MenuItem`, `MenuGroup` and `MenuSeparator`. */
   children: ReactNode
-  /** Whether it is open, when your app holds it. */
+  /** Whether it is open. Use it when your app controls the state. */
   open?: boolean
-  /** Whether it is open at first, when the menu holds it. */
+  /** Whether it is open initially. Use it when the menu controls its own state. */
   defaultOpen?: boolean
   /** Called when it opens and when it closes. */
   onOpenChange?: (open: boolean) => void
-  /** The edge of the button that it lines up with. */
+  /** The edge of the button with which it is aligned. */
   align?: 'start' | 'end'
   className?: string
 }
 
-/** Things to do with what is on the page. It opens over the page, and over a dialog. */
+/** A list of actions that opens from a button. It can also be used inside a dialog. */
 export function Menu({ trigger, children, open, defaultOpen, onOpenChange, align = 'start', className }: MenuProps) {
   const styles = menu()
   // Ark finds the button by its id, to stand beside it, to be named by it and to give the focus back.
@@ -47,18 +47,18 @@ export function Menu({ trigger, children, open, defaultOpen, onOpenChange, align
 }
 
 export interface MenuItemProps extends Omit<ComponentProps<'div'>, 'onSelect' | 'ref'> {
-  /** Called when the person chooses it. The menu closes. */
+  /** Called when the user selects the item. The menu then closes. */
   onSelect?: () => void
-  /** Makes it a link to another page. */
+  /** A URL. It turns the item into a link. */
   href?: string
-  /** An icon before the words, for the eye only. */
+  /** A decorative icon before the text. */
   icon?: ReactNode
-  /** `danger` is for what destroys something. */
+  /** Use `danger` for a destructive action. */
   tone?: 'neutral' | 'danger'
   disabled?: boolean
 }
 
-/** One thing to do in a `Menu`. */
+/** One action in a `Menu`. */
 export function MenuItem({ onSelect, href, icon, tone, disabled, children, className, ...props }: MenuItemProps) {
   const value = useId()
   const element = useRef<HTMLDivElement>(null)
@@ -80,11 +80,11 @@ export function MenuItem({ onSelect, href, icon, tone, disabled, children, class
 }
 
 export interface MenuGroupProps extends Omit<ComponentProps<'div'>, 'id'> {
-  /** What the things in it have in common. */
+  /** The label of the group. */
   label: ReactNode
 }
 
-/** Things in a `Menu` that belong together, under a label. */
+/** Groups related items in a `Menu` under a label. */
 export function MenuGroup({ label, children, className, ...props }: MenuGroupProps) {
   const styles = menu()
   return (
@@ -95,7 +95,7 @@ export function MenuGroup({ label, children, className, ...props }: MenuGroupPro
   )
 }
 
-/** A line between two parts of a `Menu`. */
+/** A line that separates two sections of a `Menu`. */
 export function MenuSeparator({ className, ...props }: ComponentProps<'hr'>) {
   return <Ark.Separator {...props} className={cx(menu().separator, className)} />
 }

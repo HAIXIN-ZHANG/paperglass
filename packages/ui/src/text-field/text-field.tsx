@@ -6,22 +6,22 @@ import { says } from '../field/notes.tsx'
 
 export interface TextFieldProps extends ComponentProps<'input'> {
   /**
-   * The kinds of one line of text. A phone shows the keyboard that fits.
+   * The type of text. Phones show a suitable keyboard.
    * @default 'text'
    */
   type?: 'text' | 'email' | 'password' | 'search' | 'tel' | 'url' | 'number'
-  /** An icon at the start, for the eye only. The `Field` or `aria-label` still has to say what to write. */
+  /** A decorative icon at the start. The field still needs a label from `Field` or `aria-label`. */
   icon?: ReactNode
   /**
-   * One `IconButton` at the end, such as a cross that empties it. One that comes and goes is always written,
-   * `action={words ? <IconButton … /> : undefined}`, so that the `input` stays the same one.
+   * A single `IconButton` at the end, such as a button that clears the field. For a conditional action, always pass the
+   * prop, `action={value ? <IconButton … /> : undefined}`, so that the `input` keeps its value and focus.
    */
   action?: ReactNode
 }
 
 /**
- * One line of text. Put it in a `Field`, which gives it a name, a hint and an error. With `icon` or `action`
- * there is a `span` around the `input`, and it takes `className`, `style` and `hidden`.
+ * A field for a single line of text. Use it inside a `Field`, which adds a label, a description and an error. With
+ * `icon` or `action`, a `span` surrounds the `input` and receives `className`, `style` and `hidden`.
  */
 export function TextField(given: TextFieldProps) {
   const { type = 'text', icon, action, className, style, hidden, ...props } = given

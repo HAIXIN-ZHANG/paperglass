@@ -7,25 +7,26 @@ import { tabs } from '../../styled-system/recipes/tabs.js'
 import { isSame, KnownParts, partsIn, usePart, type KindOf, type Part } from './parts.ts'
 
 export interface TabsProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange' | 'dir'> {
-  /** One `TabList`, and a `TabPanel` for each tab. */
+  /** One `TabList` and one `TabPanel` for each tab. */
   children: ReactNode
-  /** The tab in sight, when your app holds it. */
+  /** The `value` of the selected tab. Use it when your app controls the selection. */
   value?: string
   /**
-   * The first tab in sight, when the tabs hold it. Without it, that is the first one that is not `disabled`. Give it
-   * when the tabs are inside a component of yours or come from a server component: a server cannot look in there.
+   * The tab that is selected initially. Use it when the tabs control their own state. The default is the first tab that
+   * is not `disabled`. Set it when the tabs are rendered inside your own component or come from a server component,
+   * because the server cannot inspect those.
    *
-   * When the tab in sight goes or is switched off later, the first one that can be used takes its place, and stays when
-   * the other one comes back.
+   * If the selected tab is later removed or disabled, the first available tab is selected, and stays selected when the
+   * other one returns.
    */
   defaultValue?: string
-  /** Called with the `value` of the tab that a person chose. What the tabs choose by themselves is not told. */
+  /** Called with the `value` of a tab that the user selected. Automatic changes are not reported. */
   onValueChange?: (value: string) => void
 }
 
 const kindOf: KindOf = (type) => (type === TabList ? 'list' : type === Tab ? 'tab' : type === TabPanel ? 'panel' : undefined)
 
-/** Parts of one page, of which one is in sight. */
+/** Divides a page into sections and shows one at a time. */
 export function Tabs({ value, defaultValue, onValueChange, children, className, ...props }: TabsProps) {
   const ownId = useId()
   const written = partsIn(children, kindOf)
@@ -63,11 +64,11 @@ export function Tabs({ value, defaultValue, onValueChange, children, className, 
 }
 
 export interface TabListProps extends ComponentProps<'div'> {
-  /** What the parts have in common. Nobody sees it, but a screen reader says it. */
+  /** The accessible name of the tab list. It is not visible. */
   label: string
 }
 
-/** The row of tabs. */
+/** Contains the tabs. */
 export function TabList({ label, className, ...props }: TabListProps) {
   usePart({ kind: 'list', value: '', id: props.id })
   return <Ark.List {...props} aria-label={label} className={cx(tabs().list, className)} />
@@ -76,13 +77,13 @@ export function TabList({ label, className, ...props }: TabListProps) {
 export interface TabProps extends Omit<ComponentProps<'button'>, 'value'> {
   /** The same as the `value` of its `TabPanel`. */
   value: string
-  /** The name of the part. An `svg` before it is 20 px wide. */
+  /** The label of the tab. An `svg` before it is 20 px wide. */
   children: ReactNode
-  /** How many things are in it. */
+  /** The number of items in the tab. */
   count?: number
 }
 
-/** The name of one part. */
+/** Selects one panel. */
 export function Tab({ count, children, className, ...props }: TabProps) {
   const { isEntry } = usePart({ kind: 'tab', value: props.value, id: props.id, disabled: props.disabled })
   const styles = tabs()
@@ -94,7 +95,7 @@ export interface TabPanelProps extends ComponentProps<'div'> {
   value: string
 }
 
-/** What is in one part. All parts stay on the page, so a form in one keeps its answers. */
+/** The content of one tab. All panels stay mounted, so a form in a hidden panel keeps its values. */
 export function TabPanel({ className, ...props }: TabPanelProps) {
   usePart({ kind: 'panel', value: props.value, id: props.id })
   return <Ark.Content {...props} className={cx(tabs().panel, className)} />

@@ -16,32 +16,32 @@ const sizeOf = (bytes: number) => {
 }
 
 export interface FileUploadProps extends FromField {
-  /** What to drop here, and what is allowed, in a few words. */
+  /** A short description of the files that are accepted. */
   children: ReactNode
-  /** Called with all the files that are there now. */
+  /** Called with all files currently in the list. */
   onFilesChange?: (files: File[]) => void
-  /** Called with the files that were turned away. Say why in the `error` of the `Field`. */
+  /** Called with the rejected files. Explain the reason in the `error` of the `Field`. */
   onReject?: (files: File[]) => void
   labels: {
-    /** The words of the button, such as "Choose files". */
+    /** The text of the button, such as "Choose files". */
     choose: string
-    /** The cross of one file for a screen reader, such as "Remove photo.jpg". */
+    /** The accessible name of the button that removes a file, such as "Remove photo.jpg". */
     remove: (name: string) => string
   }
-  /** The kinds that are allowed, such as `['image/png', 'application/pdf']`. */
+  /** The accepted file types, such as `['image/png', 'application/pdf']`. */
   accept?: string[]
   /** @default 1 */
   maxFiles?: number
-  /** In bytes. */
+  /** The maximum size of a file in bytes. */
   maxFileSize?: number
-  /** The files are sent with their form under this name. */
+  /** The name under which the files are submitted with a form. */
   name?: string
   disabled?: boolean
   required?: boolean
   className?: string
 }
 
-/** A place to drop files or to choose them. It holds them, and your app sends them. Put it in a `Field`. */
+/** Lets users choose files or drop them onto the page. It collects the files, and your app uploads them. Use it inside a `Field`. */
 export function FileUpload({ children, onFilesChange, onReject, labels, accept, maxFiles = 1, maxFileSize, name, disabled, required, className, id: givenId, ...field }: FileUploadProps) {
   const ownId = useId()
   const id = givenId ?? ownId

@@ -3,15 +3,15 @@ import { cx } from '../../styled-system/css/cx.js'
 import { switchControl } from '../../styled-system/recipes/switch-control.js'
 
 export interface SwitchProps extends Omit<ComponentProps<'input'>, 'type' | 'role'> {
-  /** What is on or off. It is the name of the switch, and a click on it counts too. */
+  /** The label of the switch. Clicking it also toggles the switch. */
   children: ReactNode
-  /** What happens when it is on. */
+  /** A description of the effect when the switch is on. */
   description?: ReactNode
-  /** Called with the new value. The native `onChange` works too. */
+  /** Called with the new value. The native `onChange` is also supported. */
   onCheckedChange?: (checked: boolean) => void
 }
 
-/** Turns one thing on or off, at once. For an answer that a form sends later, use a `Checkbox`. */
+/** Turns a setting on or off with immediate effect. For a choice that is submitted with a form, use a `Checkbox`. */
 export function Switch({ children, description, onCheckedChange, onChange, className, style, hidden, ...props }: SwitchProps) {
   const id = useId()
   const styles = switchControl()

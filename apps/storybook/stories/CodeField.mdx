@@ -5,7 +5,7 @@ import * as CodeFieldStories from './CodeField.stories'
 
 # CodeField
 
-A short code from an email or a message.
+A field for a one-time code sent by email or text message.
 
 ```tsx
 import { CodeField, Field } from 'paperglass'
@@ -19,11 +19,11 @@ import { CodeField, Field } from 'paperglass'
 
 ## When to use it
 
-- For a code that is used once.
+- For a verification code that is used once.
 
 ## When not to use it
 
-- For a password.
+- For a password. Use a `PasswordField`.
 
 ## In a field
 
@@ -33,7 +33,7 @@ import { CodeField, Field } from 'paperglass'
 
 <Controls of={CodeFieldStories.Playground} />
 
-## Good to know
+## Notes
 
-- It is one field and not six. It can be pasted, corrected and read aloud, and a phone offers the code by itself.
-- For a code with letters, set `inputMode="text"`.
+- It is a single input, so a code can be pasted, corrected and read aloud, and phones can offer it automatically.
+- For a code that contains letters, set `inputMode="text"`.

@@ -5,28 +5,28 @@ import { cx } from '../../styled-system/css/cx.js'
 import { segmentedControl } from '../../styled-system/recipes/segmented-control.js'
 
 export interface SegmentedControlOption {
-  /** What this choice is called in your app. */
+  /** The value of this option in your app. */
   value: string
-  /** A word or two, with or without an icon. */
+  /** A word or two, with an optional icon. */
   label: ReactNode
   disabled?: boolean
 }
 
 export interface SegmentedControlProps extends Omit<ComponentProps<'div'>, 'children' | 'defaultValue' | 'onChange' | 'role'> {
-  /** What is chosen, such as "View". Nobody sees it, but a screen reader says it. */
+  /** The accessible name of the control, such as "View". It is not visible. */
   label: string
-  /** Two to four choices. For more, use a `Select`. */
+  /** Two to four options. For more, use a `Select`. */
   options: readonly SegmentedControlOption[]
-  /** The choice, when your app holds it. */
+  /** The selected value. Use it when your app controls the selection. */
   value?: string
-  /** The first choice, when the control holds it. */
+  /** The initial value. Use it when the component controls its own value. */
   defaultValue?: string
   onValueChange?: (value: string) => void
-  /** The choice is sent with its form under this name. */
+  /** The name under which the value is submitted with a form. */
   name?: string
 }
 
-/** A few short choices side by side that change what is in sight at once. For parts of a page, use `Tabs`. */
+/** Switches between a few short options and applies the choice immediately. For sections of a page, use `Tabs`. */
 export function SegmentedControl({ label, options, value, defaultValue, onValueChange, name, className, ...props }: SegmentedControlProps) {
   const id = useId()
   const styles = segmentedControl()

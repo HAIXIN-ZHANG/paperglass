@@ -5,7 +5,7 @@ import * as BreadcrumbsStories from './Breadcrumbs.stories'
 
 # Breadcrumbs
 
-The way from the first page to this one.
+Shows where the current page sits in the hierarchy of a site.
 
 ```tsx
 import { Breadcrumbs, TextLink } from 'paperglass'
@@ -20,16 +20,16 @@ import { Breadcrumbs, TextLink } from 'paperglass'
 
 ## When to use it
 
-- For pages that lie three levels deep or more.
+- For pages three or more levels deep.
 
 ## When not to use it
 
-- For one level. A link back is enough.
+- For a single level. A link back is enough.
 
 ## Props
 
 <Controls of={BreadcrumbsStories.Playground} />
 
-## Good to know
+## Notes
 
-- On a small screen it goes on to a second line. It hides nothing.
+- On a small screen it wraps to a second line. No level is hidden.

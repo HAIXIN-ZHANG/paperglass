@@ -5,10 +5,10 @@ import type { LinkProps } from '../link.ts'
 
 export type TextLinkProps<As extends ElementType = 'a'> = LinkProps<As>
 
-/** A second way to go, beside a button or under a list. `as` is the link component of a router, and the other props are its own. */
+/** A standalone link for secondary navigation. `as` is the link component of a router, and the other props are passed to it. */
 export function TextLink<As extends ElementType>(props: TextLinkProps<As>): JSX.Element
 // The plain link stands last, because `ComponentProps<typeof TextLink>` reads the last one.
-/** A second way to go, beside a button or under a list. Pass the link component of a router as `as`. */
+/** A standalone link for secondary navigation. Pass the link component of a router as `as`. */
 export function TextLink(props: TextLinkProps): JSX.Element
 export function TextLink({ as: Link = 'a', className, ...props }: { as?: ElementType; className?: string }) {
   return <Link {...props} className={cx(textLink(), className)} />

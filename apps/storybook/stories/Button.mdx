@@ -5,7 +5,7 @@ import * as ButtonStories from './Button.stories'
 
 # Button
 
-Does one thing on this page: saves, sends, opens a dialog.
+Performs an action on the current page, such as saving, sending or opening a dialog.
 
 ```tsx
 import { Button } from 'paperglass'
@@ -17,68 +17,68 @@ import { Button } from 'paperglass'
 
 ## When to use it
 
-- To do something on the page the reader is on.
-- `primary` for the main action. One area has at most one.
-- `danger` in place of `primary` where the action destroys something, in the dialog that asks about it. On the page itself, the button that opens the dialog is `secondary`.
-- `secondary` for an action beside the main one, and `plain` for the least important, such as Cancel.
+- To perform an action on the current page.
+- `primary` for the main action. Use at most one in each area.
+- `danger` instead of `primary` for a destructive action, in the dialog that confirms it. On the page itself, the button that opens the dialog is `secondary`.
+- `secondary` for supporting actions, and `plain` for the least important, such as Cancel.
 
 <Canvas of={ButtonStories.Variants} />
 
 ## When not to use it
 
-- To go to another page. That is a link, even when it looks like a button.
-- For a choice that stays on or off. That is a checkbox, or an `IconButton` with `aria-pressed`.
-- With an icon alone. This button expects words.
+- To go to another page. Use a `ButtonLink` or a `TextLink`.
+- For a choice that stays on or off. Use a `Checkbox`, or an `IconButton` with `aria-pressed`.
+- With an icon alone. Use an `IconButton`.
 
 ## Sizes
 
-`md` is 40 px high for a mouse and 44 px for a finger. `lg` is always 44 px and is meant for the first action of a page.
+`md` is 40 px high for a mouse and 44 px on touch devices. `lg` is always 44 px and is intended for the main action of a page.
 
 <Canvas of={ButtonStories.Large} />
 
 ## With an icon
 
-Put the icon in front of the words, as a child. The words already name the button, so hide the icon from screen readers with `aria-hidden="true"`.
+Place the icon before the text, as a child. The text already names the button, so hide the icon from screen readers with `aria-hidden="true"`.
 
 <Canvas of={ButtonStories.WithIcon} />
 
 ## States
 
-Hover, pressed and focus come from the browser. This sheet holds them in place. Under a finger there is no hover.
+The browser controls hover, pressed and focus. The table below shows each state fixed in place. Touch devices have no hover state.
 
 <Canvas of={ButtonStories.AllStates} />
 
-While pressed, the button also shrinks to 98%. It keeps its size when the system asks for less motion.
+While pressed, the button also shrinks to 98%, unless the system requests reduced motion.
 
-## While something loads
+## Loading
 
-Set `loading` while what the button started is not done. A ring takes the place of the words and the width stays. A press does nothing, and the button keeps the focus, which `disabled` would lose.
+Set `loading` while the action is in progress. A spinner replaces the text and the width stays the same. Further presses are ignored, and the button keeps the focus, which `disabled` would lose.
 
 <Canvas of={ButtonStories.Loading} />
 
-A screen reader still says the words of the button, and that it cannot be used now. It does not say that something is going on or how it ended. Say both in the page, for example in an element with `role="status"` that is there from the start.
+A screen reader still reads the button text and announces that the button is unavailable. It does not announce progress or the result. Provide both in the page, for example in an element with `role="status"` that is present from the start.
 
-The button does not send its form again. **Enter** in a field may, so ignore a second `submit` until the first is done.
+The button does not submit its form again. Pressing **Enter** in a field may, so ignore a second `submit` until the first is complete.
 
 ## Keyboard
 
-- **Tab** moves to the button, also while it loads. A disabled button is passed over.
-- **Enter** or **Space** presses it.
+- **Tab** moves to the button, including while it is loading. A disabled button is skipped.
+- **Enter** or **Space** activates it.
 
 ## Forms
 
-The button does not send a form unless you ask: its `type` is `button` by default. Set `type="submit"` on the one that sends.
+The default `type` is `button`, so the button does not submit a form. Set `type="submit"` on the submit button.
 
 ## Props
 
-Every prop of a native `button` works too, and so does `ref`. Change a value here and see it in this example.
+All props of the native `button` element are supported, including `ref`. Change a value below to see its effect.
 
 <Canvas of={ButtonStories.Playground} />
 <Controls of={ButtonStories.Playground} />
 
-## Known limits
+## Limitations
 
-- A disabled button cannot take the focus, so a keyboard user cannot find out why it is disabled. Say why in the text beside it, or leave it enabled and explain after the press. With `aria-disabled="true"` it looks disabled and keeps the focus, but `onClick` still runs, so your app has to ignore the press.
-- The faint edge of a secondary button is decoration. It has less contrast than 3:1, and the words identify the button.
+- A disabled button cannot receive focus, so keyboard users cannot find out why it is disabled. Explain the reason in nearby text, or keep the button enabled and explain after it is pressed. With `aria-disabled="true"` it looks disabled and keeps the focus, but `onClick` still runs, so your app must ignore the press.
+- The border of a secondary button is decorative and has a contrast below 3:1. The text identifies the button.
 - While loading, `onClick` does nothing, but other listeners such as `onPointerDown` still run.
-- Do not put a plain button on `bg.groove`: in the blue light theme its words fall below 4.5:1 under the pointer.
+- Do not place a plain button on `bg.groove`. In the light theme with the blue accent, the contrast of its text falls below 4.5:1 on hover.

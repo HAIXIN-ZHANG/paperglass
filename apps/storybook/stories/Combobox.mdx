@@ -5,7 +5,7 @@ import * as ComboboxStories from './Combobox.stories'
 
 # Combobox
 
-One answer from a long list, found by writing a part of it.
+Selects one option from a long list, filtered as the user types.
 
 ```tsx
 import { Combobox, Field } from 'paperglass'
@@ -20,11 +20,11 @@ import { Combobox, Field } from 'paperglass'
 
 ## When to use it
 
-- For more than about ten answers.
+- For more than about ten options.
 
 ## When not to use it
 
-- For a short list. A `Select` is simpler, and a phone shows its own list.
+- For a short list. A `Select` is simpler and uses the native list on phones.
 
 ## In a field
 
@@ -32,19 +32,19 @@ import { Combobox, Field } from 'paperglass'
 
 ## Keyboard
 
-- **Down** opens the list and goes through it.
-- **Enter** chooses.
-- **Escape** closes the list, and not the dialog around it.
+- **Down** opens the list and moves through it.
+- **Enter** selects an option.
+- **Escape** closes the list, but not a surrounding dialog.
 
 ## Props
 
 <Controls of={ComboboxStories.Playground} />
 
-## Good to know
+## Notes
 
-- The accents of letters do not matter: "zu" finds "Zürich".
-- What a person made up does not stay. The field goes back to the last answer.
-- While the words are not an answer yet, the browser holds the form back, so the answer from before is not sent by mistake. A form with `noValidate` does not wait.
-- A `value` without its option has no words to show, so the field is empty and the form sends nothing for it, as with a `Select`. While the options are still loading, put the chosen one in `options` yourself, or hold the form back. Once the words were there, the field keeps them, also when `options` changes.
-- It takes one answer, and all of the list has to be there. It does not ask a server while a person writes.
-- `form.reset()` does not bring back its first value. Hold the value in your app, or give the component a new `key`.
+- Matching ignores accents: "zu" finds "Zürich".
+- Free text is not accepted. When the user leaves the field, it returns to the last selected option.
+- While the text does not match a selected option, browser validation blocks the form, so the previous value is not submitted by mistake. A form with `noValidate` is not blocked.
+- A `value` without a matching option has no label to show, so the field is empty and the form submits nothing for it, as with a `Select`. While options are loading, include the selected one in `options`, or prevent submission. Once a label has been shown, the field keeps it even if `options` changes.
+- It supports a single selection from options that are already loaded. It does not query a server as the user types.
+- `form.reset()` does not restore the initial value. Control the value in your app, or give the component a new `key`.

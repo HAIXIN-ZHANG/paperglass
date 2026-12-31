@@ -4,21 +4,21 @@ import { createToaster as createStore, type CreateToasterReturn } from '@ark-ui/
 import type { ReactNode } from 'react'
 
 export interface ToastOptions {
-  /** What happened. */
+  /** The title of the message. */
   title: ReactNode
-  /** A sentence more, when it helps. */
+  /** An additional sentence, if needed. */
   description?: ReactNode
   /**
-   * What kind of news it is. `danger` stays until the person closes it.
+   * The tone of the message. A `danger` message stays until the user closes it.
    * @default 'info'
    */
   tone?: 'info' | 'success' | 'danger'
-  /** One thing to do about it, such as "Undo". It has to be possible elsewhere too. */
+  /** An action, such as "Undo". Offer it elsewhere as well, because the message disappears. */
   action?: { label: string; onClick: () => void }
 }
 
 export interface ToastQueue {
-  /** Shows news, and gives back what closes it again. */
+  /** Shows a message and returns a function that closes it. */
   show: (toast: ToastOptions) => () => void
 }
 
@@ -30,7 +30,7 @@ export function storeOf(queue: ToastQueue) {
   return store
 }
 
-/** The news of an app. Make one in a file of its own, give it to one `Toaster`, and call `show` from anywhere. */
+/** Creates a queue of messages. Create it in its own file, pass it to one `Toaster`, and call `show` from anywhere. */
 export function createToaster(): ToastQueue {
   const store = createStore({ placement: 'bottom-end', gap: 12, offsets: '16px', max: 4 })
   const queue: ToastQueue = {

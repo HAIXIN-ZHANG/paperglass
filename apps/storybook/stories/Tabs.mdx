@@ -5,7 +5,7 @@ import * as TabsStories from './Tabs.stories'
 
 # Tabs
 
-Parts of one page, of which one is in sight.
+Divides a page into sections and shows one at a time.
 
 ```tsx
 import { Tab, TabList, TabPanel, Tabs } from 'paperglass'
@@ -24,28 +24,28 @@ import { Tab, TabList, TabPanel, Tabs } from 'paperglass'
 
 ## When to use it
 
-- For parts that a person does not need side by side.
+- For sections that users do not need to compare side by side.
 
 ## When not to use it
 
-- For steps in an order. Those are `Steps`.
-- For pages with an address of their own. Those are links.
+- For steps in a fixed order. Use `Steps`.
+- For pages with their own address. Use links.
 
-## More than fit
+## Overflow
 
 <Canvas of={TabsStories.Many} />
 
 ## Keyboard
 
-- **Tab** moves to the row, and once more to the part in sight.
-- **The arrow keys** choose a part.
+- **Tab** moves to the tab list, and pressing it again moves to the visible panel.
+- **The arrow keys** select a tab.
 
 ## Props
 
 <Controls of={TabsStories.Playground} />
 
-## Good to know
+## Notes
 
-- All parts stay on the page, so a form in one keeps its answers.
-- When the tab in sight goes, or is switched off, the first one that can be used takes its place, and `onValueChange` is not called: it tells what a person chose. An app that holds `value` keeps it, and chooses another one itself.
-- Without `defaultValue`, the first tab that is not `disabled` is in sight. Give it when the tabs come from a server component or are inside a component of yours: a server cannot look in there, and shows no part until the page is ready.
+- All panels stay mounted, so a form in a hidden panel keeps its values.
+- If the selected tab is removed or disabled, the first available tab is shown. `onValueChange` is not called, because it reports user choices only. An app that controls `value` must select another tab itself.
+- Without `defaultValue`, the first tab that is not `disabled` is shown. Set it when the tabs come from a server component or are rendered inside your own component. The server cannot inspect those, and shows no panel until hydration.

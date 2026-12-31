@@ -15,29 +15,29 @@ import { Down, Tick } from '../signs.tsx'
 import { browserSays } from '../validity.ts'
 
 export interface ComboboxOption {
-  /** What this answer is called in your app. */
+  /** The value of this option in your app. */
   value: string
-  /** The answer in words. A person finds it by any part of them. */
+  /** The label of the option. Typing any part of it finds the option. */
   label: string
   disabled?: boolean
 }
 
 export interface ComboboxProps extends FromField {
   options: readonly ComboboxOption[]
-  /** The `value` of the answer, or `null` for none, when your app holds it. */
+  /** The selected `value`, or `null` for none. Use it when your app controls the selection. */
   value?: string | null
-  /** The first answer, when the field holds it. */
+  /** The initial value. Use it when the field controls its own value. */
   defaultValue?: string | null
   onValueChange?: (value: string | null) => void
   labels: {
-    /** The name of the sign that opens the list, for a screen reader. */
+    /** The accessible name of the button that opens the list. */
     open: string
-    /** In sight when nothing fits. A screen reader says it too. */
+    /** Shown and announced when no option matches. */
     empty: string
-    /** What a screen reader says while the list gets shorter, such as "3 results". */
+    /** Announced to screen readers while the list is filtered, such as "3 results". */
     results: (count: number) => string
   }
-  /** The `value` is sent with its form under this name. */
+  /** The name under which the `value` is submitted with a form. */
   name?: string
   placeholder?: string
   disabled?: boolean
@@ -47,7 +47,7 @@ export interface ComboboxProps extends FromField {
 
 const isOpen = (input: HTMLInputElement) => input.ariaExpanded === 'true'
 
-/** One answer from a long list, found by writing a part of it. Put it in a `Field`. For a short list, use a `Select`. */
+/** Selects one option from a long list, filtered as the user types. Use it inside a `Field`. For a short list, use a `Select`. */
 export function Combobox({ options, value, defaultValue, onValueChange, labels, name, placeholder, disabled, required, className, id: givenId, ...field }: ComboboxProps) {
   const ownId = useId()
   const id = givenId ?? ownId

@@ -5,7 +5,7 @@ import * as TooltipStories from './Tooltip.stories'
 
 # Tooltip
 
-A few words about a control, for a pointer and for the keyboard.
+A short label for a control, shown on hover and keyboard focus.
 
 ```tsx
 import { IconButton, Tooltip } from 'paperglass'
@@ -19,26 +19,26 @@ import { IconButton, Tooltip } from 'paperglass'
 
 ## When to use it
 
-- For the name of an `IconButton`.
+- To show the name of an `IconButton`.
 
 ## When not to use it
 
-- For something that a person needs. **A finger never sees it.**
-- On text or on something that cannot have the focus.
+- For essential information. **Touch devices do not show tooltips.**
+- On text or any other element that cannot receive focus.
 
-## More than the name
+## Additional information
 
 <Canvas of={TooltipStories.MoreWords} />
 
 ## Keyboard
 
-- It comes when the control has the focus.
-- **Escape** takes it away.
+- The tooltip appears when the control receives focus.
+- **Escape** hides it.
 
 ## Props
 
 <Controls of={TooltipStories.Playground} />
 
-## Good to know
+## Notes
 
-- When the words are the same as the `label` of the `IconButton`, a screen reader says them once.
+- If the text matches the `label` of the `IconButton`, a screen reader reads it only once.

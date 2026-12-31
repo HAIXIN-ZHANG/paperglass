@@ -5,13 +5,13 @@ import { IconButton, type IconButtonProps } from '../icon-button/icon-button.tsx
 import { Copy, Tick } from '../signs.tsx'
 
 export interface CopyButtonProps extends Omit<IconButtonProps, 'value' | 'children' | 'onCopy'> {
-  /** What it puts on the clipboard. */
+  /** The text to copy. */
   value: string
-  /** What a screen reader says once it is there, such as "Copied". */
+  /** Announced to screen readers after copying, such as "Copied". */
   copiedLabel: string
 }
 
-/** Puts a text on the clipboard, and shows a tick for a moment. */
+/** Copies text to the clipboard and briefly shows a tick. */
 export function CopyButton({ value, copiedLabel, onClick, ...props }: CopyButtonProps) {
   const clipboard = useClipboard({ value, timeout: 2000 })
   return (

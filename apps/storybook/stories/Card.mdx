@@ -5,7 +5,7 @@ import * as CardStories from './Card.stories'
 
 # Card
 
-Holds together what belongs together.
+Groups related content.
 
 ```tsx
 import { Card } from 'paperglass'
@@ -17,14 +17,14 @@ import { Card } from 'paperglass'
 
 ## When to use it
 
-- For parts of a page that a person compares or looks for.
+- For sections of a page that readers compare or scan for.
 
 ## When not to use it
 
-- Around everything. A heading and some space are often enough.
-- In another card.
+- Around every section. A heading and spacing are often enough.
+- Inside another card.
 
-## With one control
+## With an action
 
 <Canvas of={CardStories.WithAction} />
 
@@ -32,6 +32,6 @@ import { Card } from 'paperglass'
 
 <Controls of={CardStories.Playground} />
 
-## Good to know
+## Notes
 
-- The card itself is not a link. Put a `TextLink` in it.
+- The card itself is not a link. Place a `TextLink` inside it.

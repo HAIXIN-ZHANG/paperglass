@@ -3,17 +3,17 @@ import { cx } from '../../styled-system/css/cx.js'
 import { progress } from '../../styled-system/recipes/progress.js'
 
 export interface ProgressProps extends Omit<ComponentProps<'progress'>, 'children'> {
-  /** What is going on. It is the name of the bar. */
+  /** The task in progress. It is the accessible name of the bar. */
   label: ReactNode
-  /** How far it is. Leave it out when nobody knows. */
+  /** The current progress. Omit it when the progress is unknown. */
   value?: number
   /** @default 1 */
   max?: number
-  /** The same in words, such as "3 of 8". */
+  /** The progress as text, such as "3 of 8". */
   valueText?: ReactNode
 }
 
-/** How far something is that takes a while. For a page or a button that loads, use a `Skeleton` or `loading`. */
+/** Shows the progress of a longer task. For a page or a button that is loading, use a `Skeleton` or `loading`. */
 export function Progress({ label, valueText, className, style, hidden, ...props }: ProgressProps) {
   const id = useId()
   const styles = progress()

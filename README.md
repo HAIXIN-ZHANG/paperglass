@@ -1,114 +1,130 @@
 # Paperglass
 
-Quiet, compact React components for content sites, admin tools and forms. Content is the paper, controls are the glass laid over it.
+[![npm](https://img.shields.io/npm/v/paperglass)](https://www.npmjs.com/package/paperglass)
+[![CI](https://github.com/HAIXIN-ZHANG/paperglass/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/HAIXIN-ZHANG/paperglass/actions/workflows/ci.yml)
+[![MIT licence](https://img.shields.io/npm/l/paperglass)](https://github.com/HAIXIN-ZHANG/paperglass/blob/main/LICENSE)
 
-**Status:** early. It is on npm from version 0.1.0. Until 1.0 a new minor version may change how something works, and the [changelog](https://github.com/HAIXIN-ZHANG/paperglass/blob/main/packages/ui/CHANGELOG.md) says what to do.
+Quiet, compact React components for content sites, admin tools and forms. Content is the paper; controls are the glass laid over it.
 
-**[See it in Storybook](https://haixin-zhang.github.io/paperglass/)**
+**[Documentation and live examples](https://haixin-zhang.github.io/paperglass/)**
 
-## Components
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HAIXIN-ZHANG/paperglass/main/docs/images/order-page-dark.png">
+  <img alt="An order page built with Paperglass, with tabs, cards, badges, a menu and a form" src="https://raw.githubusercontent.com/HAIXIN-ZHANG/paperglass/main/docs/images/order-page-light.png">
+</picture>
 
-| | |
-| --- | --- |
-| **Actions** | `Button`, `ButtonLink`, `IconButton`, `TextLink`, `CopyButton` |
-| **Fields** | `Field`, `TextField`, `TextArea`, `PasswordField`, `NumberField`, `CodeField`, `Select`, `Combobox`, `DatePicker`, `TagsField`, `FileUpload`, `Checkbox`, `RadioGroup`, `Switch`, `SegmentedControl`, `Slider` |
-| **Overlays** | `Dialog`, `Drawer`, `Menu`, `Popover`, `Tooltip` |
-| **Navigation** | `Tabs`, `Breadcrumbs`, `Pagination`, `Steps` |
-| **Content** | `Card`, `Accordion`, `Avatar`, `Badge` |
-| **Feedback** | `Notice`, `Toaster`, `Progress`, `Skeleton` |
+- **Native first.** Components are built on native HTML elements and accept their props and `ref`. Where HTML has no suitable element, such as a menu or a combobox, [Ark UI](https://ark-ui.com) provides the behaviour.
+- **Accessible.** Keyboard support, visible focus, 44 px touch targets, reduced motion and forced colours are part of each component, and every example is checked with axe.
+- **Themeable.** Light and dark, two accents and three corner styles, all built on CSS variables.
+- **Works with your CSS.** Import one stylesheet, or use the design tokens and recipes with Panda CSS.
+- **Ready for any language.** Components contain no fixed text, including labels for screen readers.
+- **Server rendering.** Every component renders on the server.
 
-Where the browser has a good element, the component is that element, with its native props and `ref`. Where it has none, such as a menu or a combobox, [Ark UI](https://ark-ui.com) does the keyboard and the focus inside. All of them render on a server.
-
-The words come from your app, those for a screen reader too, so the library works in every language. It brings no icons: use the set that you like.
-
-## Use it
+## Installation
 
 ```bash
 npm install paperglass
 ```
 
-Needs React 19. Ark UI comes with it, and an app that uses no part of it does not load it. It works without Panda CSS and with it.
+Paperglass requires React 19.
 
-### With plain CSS
+## Usage
+
+Import the stylesheet once, then use the components:
 
 ```tsx
 import 'paperglass/styles.css'
-import { Button } from 'paperglass'
+import { Button, Field, TextField } from 'paperglass'
 
-<Button onClick={save}>Save</Button>
+export function Subscribe() {
+  return (
+    <form action="/subscribe" method="post">
+      <Field label="Email">
+        <TextField name="email" type="email" required />
+      </Field>
+      <Button type="submit">Subscribe</Button>
+    </form>
+  )
+}
 ```
 
-All styles are in one cascade layer, `paperglass`, so the styles of your app win. If your app has layers too, say where this one goes. With Tailwind CSS, for example:
+### Cascade layers
+
+All styles are in the cascade layer `paperglass`, so your own unlayered styles take precedence. If your project uses layers, declare their order. With Tailwind CSS:
 
 ```css
 @layer theme, base, paperglass, components, utilities;
 ```
 
-A reset that is **not** in a layer wins too, and a rule such as `* { padding: 0 }` then takes the padding out of the buttons. Put it in a layer that comes first:
+Put a global CSS reset in an earlier layer. An unlayered rule such as `* { padding: 0 }` would override the components.
 
 ```css
 @layer reset, paperglass;
-@layer reset { * { margin: 0; padding: 0; } }
+
+@layer reset {
+  * { margin: 0; padding: 0; }
+}
 ```
 
-### With Panda CSS 2
+### Panda CSS
+
+With Panda CSS 2, use Paperglass as the design system instead of importing the stylesheet:
 
 ```ts
 // panda.config.ts
+import { defineConfig } from '@pandacss/dev'
+
 export default defineConfig({
   designSystem: 'paperglass',
   include: ['./src/**/*.{ts,tsx}'],
 })
 ```
 
-Leave `prefix` out: the app takes it from the library. With another prefix the components have no style, and Panda only warns.
+Do not set `prefix`. Panda takes it from the design system, and a different value leaves the components unstyled.
 
-## Themes
+## Theming
 
-Set these attributes on `<html>`:
+Set the theme with attributes on `<html>`:
 
-| Attribute | Values |
-| --- | --- |
-| `data-theme` | `dark`. Light is the default. |
-| `data-accent` | `blue`. Graphite is the default. |
-| `data-corners` | `small`, `large` |
+| Attribute | Values | Default |
+| --- | --- | --- |
+| `data-theme` | `dark` | Light |
+| `data-accent` | `blue` | Graphite |
+| `data-corners` | `small`, `large` | Medium |
 
-The library styles its components and not your page. Give the page its ground and its words, and tell the browser about the dark, or its scroll bars stay light:
-
-```css
-body { background: var(--pg-colors-bg-canvas); color: var(--pg-colors-fg-default); }
-[data-theme='dark'] { color-scheme: dark; }
-```
-
-To follow the system, set the attribute before the page is drawn, with a script in the `<head>`:
-
-```html
-<script>
-  const dark = matchMedia('(prefers-color-scheme: dark)')
-  const follow = () => { document.documentElement.dataset.theme = dark.matches ? 'dark' : 'light' }
-  follow()
-  dark.addEventListener('change', follow)
-</script>
-```
-
-Any other accent takes one role and two values. Links, the focus ring and chosen rows follow it.
+To use your own accent, set one variable for each theme:
 
 ```css
 :root { --pg-colors-accent-default: #0a785a; }
 [data-theme='dark'] { --pg-colors-accent-default: #78dcbe; }
 ```
 
-With Panda, set `semanticTokens.colors.accent.default` to `{ base, _dark }` instead.
+The [theming guide](https://haixin-zhang.github.io/paperglass/?path=/docs/foundations-theming--docs) covers page colours, the system theme and accents for part of a page.
 
-- To change the accent on **a part** of a page, set `accent-default`, `fg-link`, `focus-ring` and `state-current` together. A CSS variable keeps the colour of the place where it was declared.
-- A light part inside a dark page is not supported yet.
-- Sizes follow the device: 40 px for a mouse, 44 px for a finger.
+## Components
 
-The roles such as `fg.muted` are public. Raw colours such as `neutral.650` are not, and may change in any release.
+| Group | Components |
+| --- | --- |
+| Actions | `Button`, `ButtonLink`, `IconButton`, `TextLink`, `CopyButton` |
+| Fields | `Field`, `TextField`, `TextArea`, `PasswordField`, `NumberField`, `CodeField`, `Select`, `Combobox`, `DatePicker`, `TagsField`, `FileUpload`, `Checkbox`, `RadioGroup`, `Switch`, `SegmentedControl`, `Slider` |
+| Overlays | `Dialog`, `Drawer`, `Menu`, `Popover`, `Tooltip` |
+| Navigation | `Tabs`, `Breadcrumbs`, `Pagination`, `Steps` |
+| Content | `Card`, `Accordion`, `Avatar`, `Badge` |
+| Feedback | `Notice`, `Toaster`, `Progress`, `Skeleton` |
 
-## Work on it
+Paperglass does not include icons and works with any icon set.
 
-[CONTRIBUTING.md](https://github.com/HAIXIN-ZHANG/paperglass/blob/main/CONTRIBUTING.md) says how to run it, change it and release it.
+## Browser support
+
+Current versions of Chrome, Edge, Safari and Firefox. Automated tests run in Chromium and WebKit.
+
+## Versioning
+
+Paperglass follows semantic versioning. Before 1.0, a minor version may contain breaking changes; the [changelog](https://github.com/HAIXIN-ZHANG/paperglass/blob/main/packages/ui/CHANGELOG.md) describes each one and how to update.
+
+## Contributing
+
+See the [contributing guide](https://github.com/HAIXIN-ZHANG/paperglass/blob/main/CONTRIBUTING.md). To report a vulnerability, follow the [security policy](https://github.com/HAIXIN-ZHANG/paperglass/blob/main/SECURITY.md).
 
 ## Licence
 

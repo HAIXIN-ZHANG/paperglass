@@ -4,22 +4,22 @@
 
 ## Context
 
-A button, a checkbox, a text field and a dialog exist in every browser. A library can use them, or build its own from `div` elements and scripts, or take a package that does so.
+Every browser provides buttons, checkboxes, text fields and dialogs. A library can use these elements, rebuild them from `div` elements and scripts, or rely on a package that does so.
 
 ## Decision
 
-Where the browser has the element, Paperglass uses it and adds only the look. A component passes on every native prop and the `ref`. Version 0.1 has no dependency at run time besides React.
+Where HTML has a suitable element, Paperglass uses it and adds only the styling. A component passes on every native prop and the `ref`.
 
-Where the browser has no good element, such as a menu, tabs or a combobox, we will use React Aria Components from version 0.2 on, and not write the keyboard behaviour ourselves.
+Where HTML has no suitable element, such as for a menu, tabs or a combobox, Paperglass uses React Aria Components instead of its own keyboard behaviour.
 
-## Why
+## Reasons
 
-- The keyboard, the focus, forms and screen readers already work, in every language.
-- A button renders on the server and sends no script of its own to the browser.
-- People who know HTML know most of the API.
+- Keyboard support, focus, forms and screen reader support are built in, in every language.
+- A button renders on the server and needs no client-side script of its own.
+- Developers who know HTML already know most of the API.
 
-## What it costs
+## Consequences
 
-- We accept the limits of the element. A disabled native button cannot take the focus, so it cannot explain itself.
-- Browsers differ in small ways, which we have to test.
-- From 0.2 on there are two kinds of components inside. Their props must still read alike.
+- Paperglass accepts the limits of native elements. For example, a disabled button cannot receive focus and so cannot explain why it is disabled.
+- Browsers differ in small ways that need testing.
+- The library contains two kinds of components, and their props must stay consistent.
