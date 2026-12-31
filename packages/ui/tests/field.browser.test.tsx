@@ -78,8 +78,8 @@ test('the ids of its words never meet an id of the app', async () => {
   await userEvent.click(page.getByText('Backup'))
   expect(document.activeElement).toBe(backup.element())
   const ids = [...document.querySelectorAll('[id]')].map(({ id }) => id)
-  expect(ids.length).toBe(6)
-  expect(new Set(ids).size).toBe(6)
+  expect(ids.length).toBe(8)
+  expect(new Set(ids).size).toBe(8)
 })
 
 test.each([['alone', false], ['in StrictMode', true]])('its ids are the same on a server, %s', async (_, strict) => {
