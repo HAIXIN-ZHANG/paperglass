@@ -17,6 +17,7 @@ const Line = ({ children, strong }: { children: ReactNode; strong?: boolean }) =
 export function OrderPage() {
   const [sent, setSent] = useState(false)
   const send = () => {
+    if (sent) return
     setSent(true)
     news.show({ title: 'Marked as sent', description: 'Mia gets an email with the link.', tone: 'success', action: { label: 'Undo', onClick: () => { setSent(false) } } })
   }
@@ -44,7 +45,8 @@ export function OrderPage() {
           </div>
           <div className="actions">
             <Tooltip words="Print the label"><IconButton label="Print the label"><Page /></IconButton></Tooltip>
-            <Button disabled={sent} onClick={send}>Mark as sent</Button>
+            {/* Not `disabled`: the button that was pressed would lose the focus. */}
+            <Button aria-disabled={sent || undefined} onClick={send}>Mark as sent</Button>
             <Menu align="end" trigger={<IconButton label="More"><Dots /></IconButton>}>
               <MenuItem icon={<Page />}>Copy the link</MenuItem>
               <MenuItem icon={<Letter />} href="mailto:mia@example.com">Write to Mia</MenuItem>
