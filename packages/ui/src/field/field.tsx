@@ -6,21 +6,21 @@ import { Notes, notesOf, says } from './notes.tsx'
 type ControlProps = Pick<ComponentProps<'input'>, 'id' | 'aria-describedby' | 'aria-invalid'>
 
 export interface FieldProps extends Omit<ComponentProps<'div'>, 'children'> {
-  /** The name of the control. Leave it out around a `Checkbox` only, whose own words name it. */
+  /** The label of the control. Omit it only around a `Checkbox`, which has its own label. */
   label?: ReactNode
-  /** A hint that stays, such as what the answer is for. */
+  /** Help text that stays visible, such as the purpose of the field. */
   description?: ReactNode
   /**
-   * What is wrong and how to put it right. Nothing is wrong with `null`, `false`, spaces, or a list or a
-   * fragment of only those. A component always counts, also when it renders nothing, so leave it out
-   * yourself: `error={hasError ? <Message /> : null}`.
+   * The error message. Describe the problem and how to fix it. `null`, `undefined`, `false`, spaces, and an array
+   * or fragment of only these mean that there is no error. A component always counts as an error, even when it
+   * renders nothing, so pass it conditionally: `error={hasError ? <Message /> : null}`.
    */
   error?: ReactNode
-  /** One `TextField`, `TextArea`, `Select` or `Checkbox`, or a component of your own that hands its props on to one. */
+  /** A single control, or your own component that passes its props to one. */
   children: ReactElement<ControlProps>
 }
 
-/** Gives a control its name, a hint and an error. */
+/** Adds a label, a description and an error message to a control. */
 export function Field({ label, description, error, children, className, ...props }: FieldProps) {
   const ownId = useId()
   const control = Children.only(children)

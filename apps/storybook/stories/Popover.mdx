@@ -5,7 +5,7 @@ import * as PopoverStories from './Popover.stories'
 
 # Popover
 
-More about one thing, or a control or two.
+A small panel with details or a few controls, opened from a button.
 
 ```tsx
 import { Button, Popover } from 'paperglass'
@@ -19,22 +19,22 @@ import { Button, Popover } from 'paperglass'
 
 ## When to use it
 
-- For something a person may want to know here and now.
+- For supplementary information or a few controls related to one element.
 
 ## When not to use it
 
-- For a list of things to do. That is a `Menu`.
-- For something that has to be settled first. That is a `Dialog`.
+- For a list of actions. Use a `Menu`.
+- For a decision that must be made before continuing. Use a `Dialog`.
 
 ## Keyboard
 
-- **Enter** on the button opens it, and the focus goes in.
-- **Escape** closes it, and the focus goes back.
+- **Enter** on the button opens the popover and moves the focus into it.
+- **Escape** closes it and returns the focus to the button.
 
 ## Props
 
 <Controls of={PopoverStories.Playground} />
 
-## Good to know
+## Notes
 
-- It lies over an open dialog too.
+- It can also be used inside an open dialog.

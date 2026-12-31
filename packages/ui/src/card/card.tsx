@@ -3,18 +3,18 @@ import { cx } from '../../styled-system/css/cx.js'
 import { card } from '../../styled-system/recipes/card.js'
 
 export interface CardProps extends Omit<ComponentProps<'div'>, 'title'> {
-  /** What it is about. */
+  /** The title. */
   title?: ReactNode
   /**
-   * The level of the title in the outline of your page. It looks the same at every level.
+   * The heading level of the title. It does not change the appearance.
    * @default 'h2'
    */
   titleAs?: 'h2' | 'h3' | 'h4'
-  /** One control at the end of the title, such as a `TextLink` or a `Menu`. */
+  /** A single control beside the title, such as a `TextLink` or a `Menu`. */
   action?: ReactNode
 }
 
-/** Holds together what belongs together. */
+/** Groups related content. */
 export function Card({ title, titleAs: Title = 'h2', action, children, className, ...props }: CardProps) {
   const styles = card()
   return (

@@ -5,7 +5,7 @@ import * as CheckboxStories from './Checkbox.stories'
 
 # Checkbox
 
-Chooses one thing, or several from a list.
+Selects a single option, or several options from a list.
 
 ```tsx
 import { Checkbox } from 'paperglass'
@@ -17,46 +17,46 @@ import { Checkbox } from 'paperglass'
 
 ## When to use it
 
-- For a choice that is sent with a form.
-- For one that takes effect at once, such as marking a step as done.
-- For several choices from one list. Put them in a `fieldset` with a `legend`.
+- For a choice that is submitted with a form.
+- For a choice that takes effect immediately, such as marking a step as done.
+- For several choices from one list. Group them in a `fieldset` with a `legend`.
 
 <Canvas of={CheckboxStories.Several} />
 
 ## When not to use it
 
-- To turn a feature on or off. That is a `Switch`.
-- To choose exactly one of a few. That is a `RadioGroup`.
+- To turn a feature on or off. Use a `Switch`.
+- To choose exactly one of a few options. Use a `RadioGroup`.
 
-## With a form, or with your own state
+## Uncontrolled and controlled
 
-In a form the box holds its value, and nothing else is needed. This works in a server component too.
+In a form, the checkbox keeps its own value. This also works in a server component.
 
 ```tsx
 <Checkbox name="remember" defaultChecked>Keep me signed in</Checkbox>
 ```
 
-When your app holds the value, set it again in `onCheckedChange`.
+To control the value, update it in `onCheckedChange`.
 
 ```tsx
 <Checkbox checked={done} onCheckedChange={setDone}>I have done this step</Checkbox>
 ```
 
-## A box for a whole list
+## Select all
 
-Set `indeterminate` while only some of the list are chosen. The box draws a dash, and a screen reader says that it is mixed. A press on it calls `onCheckedChange` with `true` when `checked` is `false`, so it chooses all.
+Set `indeterminate` while only some items in a list are selected. The checkbox shows a dash, and a screen reader announces it as mixed. Pressing it while `checked` is `false` calls `onCheckedChange` with `true`, which selects all.
 
 <Canvas of={CheckboxStories.Mixed} />
 
-It changes the look only. A form sends `checked`.
+This changes the appearance only. A form submits `checked`.
 
-## A required box
+## Required
 
-Put it in a `Field`, which shows the message and turns the edge red. The edge is red until the box is checked.
+Place it in a `Field`, which shows the message and turns the border red until the checkbox is selected.
 
 ## Size
 
-The box is 20 px and the words are 16 px. The area that answers holds both and is at least 44 px high.
+The box is 20 px and the text is 16 px. The clickable area covers both and is at least 44 px high.
 
 <Canvas of={CheckboxStories.LongWords} />
 
@@ -64,23 +64,23 @@ The box is 20 px and the words are 16 px. The area that answers holds both and i
 
 <Canvas of={CheckboxStories.AllStates} />
 
-In a high contrast mode the system draws its own box, with an edge and a tick in the colours that the person chose.
+In a high contrast mode the system draws the box, with a border and a tick in the user's colours.
 
 ## Keyboard
 
-- **Tab** moves to the box. A disabled box is passed over.
-- **Space** changes it.
+- **Tab** moves to the checkbox. A disabled checkbox is skipped.
+- **Space** toggles it.
 
 ## Props
 
-Every prop of a native `input` works too, and so does `ref`. They go to the `input`, and only `className`, `style` and `hidden` go to the `label` around it. Change a value here and see it in this example.
+All props of the native `input` element are supported, including `ref`. They are passed to the `input`, except `className`, `style` and `hidden`, which are passed to the surrounding `label`. Change a value below to see its effect.
 
 <Canvas of={CheckboxStories.Playground} />
 <Controls of={CheckboxStories.Playground} />
 
-## Known limits
+## Limitations
 
-- HTML has no word for the mixed state, so on a page from a server the dash comes once React runs.
-- The box always has words. For a box alone, as in a row of a table, there is nothing yet.
-- A link inside the words follows the link and does not change the box, as with every `label`.
-- In a high contrast mode a required box that was left empty has no red edge. The message in the `Field` says it.
+- HTML has no attribute for the mixed state, so on a server-rendered page the dash appears after hydration.
+- A visible label is required. A checkbox without text, as in a table row, is not supported.
+- A link inside the label follows the link and does not toggle the checkbox, as with any `label`.
+- In a high contrast mode, a required checkbox that was left empty has no red border. The message in the `Field` conveys the error.

@@ -5,7 +5,7 @@ import * as TagsFieldStories from './TagsField.stories'
 
 # TagsField
 
-Several short answers that a person makes up.
+Collects several short values that users type themselves.
 
 ```tsx
 import { Field, TagsField } from 'paperglass'
@@ -19,11 +19,11 @@ import { Field, TagsField } from 'paperglass'
 
 ## When to use it
 
-- For the labels of a product, or a few names.
+- For product labels or a short list of names.
 
 ## When not to use it
 
-- For answers from a list that you know. Those are several `Checkbox`.
+- For a fixed set of options. Use a `Checkbox` for each.
 
 ## In a field
 
@@ -31,16 +31,16 @@ import { Field, TagsField } from 'paperglass'
 
 ## Keyboard
 
-- **Enter** or a comma ends one.
-- **Backspace** goes back to the last one, and once more takes it away.
-- **The left arrow** goes through them.
+- **Enter** or a comma adds the value.
+- **Backspace** highlights the last value, and pressing it again removes it.
+- **The left arrow** moves through the values.
 
 ## Props
 
 <Controls of={TagsFieldStories.Playground} />
 
-## Good to know
+## Notes
 
-- Pasted words with commas become several.
-- A form gets one entry for each, all under the same name.
-- `form.reset()` does not bring back its first value. Hold the value in your app, or give the component a new `key`.
+- Pasted text is split at commas.
+- A form receives one entry for each value, all under the same name.
+- `form.reset()` does not restore the initial value. Control the value in your app, or give the component a new `key`.

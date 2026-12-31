@@ -5,15 +5,15 @@ import * as TokenStories from './Tokens.stories'
 
 # Tokens
 
-A token names what a value is for. An app uses the name, so a theme can change the value.
+A token is named after its purpose. Your app refers to the name, and the theme provides the value.
 
 ```css
 .note { color: var(--pg-colors-fg-muted); }
 ```
 
-With Panda, write `color: 'fg.muted'`. Change the theme and the device in the bar above, and these tables follow.
+With Panda, write `color: 'fg.muted'`. The tables below follow the theme and the device selected in the toolbar.
 
-A name is public once it is released, and it is not renamed or removed without a warning first. The value of a token that no component uses yet may still change. Raw colours such as `neutral.650` are not public.
+Token names are part of the public API and are deprecated before they are renamed or removed. Raw colours such as `neutral.650` are internal and may change in any release.
 
 ## Colours
 
@@ -21,17 +21,17 @@ A name is public once it is released, and it is not renamed or removed without a
 
 ## Type
 
-Sizes are in `rem`, so they follow the text size that the reader chose in the browser.
+Sizes are in `rem`, so they follow the text size set in the browser.
 
 <Canvas of={TokenStories.Type} sourceState="none" />
 
 ## Sizes
 
-A finger gets the larger size of the two. What looks smaller than 44 px for a finger still answers in an area of 44.
+Touch devices use the larger of the two sizes. Controls that look smaller than 44 px have a touch area of 44 px.
 
 <Canvas of={TokenStories.Sizes} sourceState="none" />
 
-Below a width of 480 px the buttons of a dialog share its width. That is the only break point here, and it is not a token: a media query cannot read one.
+Below a width of 480 px, the buttons of a dialog share its width. This is the only breakpoint. It is not a token, because a media query cannot read a CSS variable.
 
 ## Spacing
 

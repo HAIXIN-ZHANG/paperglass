@@ -5,7 +5,7 @@ import * as ProgressStories from './Progress.stories'
 
 # Progress
 
-How far something is that takes a while.
+Shows the progress of a longer task.
 
 ```tsx
 import { Progress } from 'paperglass'
@@ -17,13 +17,13 @@ import { Progress } from 'paperglass'
 
 ## When to use it
 
-- For more than about four seconds.
+- For tasks that take longer than about four seconds.
 
 ## When not to use it
 
-- For a part of the page that loads. That is a `Skeleton`.
+- For a section of the page that is loading. Use a `Skeleton`.
 
-## When nobody knows
+## Unknown duration
 
 <Canvas of={ProgressStories.Unknown} />
 
@@ -31,6 +31,6 @@ import { Progress } from 'paperglass'
 
 <Controls of={ProgressStories.Playground} />
 
-## Good to know
+## Notes
 
-- With reduced motion the bar stands still.
+- With reduced motion the bar is not animated.

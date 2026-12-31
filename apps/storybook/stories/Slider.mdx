@@ -5,7 +5,7 @@ import * as SliderStories from './Slider.stories'
 
 # Slider
 
-A value between two ends, for when about right is enough.
+Selects an approximate value from a range.
 
 ```tsx
 import { Field, Slider } from 'paperglass'
@@ -19,25 +19,25 @@ import { Field, Slider } from 'paperglass'
 
 ## When to use it
 
-- For a volume, a distance or a size that a person tries out.
+- For a volume, a distance or a size that users adjust by trying.
 
 ## When not to use it
 
-- For an exact number. That is a `NumberField`.
+- For an exact number. Use a `NumberField`.
 
-## With the value in words
+## Showing the value
 
 <Canvas of={SliderStories.InAField} />
 
 ## Keyboard
 
-- **The arrow keys** move it by one `step`.
-- **Home** and **End** go to the ends.
+- **The arrow keys** change the value by one `step`.
+- **Home** and **End** move to the minimum and maximum.
 
 ## Props
 
 <Controls of={SliderStories.Playground} />
 
-## Good to know
+## Notes
 
-- It is a native `input`, so it has one thumb. There is none for a range with two ends.
+- It is a native `input` with a single thumb. Selecting a range with two thumbs is not supported.

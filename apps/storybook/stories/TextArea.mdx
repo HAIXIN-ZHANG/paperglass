@@ -5,7 +5,7 @@ import * as TextAreaStories from './TextArea.stories'
 
 # TextArea
 
-More than one line of text.
+A field for several lines of text.
 
 ```tsx
 import { Field, TextArea } from 'paperglass'
@@ -19,17 +19,17 @@ import { Field, TextArea } from 'paperglass'
 
 ## When to use it
 
-- For an answer in sentences, such as a message or a reason.
-- Inside a `Field`, which gives it a name, a hint and an error.
+- For longer text, such as a message or a reason.
+- Inside a `Field`, which adds a label, a description and an error.
 
 ## When not to use it
 
-- For a short answer. That is a `TextField`.
-- For text with headings or pictures. That needs an editor.
+- For a short value. Use a `TextField`.
+- For formatted text with headings or images. Use a rich text editor.
 
 ## Size
 
-It is three lines high. Set `rows` to the length of the answer you hope for: people take it as a hint. The reader can pull it higher, but not wider. It is as wide as its place, and the text is 16 px, so a phone does not zoom in.
+The default height is three lines. Set `rows` to match the length of text you expect, because users take it as a hint. Users can increase the height, but not the width. The field fills the width of its container, and the text is 16 px, so phones do not zoom in.
 
 ## States
 
@@ -37,18 +37,18 @@ It is three lines high. Set `rows` to the length of the answer you hope for: peo
 
 ## Keyboard
 
-- **Tab** moves to the area, also to a read-only one. A disabled one is passed over.
-- **Enter** begins a new line and does not send the form.
+- **Tab** moves to the field, including a read-only one. A disabled field is skipped.
+- **Enter** starts a new line and does not submit the form.
 
 ## Props
 
-Every prop of a native `textarea` works too, and so does `ref`. Change a value here and see it in this example.
+All props of the native `textarea` element are supported, including `ref`. Change a value below to see its effect.
 
 <Canvas of={TextAreaStories.Playground} />
 <Controls of={TextAreaStories.Playground} />
 
-## Known limits
+## Limitations
 
-- It does not grow with the text. Longer text scrolls inside.
-- It does not count the characters.
-- The corner to pull is that of the browser. A phone has none.
+- It does not grow with its content. Longer text scrolls.
+- It has no character counter.
+- The resize handle is provided by the browser. Phones have none.

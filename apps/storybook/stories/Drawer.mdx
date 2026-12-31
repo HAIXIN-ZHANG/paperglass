@@ -5,7 +5,7 @@ import * as DrawerStories from './Drawer.stories'
 
 # Drawer
 
-A dialog at one side, for more than fits in the middle.
+A dialog attached to one side of the screen, for content that needs more space.
 
 ```tsx
 import { Drawer } from 'paperglass'
@@ -17,14 +17,14 @@ import { Drawer } from 'paperglass'
 
 ## When to use it
 
-- For filters or a form that belongs to the page behind it.
+- For filters or a form related to the page behind it.
 - With `side="bottom"` on a phone.
 
 ## When not to use it
 
-- For a question. That is a `Dialog`.
+- For a confirmation. Use a `Dialog`.
 
-## From the lower edge
+## From the bottom
 
 <Canvas of={DrawerStories.FromBelow} />
 
@@ -32,7 +32,7 @@ import { Drawer } from 'paperglass'
 
 <Controls of={DrawerStories.Playground} />
 
-## Good to know
+## Notes
 
-- It is a `Dialog` in another place. How it opens, closes and moves the focus is the same.
-- It cannot be dragged away with a finger. The cross and a press outside close it.
+- It opens, closes and moves the focus in the same way as a `Dialog`.
+- It cannot be dismissed by dragging. The close button, **Escape** and a press outside close it.

@@ -7,12 +7,12 @@ import { tooltip } from '../../styled-system/recipes/tooltip.js'
 import { isOverAnother, toTopLayer } from '../layer.ts'
 
 export interface TooltipProps {
-  /** A few words. Nothing that a person needs: a finger never sees them. */
+  /** A few words. Do not include essential information, because touch devices do not show tooltips. */
   words: string
-  /** The one control that they are about. */
+  /** The control that the tooltip describes. */
   children: ReactElement<{ label?: string }>
   /**
-   * The side of the control where they stand when there is room.
+   * The preferred side of the control, if there is enough space.
    * @default 'bottom'
    */
   side?: 'top' | 'bottom' | 'left' | 'right'
@@ -43,7 +43,7 @@ function EscapeIsUsed() {
   return null
 }
 
-/** A few words about a control, for a pointer that rests on it and for the keyboard. */
+/** A short label for a control, shown on hover and keyboard focus. */
 export function Tooltip({ words, children, side = 'bottom', className }: TooltipProps) {
   const styles = tooltip()
   // An IconButton with the same words has said them already. An empty description is none.

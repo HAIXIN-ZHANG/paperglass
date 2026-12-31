@@ -15,11 +15,11 @@ const draw = (input: HTMLInputElement) => {
 const useDrawn = typeof window === 'undefined' ? () => undefined : useLayoutEffect
 
 export interface SliderProps extends Omit<ComponentProps<'input'>, 'type' | 'ref'> {
-  /** The value in words for a screen reader, such as "4 kilometres". */
+  /** The value as text for screen readers, such as "4 kilometres". */
   'aria-valuetext'?: string
 }
 
-/** A value between `min` and `max`, for when about right is enough. Put it in a `Field`, and show the value in words near it. */
+/** Selects an approximate value between `min` and `max`. Use it inside a `Field`, and show the value as text nearby. */
 export function Slider({ className, style, onInput, ...props }: SliderProps) {
   const input = useRef<HTMLInputElement | null>(null)
   // The app may have moved it.

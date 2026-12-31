@@ -5,7 +5,7 @@ import * as NoticeStories from './Notice.stories'
 
 # Notice
 
-Something to know, in its place on the page.
+An inline message within the page.
 
 ```tsx
 import { Notice } from 'paperglass'
@@ -17,12 +17,12 @@ import { Notice } from 'paperglass'
 
 ## When to use it
 
-- For news about this part of the page that stays until it is over.
+- For information about a section of the page that stays until it no longer applies.
 
 ## When not to use it
 
-- For something that went well just now. That is a toast, from `Toaster`.
-- For the error of one field. That goes in its `Field`.
+- To confirm that an action succeeded. Use a `Toaster`.
+- For the error of a single field. Use its `Field`.
 
 ## Tones
 
@@ -32,6 +32,6 @@ import { Notice } from 'paperglass'
 
 <Controls of={NoticeStories.Playground} />
 
-## Good to know
+## Notes
 
-- When it appears later, give it `role="status"`, or `role="alert"` if it cannot wait. A screen reader then says it.
+- If it appears after the page has loaded, set `role="status"`, or `role="alert"` if it is urgent, so that a screen reader announces it.

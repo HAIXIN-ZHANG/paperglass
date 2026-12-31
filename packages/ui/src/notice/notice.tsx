@@ -11,15 +11,15 @@ const signs = {
 
 export interface NoticeProps extends Omit<ComponentProps<'div'>, 'title'> {
   /**
-   * What kind of news it is. The sign differs too, but the words have to say it.
+   * The tone of the message. The icon differs as well, but the text must convey the meaning.
    * @default 'info'
    */
   tone?: 'info' | 'success' | 'warning' | 'danger'
-  /** The news in a few words. */
+  /** The title of the message. */
   title?: ReactNode
 }
 
-/** Something to know, in its place on the page. When it appears later, give it `role="status"`, or `role="alert"` if it cannot wait. */
+/** An inline message within the page. If it appears after the page has loaded, set `role="status"`, or `role="alert"` if it is urgent. */
 export function Notice({ tone = 'info', title, children, className, ...props }: NoticeProps) {
   const styles = notice({ tone })
   return (

@@ -4,7 +4,7 @@ import { dialogActions } from '../../styled-system/recipes/dialog-actions.js'
 
 export type DialogActionsProps = ComponentProps<'div'>
 
-/** The buttons at the end of a `Dialog`, the safe one first. On a phone they share the width. */
+/** The buttons at the end of a `Dialog`. Place the safe choice first. On a phone the buttons share the width. */
 export function DialogActions({ className, ...props }: DialogActionsProps) {
   return <div {...props} className={cx(dialogActions(), className)} />
 }

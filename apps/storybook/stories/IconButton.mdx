@@ -5,7 +5,7 @@ import * as IconButtonStories from './IconButton.stories'
 
 # IconButton
 
-An action with an icon that everyone knows.
+A button that shows a familiar icon instead of text.
 
 ```tsx
 import { IconButton } from 'paperglass'
@@ -17,32 +17,32 @@ import { IconButton } from 'paperglass'
 
 ## When to use it
 
-- For an icon that needs no words, such as close or search.
-- Where there is no room for words, as in a header or a corner of a dialog.
+- For an icon that is widely understood, such as close or search.
+- Where there is no space for text, as in a header or the corner of a dialog.
 
 <Canvas of={IconButtonStories.Known} />
 
 ## When not to use it
 
-- When the icon needs a guess. Use a `Button` with words.
-- For the main action of a page. That is a `primary` button.
-- To go to another page. That is a link.
+- When the meaning of the icon is unclear. Use a `Button` with text.
+- For the main action of a page. Use a `primary` button.
+- To go to another page. Use a link.
 
 ## The label
 
-`label` is required. The icon says nothing to a screen reader, so the label is the name of the button. Write what the button does, "Close", and not what the icon shows, "Cross". Translate it with the rest of your page.
+`label` is required. It is the accessible name of the button, because a screen reader cannot read the icon. Describe the action, "Close", and not the icon, "Cross". Translate it with the rest of your page.
 
 ## The icon
 
-The library brings no icons. Pass an `svg` that draws with `currentColor`: it takes the colour of each state and is 20 px wide.
+Paperglass does not include icons. Pass an `svg` that uses `currentColor`. It takes the colour of each state and is 20 px wide.
 
 ## Size
 
-36 px for a mouse and 44 px for a finger. The corners follow the theme.
+36 px for a mouse and 44 px on touch devices. The corners follow the theme.
 
-## One that stays on
+## Toggle buttons
 
-For an action that is on or off, such as a pin, set `aria-pressed`. The ground stays and the icon takes the accent. Pass a filled icon too while it is on, so that it does not rest on colour. Keep the `label` the same: a screen reader says that it is pressed.
+For an action that is on or off, such as a pin, set `aria-pressed`. While it is on, the background stays and the icon takes the accent colour. Also pass a filled icon while it is on, so that the state does not depend on colour alone. Keep the `label` the same, because a screen reader announces the pressed state.
 
 <Canvas of={IconButtonStories.StaysOn} />
 
@@ -54,18 +54,18 @@ Unlike a `Button`, it keeps its size while pressed.
 
 ## Keyboard
 
-- **Tab** moves to the button. A disabled button is passed over.
-- **Enter** or **Space** presses it.
+- **Tab** moves to the button. A disabled button is skipped.
+- **Enter** or **Space** activates it.
 
 ## Props
 
-Every prop of a native `button` works too, and so does `ref`. Change a value here and see it in this example.
+All props of the native `button` element are supported, including `ref`. Change a value below to see its effect.
 
 <Canvas of={IconButtonStories.Playground} />
 <Controls of={IconButtonStories.Playground} />
 
-## Known limits
+## Limitations
 
-- The label is not visible, so a person who does not know the icon gets no help. Put it in a `Tooltip`. A finger never sees one, so an icon that few people know needs words.
-- TypeScript asks for a label but cannot tell an empty one from a good one.
-- A disabled button cannot take the focus, so a keyboard user cannot find out why it is disabled.
+- The label is not visible. Show it in a `Tooltip`. Touch devices do not show tooltips, so a less familiar icon needs visible text.
+- TypeScript requires a label but cannot detect an empty one.
+- A disabled button cannot receive focus, so keyboard users cannot find out why it is disabled.

@@ -7,7 +7,7 @@ import * as DialogStories from './Dialog.stories'
 
 # Dialog
 
-Something to settle before going on. The page behind it waits.
+A modal window for a decision or a short task. The page behind it is inactive until the dialog closes.
 
 ```tsx
 import { Button, Dialog, DialogActions } from 'paperglass'
@@ -25,89 +25,89 @@ import { Button, Dialog, DialogActions } from 'paperglass'
 
 ## When to use it
 
-- To ask before something that cannot be undone.
-- For a short form that belongs to the page behind it, such as a new name.
+- To confirm an action that cannot be undone.
+- For a short form related to the page behind it, such as renaming an item.
 
 ## When not to use it
 
-- For extra information. Put it on the page.
-- For a long form or several steps. Give them a page of their own, or a `Drawer`.
-- To say that something went well. Use a `Toaster`.
+- For supplementary information. Show it on the page.
+- For a long form or several steps. Use a separate page or a `Drawer`.
+- To confirm that an action succeeded. Use a `Toaster`.
 
-## Open and close
+## Opening and closing
 
-Your app holds `open`. The cross, **Escape** and a press outside call `onOpenChange` with `false`, and the dialog closes when `open` is `false`. If your app keeps it `true`, for example while something is being saved, the dialog stays.
+Your app controls `open`. The close button, **Escape** and a press outside call `onOpenChange` with `false`, and the dialog closes when `open` becomes `false`. If your app keeps it `true`, for example while saving, the dialog stays open.
 
-A press outside counts only if it begins and ends there. Selecting text and letting go outside does not close it.
+A press outside counts only if it starts and ends there. Selecting text and releasing outside does not close the dialog.
 
-What is inside is made new each time it opens, so a form that was closed starts afresh. To keep what was typed, hold it in the component that holds `open`.
+The content is mounted each time the dialog opens, so a form starts empty again. To keep its values, store them in the component that controls `open`.
 
-## Where the focus goes
+## Focus
 
-It starts, in this order:
+When the dialog opens, the focus moves to the first of these that exists:
 
-1. on the `button` or field with `autoFocus`,
-2. on the first field,
-3. on the cross.
+1. the button or field with `autoFocus`,
+2. the first field,
+3. the close button.
 
-In a question, put `autoFocus` on the safe choice. **Enter** then does no harm.
+In a confirmation, put `autoFocus` on the safe choice, so that pressing **Enter** has no unwanted effect.
 
 <Source code={confirmation} language="tsx" />
 
-When the dialog closes, the focus goes back to what had it before. If that is no longer on the page, because it was the row that has just been deleted, choose a place yourself. Do it when the dialog is closed:
+When the dialog closes, the focus returns to the element that had it before. If that element no longer exists, such as a row that was just deleted, move the focus yourself after the dialog has closed:
 
 ```tsx
 flushSync(() => { removeDraft(); setOpen(false) })
 listHeading.current?.focus()
 ```
 
-## A form
+## Forms
 
-The buttons are inside the `form`, so **Enter** in the field sends it. An error moves the focus to its field, as in the example of `Field`.
+Place the buttons inside the `form`, so that **Enter** in a field submits it. After an error, the focus moves to the field, as in the `Field` example.
 
 <Canvas of={DialogStories.Form} sourceState="none" />
 <Source code={form} language="tsx" />
 
-## The buttons
+## Actions
 
-`DialogActions` puts them at the end, the safe one first. On a screen narrower than 480 px they share the width.
+`DialogActions` aligns the buttons at the end. Place the safe choice first. On screens narrower than 480 px the buttons share the width.
 
 ## Size
 
-420 px wide, and on a phone as wide as the screen with 16 px on each side. Long content scrolls, and the title and the cross stay. When they would take more than half of the height, on a low screen or with large text, they scroll away with the content.
+The dialog is 420 px wide. On a phone it fills the screen width with a 16 px margin on each side. Long content scrolls while the title and the close button stay in place. If they would take more than half of the height, on a short screen or with large text, they scroll with the content.
 
 <Canvas of={DialogStories.LongContent} sourceState="none" />
 
 ## Motion
 
-It fades in and rises by 8 px in 320 ms. It closes at once. With reduced motion there is none.
+The dialog fades in and rises by 8 px in 320 ms, and closes without an animation. With reduced motion there is no animation.
 
 ## Themes
 
-A dialog takes the theme of the place where it is written.
+A dialog uses the theme of the place where it is rendered.
 
 <Canvas of={DialogStories.Themes} sourceState="none" />
 
 ## Keyboard
 
-- **Tab** goes through the dialog and not to the page behind it. It may pass through the bars of the browser.
-- **Escape** closes it. Of two dialogs it closes the upper one.
+- **Tab** moves within the dialog and does not reach the page behind it. It may pass through the browser's own controls.
+- **Escape** closes the dialog. With two open dialogs, it closes the one on top.
 
 ## Props
 
-Every other prop of a native `dialog` works too, and so does `ref`, apart from `onCancel` and `onClose`. Use `onOpenChange` for those.
+Every other prop of a native `dialog` works too, and so does `ref`, apart from `onCancel` and `onClose`. Use `onOpenChange` instead.
 
 <Canvas of={DialogStories.Playground} sourceState="none" />
 <Controls of={DialogStories.Playground} />
 
-## On a server
+## Server rendering
 
-`Dialog` runs in the browser. With `open` set from the start, the server sends its content hidden, and it opens when React takes over. Without JavaScript it stays closed.
+`Dialog` is a client component. If `open` is set initially, the server sends the content hidden and the dialog opens after hydration. Without JavaScript it stays closed.
 
-## Known limits
+## Limitations
 
-- Write it beside a `form`, a link or a clickable row and not inside. React passes its events on to what it is written in.
-- An element that is hidden, such as a closed menu, also hides the dialog inside it.
-- Safari does not move the focus to a button that was clicked. After a click there the focus has no button to go back to.
-- When the browser closes the dialog by itself and your app refuses, it opens again and the focus starts anew. This can happen with the back gesture of a phone.
-- Keep the title short. A long one leaves little room on a low screen, or scrolls away with the cross.
+- Render it beside a `form`, a link or a clickable row, not inside. React events bubble to the element that contains it.
+- A hidden element, such as a closed menu, also hides a dialog inside it.
+- Safari does not focus a button when it is clicked, so after a click the focus has no button to return to.
+- If the browser closes the dialog itself, for example with the back gesture on a phone, and your app keeps `open` set, the dialog opens again and the focus is reset.
+- Keep the title short. A long title leaves little room on a short screen, or scrolls away together with the close button.

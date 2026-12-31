@@ -5,7 +5,7 @@ import * as DatePickerStories from './DatePicker.stories'
 
 # DatePicker
 
-One day, written or found in a calendar.
+Selects a single date, typed or chosen from a calendar.
 
 ```tsx
 import { DatePicker, Field } from 'paperglass'
@@ -19,11 +19,11 @@ import { DatePicker, Field } from 'paperglass'
 
 ## When to use it
 
-- For a day near today.
+- For a date close to today.
 
 ## When not to use it
 
-- For a birthday. Three fields for the day, the month and the year are faster.
+- For a date of birth. Separate fields for day, month and year are faster.
 
 ## In a field
 
@@ -43,15 +43,11 @@ import { DatePicker, Field } from 'paperglass'
 
 <Controls of={DatePickerStories.Playground} />
 
-## Good to know
+## Notes
 
-- Your app and the form always get `2026-12-30`, in every language.
-- Press the month above the days to choose another month, and once more to choose a year.
-- It takes one day. There is nothing yet for a first and a last day.
-- `form.reset()` does not bring back its first value. Hold the value in your app, or give the component a new `key`.
-
-## Good to know
-
-- A day is taken when the person leaves the field or presses Enter. Nothing is guessed: `31/02/2026`, a word, or a day before `min` or after `max` stays in sight as it was written. Your app gets `null`, nothing is sent, and the browser holds the form back and says why, also when the field is not `required`.
-- Until a day is taken, the browser holds the form back too, so the day from before is not sent by mistake. A form with `noValidate` does not wait.
-- `2026-12-30` can be written in every language.
+- Your app and the form always receive the ISO format, such as `2026-12-30`. The same format can be typed in every locale.
+- Press the month above the days to choose another month, and press again to choose a year.
+- A typed date is accepted when the user leaves the field or presses Enter. Invalid input is not corrected: `31/02/2026`, a word, or a date outside `min` and `max` stays visible as typed. Your app receives `null`, nothing is submitted, and browser validation blocks the form and explains why, even when the field is not `required`.
+- Until a typed date is accepted, validation also blocks the form, so the previous date is not submitted by mistake. A form with `noValidate` is not blocked.
+- It selects a single date. Date ranges are not supported.
+- `form.reset()` does not restore the initial value. Control the value in your app, or give the component a new `key`.

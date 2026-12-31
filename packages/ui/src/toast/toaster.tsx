@@ -13,15 +13,15 @@ const signs = {
 }
 
 export interface ToasterProps {
-  /** From `createToaster()`. */
+  /** The queue returned by `createToaster()`. */
   queue: ToastQueue
-  /** What this place is, such as "News". Nobody sees it, but a screen reader says it. */
+  /** The accessible name of the region, such as "Notifications". It is not visible. */
   label: string
-  /** The name of the cross for a screen reader, in the language of your app. */
+  /** The accessible name of the close button, in the language of your app. */
   closeLabel: string
 }
 
-/** The place where the news of an app appears. Put one on the page, near its end. */
+/** The region where messages appear. Render one, near the end of the page. */
 export function Toaster({ queue, label, closeLabel }: ToasterProps) {
   return (
     <ArkToaster toaster={storeOf(queue)} aria-label={label} className={recipe().region}>

@@ -9,21 +9,21 @@ import { toTopLayer } from '../layer.ts'
 export interface PopoverProps {
   /** The button that opens it. */
   trigger: ReactElement
-  /** What it is about. It is also its name for a screen reader. */
+  /** The title. It is also the accessible name. */
   title: ReactNode
   children: ReactNode
-  /** Whether it is open, when your app holds it. */
+  /** Whether it is open. Use it when your app controls the state. */
   open?: boolean
-  /** Whether it is open at first, when the popover holds it. */
+  /** Whether it is open initially. Use it when the popover controls its own state. */
   defaultOpen?: boolean
   /** Called when it opens and when it closes. */
   onOpenChange?: (open: boolean) => void
-  /** The edge of the button that it lines up with. */
+  /** The edge of the button with which it is aligned. */
   align?: 'start' | 'center' | 'end'
   className?: string
 }
 
-/** More about one thing, or a control or two. The page goes on behind it. */
+/** A small panel with details or a few controls, opened from a button. The page behind it stays active. */
 export function Popover({ trigger, title, children, open, defaultOpen, onOpenChange, align = 'start', className }: PopoverProps) {
   const styles = popover()
   return (

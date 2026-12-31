@@ -6,11 +6,11 @@ import { Eye } from '../signs.tsx'
 import { TextField, type TextFieldProps } from '../text-field/text-field.tsx'
 
 export interface PasswordFieldProps extends Omit<TextFieldProps, 'type' | 'action'> {
-  /** The name of the eye for a screen reader, such as "Show the password". It stays the same while it is on. */
+  /** The accessible name of the visibility button, such as "Show the password". It stays the same while the password is shown. */
   showLabel: string
 }
 
-/** A password that a person can look at while they write it. Set `autoComplete` to `current-password` or `new-password`. */
+/** A password field with a button that shows or hides the text. Set `autoComplete` to `current-password` or `new-password`. */
 export function PasswordField({ showLabel, ...props }: PasswordFieldProps) {
   const [shown, setShown] = useState(false)
   return (

@@ -9,31 +9,31 @@ import { showModal } from './show-modal.ts'
 import { stayInSight } from './stay-in-sight.ts'
 
 export interface DialogProps extends Omit<ComponentProps<'dialog'>, 'title' | 'onCancel' | 'onClose'> {
-  /** Whether it is on the page. Your app holds it. */
+  /** Whether it is open. Your app controls this value. */
   open: boolean
-  /** Called with `false` when the person wants to close it. It stays open until `open` is `false`. */
+  /** Called with `false` when the user requests to close it. It stays open until `open` is `false`. */
   onOpenChange: (open: boolean) => void
-  /** What it is about. It is also the name of the dialog for a screen reader. */
+  /** The title. It is also the accessible name of the dialog. */
   title: ReactNode
-  /** The name of the cross for a screen reader, in the language of your app. */
+  /** The accessible name of the close button, in the language of your app. */
   closeLabel: string
   children: ReactNode
 }
 
-/** Something to settle before going on. The page behind it waits. */
+/** A modal window for a decision or a short task. The page behind it is inactive. */
 export function Dialog({ open, ...props }: DialogProps) {
   return open ? <OpenDialog {...props} place="center" /> : null
 }
 
 export interface DrawerProps extends DialogProps {
   /**
-   * Where it comes from.
+   * The side of the screen to which it is attached.
    * @default 'end'
    */
   side?: 'start' | 'end' | 'bottom'
 }
 
-/** A dialog at one side, for more than fits in the middle, such as filters or a form. The page behind it waits. */
+/** A dialog attached to one side of the screen, for longer content such as filters or a form. The page behind it is inactive. */
 export function Drawer({ open, side = 'end', ...props }: DrawerProps) {
   return open ? <OpenDialog {...props} place={side} /> : null
 }

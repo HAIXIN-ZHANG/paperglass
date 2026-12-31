@@ -4,18 +4,18 @@ import { checkbox } from '../../styled-system/recipes/checkbox.js'
 import { MixedWords } from './mixed-words.tsx'
 
 export interface CheckboxProps extends Omit<ComponentProps<'input'>, 'type'> {
-  /** The words beside the box. They are its name, and a click on them counts too. */
+  /** The label beside the checkbox. Clicking it also toggles the checkbox. */
   children: ReactNode
   /**
-   * Some of what this box stands for is chosen, and some is not. It draws a dash and changes nothing else: a
-   * form sends `checked`. From a server the dash comes only once the page runs, because HTML has no word for it.
+   * Whether only some of the related items are selected. It shows a dash and changes nothing else: a form
+   * submits `checked`. On a server-rendered page the dash appears after hydration, because HTML has no attribute for it.
    */
   indeterminate?: boolean
-  /** Called with the new value. The native `onChange` works too. */
+  /** Called with the new value. The native `onChange` is also supported. */
   onCheckedChange?: (checked: boolean) => void
 }
 
-/** Chooses one thing, or several from a list. */
+/** Selects a single option, or several options from a list. */
 export function Checkbox({ children, indeterminate, onCheckedChange, onChange, className, style, hidden, ...props }: CheckboxProps) {
   const styles = checkbox()
   // Without a listener there is no function here, so a server component can render the box.

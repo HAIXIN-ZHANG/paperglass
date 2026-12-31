@@ -1,0 +1,54 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Foundations/Theming" />
+
+# Theming
+
+Themes are built on CSS variables. Set them with attributes on `<html>`:
+
+- `data-theme`: `dark`. The default is light.
+- `data-accent`: `blue`. The default is graphite.
+- `data-corners`: `small` or `large`. The default is in between.
+
+## Page colours
+
+Paperglass styles its components, not your page. Set the background and text colours yourself, and declare the colour scheme so that scroll bars and other browser controls match:
+
+```css
+body { background: var(--pg-colors-bg-canvas); color: var(--pg-colors-fg-default); }
+[data-theme='dark'] { color-scheme: dark; }
+```
+
+## Following the system theme
+
+Set the attribute before the page is painted, with a script in the `<head>`:
+
+```html
+<script>
+  const dark = matchMedia('(prefers-color-scheme: dark)')
+  const follow = () => { document.documentElement.dataset.theme = dark.matches ? 'dark' : 'light' }
+  follow()
+  dark.addEventListener('change', follow)
+</script>
+```
+
+## Custom accent
+
+Set one variable for each theme. Links, the focus ring and selected rows follow it.
+
+```css
+:root { --pg-colors-accent-default: #0a785a; }
+[data-theme='dark'] { --pg-colors-accent-default: #78dcbe; }
+```
+
+With Panda CSS, set `semanticTokens.colors.accent.default` to `{ base, _dark }` instead.
+
+Check that the colour has sufficient contrast in both themes.
+
+## Accent for part of a page
+
+Set `accent-default`, `fg-link`, `focus-ring` and `state-current` together on the element. CSS resolves a variable where it is declared, so changing `accent-default` alone does not update the others.
+
+## Limitations
+
+- A light section inside a dark page is not supported.

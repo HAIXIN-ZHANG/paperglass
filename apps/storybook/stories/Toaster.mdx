@@ -5,7 +5,7 @@ import * as ToasterStories from './Toaster.stories'
 
 # Toaster
 
-Says that something has just happened.
+Shows brief messages about completed actions.
 
 ```tsx
 import { createToaster, Toaster } from 'paperglass'
@@ -24,15 +24,15 @@ news.show({ title: 'Address saved', tone: 'success' })
 
 ## When to use it
 
-- When something went well and the person goes on.
-- With `action`, for a way back such as "Undo".
+- To confirm that an action succeeded without interrupting the user.
+- With `action`, to offer a way back, such as "Undo".
 
 ## When not to use it
 
-- For an error in a form. That goes in its `Field`.
-- For something that must be read. That is a `Notice` or a `Dialog`.
+- For an error in a form. Use its `Field`.
+- For information that must be read. Use a `Notice` or a `Dialog`.
 
-## Bad news
+## Errors
 
 <Canvas of={ToasterStories.BadNews} />
 
@@ -40,10 +40,10 @@ news.show({ title: 'Address saved', tone: 'success' })
 
 <Controls of={ToasterStories.Playground} />
 
-## Good to know
+## Notes
 
-- The focus stays where it was. <kbd>Alt</kbd> + <kbd>T</kbd> goes to the news, and <kbd>Tab</kbd> from one to the next.
-- Good news goes after 6 seconds, or 10 with an action. A pointer on it stops the clock.
-- `danger` stays until the person closes it.
-- Four at most are in sight. The others wait.
-- What the action does has to be possible elsewhere too, because the news goes.
+- The focus does not move. <kbd>Alt</kbd> + <kbd>T</kbd> moves to the messages, and <kbd>Tab</kbd> moves between them.
+- A message closes after 6 seconds, or after 10 seconds if it has an action. Hovering over it pauses the timer.
+- A `danger` message stays until the user closes it.
+- At most four messages are visible. Others are queued.
+- Offer the action elsewhere as well, because the message disappears.

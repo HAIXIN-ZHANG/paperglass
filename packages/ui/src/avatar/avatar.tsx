@@ -6,17 +6,17 @@ import { cx } from '../../styled-system/css/cx.js'
 import { avatar } from '../../styled-system/recipes/avatar.js'
 
 export interface AvatarProps extends Omit<ComponentProps<'span'>, 'children' | 'role'> {
-  /** Who it is. Leave it empty when the name stands beside it, so a screen reader does not say it twice. */
+  /** The name of the person or team. Leave it empty when the name is shown beside it, so that a screen reader does not read it twice. */
   name: string
-  /** A letter or two, in sight until the picture has come, and when there is none. */
+  /** One or two initials, shown while the picture loads or when there is none. */
   letters: string
-  /** The address of the picture. */
+  /** The URL of the picture. */
   src?: string
   /** @default 'md' */
   size?: 'sm' | 'md'
 }
 
-/** A person or a team, as a picture or a letter or two. */
+/** Represents a person or a team with a picture or initials. */
 export function Avatar({ name, letters, src, size, className, ...props }: AvatarProps) {
   const styles = avatar({ size })
   const said = name === '' ? { 'aria-hidden': true } : { role: 'img', 'aria-label': name }

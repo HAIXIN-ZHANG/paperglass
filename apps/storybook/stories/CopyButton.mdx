@@ -5,7 +5,7 @@ import * as CopyButtonStories from './CopyButton.stories'
 
 # CopyButton
 
-Puts a text on the clipboard, and shows a tick for a moment.
+Copies text to the clipboard and briefly shows a tick.
 
 ```tsx
 import { CopyButton } from 'paperglass'
@@ -17,12 +17,12 @@ import { CopyButton } from 'paperglass'
 
 ## When to use it
 
-- Beside a link, a number or a piece of code.
+- Beside a link, a reference number or a code sample.
 
 ## Props
 
 <Controls of={CopyButtonStories.Playground} />
 
-## Good to know
+## Notes
 
-- A screen reader hears `copiedLabel`.
+- A screen reader announces `copiedLabel` after copying.

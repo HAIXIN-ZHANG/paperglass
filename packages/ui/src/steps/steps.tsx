@@ -4,17 +4,17 @@ import { steps as recipe } from '../../styled-system/recipes/steps.js'
 import { Tick } from '../signs.tsx'
 
 export interface StepsProps extends Omit<ComponentProps<'ol'>, 'children'> {
-  /** What the way leads to, such as "Checkout". Nobody sees it, but a screen reader says it. */
+  /** The accessible name of the process, such as "Checkout". It is not visible. */
   label: string
-  /** The name of each step. */
+  /** The label of each step. */
   steps: readonly ReactNode[]
-  /** Where the person is, counted from 0. The ones before it are done. */
+  /** The index of the current step, starting at 0. Earlier steps are shown as done. */
   current: number
-  /** The name of the tick for a screen reader, such as "done". */
+  /** The accessible name of the tick, such as "done". */
   doneLabel: string
 }
 
-/** The parts of a longer way, and where one is. It shows them and does not lead there. */
+/** Shows the stages of a process and the current one. The steps are not links. */
 export function Steps({ label, steps, current, doneLabel, className, ...props }: StepsProps) {
   const styles = recipe()
   return (

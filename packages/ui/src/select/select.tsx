@@ -3,11 +3,11 @@ import { cx } from '../../styled-system/css/cx.js'
 import { select } from '../../styled-system/recipes/select.js'
 
 export interface SelectProps extends Omit<ComponentProps<'select'>, 'multiple' | 'size'> {
-  /** The choices, as native `option` elements. An `optgroup` with a `label` puts some of them together. */
+  /** The options, as native `option` elements. Group them with an `optgroup` and its `label`. */
   children: ReactNode
 }
 
-/** Chooses one from a list that opens. Put it in a `Field`, which gives it a name, a hint and an error. */
+/** Selects one option from a native drop-down list. Use it inside a `Field`, which adds a label, a description and an error. */
 export function Select({ children, className, style, hidden, ...props }: SelectProps) {
   const styles = select()
   return (

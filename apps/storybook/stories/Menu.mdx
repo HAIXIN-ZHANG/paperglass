@@ -5,7 +5,7 @@ import * as MenuStories from './Menu.stories'
 
 # Menu
 
-A list of things to do.
+A list of actions that opens from a button.
 
 ```tsx
 import { IconButton, Menu, MenuItem, MenuSeparator } from 'paperglass'
@@ -22,12 +22,12 @@ import { IconButton, Menu, MenuItem, MenuSeparator } from 'paperglass'
 
 ## When to use it
 
-- For things to do that are used less often than the buttons in sight.
+- For actions that are used less often than the visible buttons.
 
 ## When not to use it
 
-- For an answer in a form. That is a `Select`.
-- For the first action of a page. That is a `Button`.
+- For a value in a form. Use a `Select`.
+- For the main action of a page. Use a `Button`.
 
 ## In groups
 
@@ -39,14 +39,14 @@ import { IconButton, Menu, MenuItem, MenuSeparator } from 'paperglass'
 
 ## Keyboard
 
-- **Enter** or **Down** opens it.
-- **The arrow keys** go through it, and a letter jumps to a word.
-- **Escape** closes it, and not the dialog around it.
+- **Enter** or **Down** opens the menu.
+- **The arrow keys** move through the items, and typing a letter jumps to a matching item.
+- **Escape** closes the menu, but not a surrounding dialog.
 
 ## Props
 
 <Controls of={MenuStories.Playground} />
 
-## Good to know
+## Notes
 
-- There is no menu in a menu.
+- Submenus are not supported.

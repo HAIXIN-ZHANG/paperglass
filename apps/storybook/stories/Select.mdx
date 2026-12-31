@@ -5,7 +5,7 @@ import * as SelectStories from './Select.stories'
 
 # Select
 
-Chooses one from a list that opens.
+Selects one option from a native drop-down list.
 
 ```tsx
 import { Field, Select } from 'paperglass'
@@ -22,24 +22,24 @@ import { Field, Select } from 'paperglass'
 
 ## When to use it
 
-- For one choice from about five or more that the reader knows, such as a country.
-- Inside a `Field`, which gives it a name, a hint and an error.
+- For one choice from about five or more familiar options, such as a country.
+- Inside a `Field`, which adds a label, a description and an error.
 
 ## When not to use it
 
-- For two or three choices. Show them.
-- To go to another page, or to start something. That is a `Menu`.
-- For a list so long that the reader has to search in it.
+- For two or three options. Use a `RadioGroup`.
+- For navigation or actions. Use a `Menu`.
+- For a list that needs a search. Use a `Combobox`.
 
-## When nothing is chosen yet
+## No initial selection
 
-Without a first value the browser takes the first choice, and nobody notices. If the reader has to decide, begin with one that has an empty value, such as "Choose one", and set `required`.
+Without an initial value, the browser selects the first option, which is easy to overlook. If the user must decide, start with an option that has an empty value, such as "Choose one", and set `required`.
 
 <Canvas of={SelectStories.InAField} />
 
-## The list
+## Options
 
-The choices are native `option` elements, and an `optgroup` with a `label` puts some together. The browser draws the list, and a phone shows its own.
+The options are native `option` elements. Group them with an `optgroup` and its `label`. The browser or the phone displays its own list.
 
 <Canvas of={SelectStories.Groups} />
 
@@ -49,19 +49,19 @@ The choices are native `option` elements, and an `optgroup` with a `label` puts 
 
 ## Keyboard
 
-- **Tab** moves to the select. A disabled one is passed over.
-- The **arrow keys** change the choice or open the list, which differs by system.
-- A **letter** goes to the next choice that begins with it.
+- **Tab** moves to the select. A disabled select is skipped.
+- The **arrow keys** change the selection or open the list, depending on the system.
+- Typing a **letter** moves to the next option that starts with it.
 
 ## Props
 
-Every prop of a native `select` works too, apart from `multiple` and `size`, and so does `ref`. They go to the `select`, and only `className`, `style` and `hidden` go to the `span` around it. Change a value here and see it in this example.
+Every prop of a native `select` works too, apart from `multiple` and `size`, and so does `ref`. They are passed to the `select`, except `className`, `style` and `hidden`, which are passed to the surrounding `span`. Change a value below to see its effect.
 
 <Canvas of={SelectStories.Playground} />
 <Controls of={SelectStories.Playground} />
 
-## Known limits
+## Limitations
 
-- The list itself looks different in each browser, and its choices are words only.
-- The first choice looks like an answer, also when it says "Choose one".
-- There is no list for several choices. Use a `Checkbox` for each.
+- The list looks different in each browser, and its options can contain only text.
+- The first option looks like a selected value, even when it says "Choose one".
+- Multiple selection is not supported. Use a `Checkbox` for each option.

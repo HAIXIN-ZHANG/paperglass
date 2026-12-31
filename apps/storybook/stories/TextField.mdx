@@ -5,7 +5,7 @@ import * as TextFieldStories from './TextField.stories'
 
 # TextField
 
-One line of text.
+A field for a single line of text.
 
 ```tsx
 import { Field, TextField } from 'paperglass'
@@ -19,55 +19,55 @@ import { Field, TextField } from 'paperglass'
 
 ## When to use it
 
-- For a short answer, such as a name, an address or a number.
-- Inside a `Field`, which gives it a name, a hint and an error.
+- For a short value, such as a name or an address.
+- Inside a `Field`, which adds a label, a description and an error.
 
 ## When not to use it
 
-- For more than one line. That is a `TextArea`.
-- For a choice from a list. That is a `Select`, or show the choices when they are few.
-- Without a name. The placeholder is not one: it goes away while typing. If no name should be visible, as in a search, give an `aria-label`.
+- For several lines. Use a `TextArea`.
+- For a choice from a list. Use a `Select`, or a `RadioGroup` for a few options.
+- Without a label. A placeholder is not a label, because it disappears while typing. If no label should be visible, as in a search field, set `aria-label`.
 
-## Help the browser to help
+## Autofill and keyboards
 
-Set `type` and `autoComplete`. A phone then shows the keyboard that fits, and the browser offers to fill in what it knows. A field that the browser has filled in has a ground of the browser's own colour, light or dark with the theme.
+Set `type` and `autoComplete`. Phones then show a suitable keyboard, and the browser can offer saved values. An autofilled field has the browser's own background colour, light or dark to match the theme.
 
 ## Size
 
-40 px for a mouse and 44 px for a finger. The text is 16 px, so a phone does not zoom in. The field is as wide as its place: set the width there, or with `className`.
+40 px for a mouse and 44 px on touch devices. The text is 16 px, so phones do not zoom in. The field fills the width of its container. Set the width there, or with `className`.
 
 ## States
 
-An invalid field stays red in focus, and its edge gets thicker like that of any other field.
+An invalid field stays red when focused, and its border becomes thicker, as with any other field.
 
 <Canvas of={TextFieldStories.AllStates} />
 
-A read-only field has a quiet ground. Its text is as dark as any other, because it is there to be read, copied and sent.
+A read-only field has a subtle background. Its text keeps full contrast, because it can still be read, copied and submitted.
 
 <Canvas of={TextFieldStories.ReadOnly} />
 
 ## Keyboard
 
-- **Tab** moves to the field, also to a read-only one. A disabled field is passed over.
+- **Tab** moves to the field, including a read-only one. A disabled field is skipped.
 
 ## Props
 
-Every prop of a native `input` works too, and so does `ref`. Change a value here and see it in this example.
+All props of the native `input` element are supported, including `ref`. Change a value below to see its effect.
 
 <Canvas of={TextFieldStories.Playground} />
 <Controls of={TextFieldStories.Playground} />
 
-## With an icon or a control
+## With an icon or an action
 
-`icon` stands at the start and is for the eye only. `action` is one `IconButton` at the end. The library brings no icons: use the set that you like.
+`icon` appears at the start and is decorative. `action` is a single `IconButton` at the end. Paperglass does not include icons.
 
-An `action` that comes and goes is always written, `action={words ? <IconButton … /> : undefined}`. Then the `input` stays the same one, with its words and its focus.
+For an `action` that is shown conditionally, always pass the prop: `action={value ? <IconButton … /> : undefined}`. The `input` then keeps its value and its focus.
 
 <Canvas of={TextFieldStories.WithIcon} />
 
-## Known limits
+## Limitations
 
-- There is no place for a unit inside the field yet.
-- The small arrows of `number` are those of the browser, and look different in each. A `NumberField` has buttons of its own.
-- For a day, use a `DatePicker`. For a time there is nothing yet.
-- A disabled field cannot take the focus, so a keyboard user may miss it. Use `readOnly` for a value that matters.
+- A unit inside the field is not supported. Include it in the label.
+- With `type="number"`, the arrows are provided by the browser and look different in each. Use a `NumberField` for consistent buttons.
+- For a date, use a `DatePicker`. Paperglass has no time field.
+- A disabled field cannot receive focus, so keyboard users may miss it. Use `readOnly` for a value that they need to read.

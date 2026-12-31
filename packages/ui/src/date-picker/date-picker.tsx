@@ -16,35 +16,35 @@ import { keepFocusInSight } from './keep-focus-in-sight.ts'
 import { readDayIn, writeDay } from './written-day.ts'
 
 export interface DatePickerProps extends FromField {
-  /** The language of the page, such as `en-GB`. It decides the order of the day and the month, and the first day of a week. */
+  /** The language of the page, such as `en-GB`. It determines the order of day and month and the first day of the week. */
   locale: string
-  /** A day as `2026-12-30`, or `null` for none, when your app holds it. */
+  /** The selected date as `2026-12-30`, or `null` for none. Use it when your app controls the value. */
   value?: string | null
-  /** The first day, when the field holds it. */
+  /** The initial date. Use it when the field controls its own value. */
   defaultValue?: string | null
   /**
-   * Called with a day that was chosen, or written and left. `null` is for none: the field is empty, or what is written
-   * there is not a day that can be chosen. Then it stays in sight, and the browser holds the form back.
+   * Called with a date that was selected, or typed and accepted. `null` means that the field is empty or that the typed
+   * text is not a date that can be selected. Invalid text stays visible, and browser validation blocks the form.
    */
   onValueChange?: (value: string | null) => void
-  /** The first day that can be chosen, as `2026-12-30`. */
+  /** The earliest date that can be selected, as `2026-12-30`. */
   min?: string
-  /** The last day that can be chosen. */
+  /** The latest date that can be selected, as `2026-12-30`. */
   max?: string
-  /** What a screen reader says. Nobody sees these words. The days and the months come from the `locale`. */
+  /** Text for screen readers. It is not visible. The names of days and months come from the `locale`. */
   labels: {
     /** The button that opens the calendar, such as "Open the calendar". */
     open: string
-    /** The calendar itself. */
+    /** The accessible name of the calendar. */
     calendar: string
     previous: string
     next: string
-    /** The words between the arrows lead to all the months, and then to the years, such as "Choose a month or a year". */
+    /** The button between the arrows, which opens the months and then the years, such as "Choose a month or a year". */
     wider: string
   }
-  /** How to write a day, such as `dd/mm/yyyy`. */
+  /** The expected format, such as `dd/mm/yyyy`. */
   placeholder?: string
-  /** The day is sent with its form under this name, as `2026-12-30`. */
+  /** The name under which the date is submitted with a form, as `2026-12-30`. */
   name?: string
   disabled?: boolean
   required?: boolean
@@ -90,7 +90,7 @@ function Written({ words, onWords, onFinish, onBlur, ...props }: WrittenProps) {
   )
 }
 
-/** One day, written or found in a calendar. Put it in a `Field`. */
+/** Selects a single date, typed or chosen from a calendar. Use it inside a `Field`. */
 export function DatePicker({ locale, value, defaultValue, onValueChange, min, max, labels, placeholder, name, disabled, required, className, id: givenId, ...field }: DatePickerProps) {
   const ownId = useId()
   const id = givenId ?? ownId

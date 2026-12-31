@@ -5,7 +5,7 @@ import * as ButtonLinkStories from './ButtonLink.stories'
 
 # ButtonLink
 
-Goes to another page, with the look of a button.
+A link to another page that looks like a button.
 
 ```tsx
 import { ButtonLink } from 'paperglass'
@@ -17,20 +17,20 @@ import { ButtonLink } from 'paperglass'
 
 ## When to use it
 
-- `primary` for the main way on. One area has at most one, and a `Button` counts too.
-- `secondary` and `plain` for other places, such as a list of all items, or back.
+- `primary` for the main next step. Use at most one in each area, counting any primary `Button`.
+- `secondary` and `plain` for other destinations, such as a list of all items or the previous page.
 
 <Canvas of={ButtonLinkStories.Variants} />
 
 ## When not to use it
 
-- To do something, such as saving. That is a `Button`.
-- For a link inside running text. The style of the article looks after it.
-- When there is nowhere to go yet. A link cannot be disabled: leave it out.
+- To perform an action, such as saving. Use a `Button`.
+- For a link inside running text. Style it with the surrounding article.
+- When there is no destination. A link cannot be disabled, so leave it out.
 
 ## With a router
 
-Pass the link component of your router as `as`. The library then needs no router of its own, and TypeScript checks the props of that component.
+Pass the link component of your router as `as`. TypeScript then checks the props of that component.
 
 ```tsx
 import Link from 'next/link'
@@ -44,13 +44,13 @@ import { Link } from 'react-router'
 <ButtonLink as={Link} to="/guide">Read the guide</ButtonLink>
 ```
 
-The component has to pass `className` and the other props on to its `a`.
+The component must pass `className` and its other props to its `a` element.
 
-When you write the type yourself, as in `<ButtonLink<typeof Link>>`, `as` is still needed. Without it there would be a plain `a` that goes nowhere.
+If you write the type argument yourself, as in `<ButtonLink<typeof Link>>`, `as` is still required. Without it, a plain `a` without a destination would be rendered.
 
 ### A link with an `as` of its own
 
-The `Link` of Next.js has an `as` too: the address that the browser shows. Here `as` names the component, so give the other one a new name in a component of yours:
+The Next.js `Link` also has an `as` prop, for the address shown in the browser. Because `as` names the component here, wrap `Link` and rename its prop:
 
 ```tsx
 import Link from 'next/link'
@@ -67,31 +67,31 @@ function AppLink({ shownAs, ...props }: Omit<NextLinkProps, 'as'> & { shownAs?: 
 
 ## Sizes
 
-`md` is 40 px high for a mouse and 44 px for a finger. `lg` is always 44 px and is meant for the first action of a page.
+`md` is 40 px high for a mouse and 44 px on touch devices. `lg` is always 44 px and is intended for the main action of a page.
 
 <Canvas of={ButtonLinkStories.Large} />
 
 ## States
 
-It shares its styles with `Button`, so the two always look the same. It has no disabled state.
+It shares its styles with `Button`, so the two always match. It has no disabled state.
 
 <Canvas of={ButtonLinkStories.AllStates} />
 
-While pressed, the link also shrinks to 98%. It keeps its size when the system asks for less motion.
+While pressed, the link also shrinks to 98%, unless the system requests reduced motion.
 
 ## Keyboard
 
 - **Tab** moves to the link.
-- **Enter** follows it. **Space** does not: it scrolls the page, as with every link.
+- **Enter** follows it. **Space** scrolls the page, as with any link.
 
 ## Props
 
-Every prop of a native `a` works too, and so does `ref`. Change a value here and see it in this example.
+All props of the native `a` element are supported, including `ref`. Change a value below to see its effect.
 
 <Canvas of={ButtonLinkStories.Playground} />
 <Controls of={ButtonLinkStories.Playground} />
 
-## Known limits
+## Limitations
 
-- It looks like a button, but a screen reader says "link". That is right: it can be opened in a new tab and copied.
-- With `target="_blank"` nothing shows that a new tab opens. Say it in the words.
+- It looks like a button, but a screen reader announces a link. This is intended, because it can be copied or opened in a new tab.
+- With `target="_blank"`, nothing indicates that a new tab opens. State it in the text.

@@ -5,7 +5,7 @@ import * as PaginationStories from './Pagination.stories'
 
 # Pagination
 
-The pages of a long list.
+Navigates between the pages of a long list.
 
 ```tsx
 import { Pagination } from 'paperglass'
@@ -17,11 +17,11 @@ import { Pagination } from 'paperglass'
 
 ## When to use it
 
-- For a list that a person comes back to, because a page has a place.
+- For a list to which users return and need to find their place again.
 
 ## When not to use it
 
-- For fewer rows than fit on one page.
+- For a list that fits on one page.
 
 ## As links
 
@@ -29,12 +29,12 @@ import { Pagination } from 'paperglass'
 
 ## Keyboard
 
-- **Tab** goes from page to page.
+- **Tab** moves between pages.
 
 ## Props
 
 <Controls of={PaginationStories.Playground} />
 
-## Good to know
+## Notes
 
-- It counts pages and not rows. Divide first.
+- `pages` is the number of pages, not the number of rows.

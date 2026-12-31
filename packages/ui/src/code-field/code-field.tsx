@@ -5,15 +5,16 @@ import { prefix } from '../prefix.ts'
 
 export interface CodeFieldProps extends Omit<ComponentProps<'input'>, 'type' | 'maxLength' | 'minLength'> {
   /**
-   * How many letters it has.
+   * The number of characters.
    * @default 6
    */
   length?: number
 }
 
 /**
- * A code from an email or a message. It is one field and not six, so it can be pasted, corrected and read aloud,
- * and a phone offers the code by itself. Put it in a `Field`. For a code with letters, set `inputMode="text"`.
+ * A field for a one-time code sent by email or text message. It is a single input, so a code can be pasted,
+ * corrected and read aloud, and phones can offer it automatically. Use it inside a `Field`. For a code that
+ * contains letters, set `inputMode="text"`.
  */
 export function CodeField({ length = 6, className, style, ...props }: CodeFieldProps) {
   return (

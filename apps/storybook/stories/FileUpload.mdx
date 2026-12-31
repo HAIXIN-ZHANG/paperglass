@@ -5,7 +5,7 @@ import * as FileUploadStories from './FileUpload.stories'
 
 # FileUpload
 
-A place to drop files or to choose them.
+Lets users choose files or drop them onto the page.
 
 ```tsx
 import { Field, FileUpload } from 'paperglass'
@@ -22,7 +22,7 @@ import { Field, FileUpload } from 'paperglass'
 
 ## When to use it
 
-- For one file or a few.
+- For uploading one or several files.
 
 ## With an error
 
@@ -30,14 +30,14 @@ import { Field, FileUpload } from 'paperglass'
 
 ## Keyboard
 
-- **Tab** moves to the button. Nobody has to drop anything.
+- **Tab** moves to the button, which offers the same function as dropping files.
 
 ## Props
 
 <Controls of={FileUploadStories.Playground} />
 
-## Good to know
+## Notes
 
-- It holds the files. Sending them, and saying how far that is, belongs to your app. Use a `Progress`.
-- Files that do not fit are turned away. Say why in the `error`, from `onReject`.
-- A check in the browser is a help and no protection. Check on the server too.
+- It collects the files. Your app uploads them and can show the progress with a `Progress`.
+- Files that do not meet the limits are rejected. Use `onReject` to explain the reason in `error`.
+- Checks in the browser are a convenience, not a security measure. Validate files on the server as well.
