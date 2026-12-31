@@ -49,12 +49,21 @@ export function FileUpload({ children, onFilesChange, onReject, labels, accept, 
   const input = useRef<HTMLInputElement>(null)
   const button = useRef<HTMLButtonElement>(null)
   // The label is for the input, which holds the files but is not in sight. The button is what a person uses, so it
-  // says what the field is called too. A label mostly has no id to point at, so it gets one here.
+  // says what the field is called too. A `Field` gives its label an id to point at. Another one mostly has none, so it
+  // gets one here. A label can come later, be replaced or go without this rendering again, so the page is watched.
   const [labelId, setLabelId] = useState<string>()
   useLayoutEffect(() => {
-    const label = input.current?.labels?.[0]
-    if (label && !label.id) label.id = `${ownId}-label`
-    setLabelId(label?.id)
+    const element = input.current
+    if (!element) return
+    const point = () => {
+      const label = element.labels?.[0]
+      if (label && !label.id) label.id = `${ownId}-label`
+      setLabelId(label?.id)
+    }
+    point()
+    const watch = new MutationObserver(point)
+    watch.observe(element.getRootNode(), { subtree: true, childList: true, attributeFilter: ['for', 'id'] })
+    return () => { watch.disconnect() }
   }, [id, ownId])
   const called = field['aria-labelledby'] ?? (field['aria-label'] ? id : labelId)
   return (

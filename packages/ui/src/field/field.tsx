@@ -38,7 +38,7 @@ export function Field({ label, description, error, children, className, ...props
 
   return (
     <div {...props} className={cx(styles.root, className)}>
-      {labelled && <label htmlFor={id} className={styles.label}>{label}</label>}
+      {labelled && <label id={`${ownId}-label`} htmlFor={id} className={styles.label}>{label}</label>}
       {cloneElement(control, {
         id,
         ...(describedBy && { 'aria-describedby': describedBy }),

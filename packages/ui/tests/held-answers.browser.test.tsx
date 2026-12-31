@@ -191,6 +191,72 @@ test('a combobox does not keep words that are no answer, also when its list was 
   await expect.poll(state).toEqual(['', '', false])
 })
 
+const cities = [{ value: 'akl', label: 'Auckland' }, { value: 'wlg', label: 'Wellington' }, { value: 'chc', label: 'Christchurch' }]
+/** An app that gets its options from a server. It puts in a value and the options that it has at that time. */
+function City({ first, put, onSend, required, refuses }: { first: string | null; put: (set: (value: string | null, options: typeof cities) => void) => void; onSend: (city: unknown) => void; required?: boolean; refuses?: boolean }) {
+  const [now, setNow] = useState({ value: first, options: cities })
+  useEffect(() => { put((value, options) => { setNow({ value, options }) }) }, [put])
+  return (
+    <form onSubmit={(event) => { event.preventDefault(); onSend(new FormData(event.currentTarget).get('answer')) }}>
+      <Button type="submit">Send</Button>
+      <Field label="Answer"><Combobox name="answer" value={now.value} options={now.options} required={required} labels={finds} onValueChange={(value) => { if (!refuses) setNow({ ...now, value }) }} /></Field>
+    </form>
+  )
+}
+const showCity = (props: { first: string | null; required?: boolean; refuses?: boolean }) => {
+  const sent = vi.fn()
+  let give: (value: string | null, options: typeof cities) => void = () => undefined
+  show(<City key={JSON.stringify(props)} {...props} put={(set) => { give = set }} onSend={sent} />)
+  /** What a real press of the button sends, or nothing when the browser holds the form back. */
+  const send = async () => { sent.mockClear(); await userEvent.click(button('Send')); return sent.mock.calls.flat() as unknown[] }
+  return { send, give: async (value: string | null, options: typeof cities) => { give(value, options); await settled() } }
+}
+
+test.each([[undefined], [true]])('a combobox whose answer has no words yet shows none and sends none, with required %s', async (required) => {
+  const { give, send } = showCity({ first: 'akl', required })
+  expect([state(), await send()]).toEqual([['Auckland', 'akl', true], ['akl']])
+  // The app has another answer, and waits for its words. Then that fails, and only others come.
+  for (const options of [[], cities.slice(0, 1)]) {
+    await give('wlg', options)
+    expect(state()).toEqual(['', '', !required])
+    expect(await send()).toEqual(required ? [] : [''])
+  }
+  await userEvent.click(button('Show people'))
+  await expect.poll(() => options().map((option) => [option.textContent, option.ariaSelected])).toEqual([['Auckland', 'false']])
+  await userEvent.keyboard('{Escape}')
+  // The answer was only out of sight: with its words it is there again, and stays when a search leaves it out.
+  for (const options of [cities, [], cities.slice(0, 1)]) {
+    await give('wlg', options)
+    expect([state(), await send()]).toEqual([['Wellington', 'wlg', true], ['wlg']])
+  }
+  await give(null, [])
+  expect([state(), await send()]).toEqual([['', '', !required], required ? [] : ['']])
+})
+
+test('a combobox without words for its answer takes another one, unless the app refuses it', async () => {
+  for (const refuses of [false, true]) {
+    const { give, send } = showCity({ first: 'akl', refuses })
+    await give('wlg', cities.slice(2))
+    await userEvent.fill(input(), 'Chr')
+    await expect.poll(options).toHaveLength(1)
+    // Written, and no answer yet.
+    expect(state()).toEqual(['Chr', '', false])
+    await userEvent.click(options()[0] as Element)
+    await settled()
+    expect([state(), await send()]).toEqual(refuses ? [['', '', true], ['']] : [['Christchurch', 'chc', true], ['chc']])
+  }
+})
+
+test('a combobox with a first answer of its own sends it only once its words are there', async () => {
+  const Own = ({ options }: { options: typeof cities }) => <form><Field label="Answer"><Combobox name="answer" defaultValue="wlg" options={options} labels={finds} /></Field></form>
+  show(<Own options={[]} />)
+  await settled()
+  expect(state()).toEqual(['', '', true])
+  show(<Own options={cities} />)
+  await settled()
+  expect(state()).toEqual(['Wellington', 'wlg', true])
+})
+
 test('the list of a combobox goes when it closes, also while the browser draws nothing', async () => {
   show(<App first={null} control={kinds[0].control} decide={accept} />)
   await userEvent.fill(input(), 'Bo')

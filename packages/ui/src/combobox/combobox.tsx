@@ -64,7 +64,10 @@ export function Combobox({ options, value, defaultValue, onValueChange, labels, 
   const [last, setLast] = useState({ chosen, words })
   if (last.chosen !== chosen) setDraft(null)
   if (last.chosen !== chosen || (words !== undefined && last.words !== words)) setLast({ chosen, words })
-  const said = words ?? last.words ?? ''
+  const known = words ?? last.words
+  const said = known ?? ''
+  // The app can hold an answer whose option is not there yet. Nobody sees it, so it is not sent either.
+  const sent = known === undefined ? '' : chosen ?? ''
   // The browser sees words in the box and is content, but the form would send the answer from before, or none. So it
   // waits until the person has chosen or has left.
   const isWriting = draft !== null && draft !== said
@@ -102,7 +105,7 @@ export function Combobox({ options, value, defaultValue, onValueChange, labels, 
       unmountOnExit
       className={cx(styles.root, className)}
     >
-      {name !== undefined && <input type="hidden" name={name} value={chosen ?? ''} disabled={disabled} />}
+      {name !== undefined && <input type="hidden" name={name} value={sent} disabled={disabled} />}
       <Ark.Control className={box.root}>
         <Ark.Input
           {...field}

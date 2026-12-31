@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { expect, test, vi } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 import { Button, Field, FileUpload } from '../src/index.ts'
@@ -80,4 +80,76 @@ test('the keyboard stops once at each, and a disabled one is passed over and not
   expect([choose('Photos').disabled, form().checkValidity()]).toEqual([true, true])
   await userEvent.click(button('Send'))
   expect(sent).toHaveBeenCalledOnce()
+})
+
+const labels = { choose: 'Choose files', remove: (file: string) => `Remove ${file}` }
+/** What a screen reader says about each of the two buttons after their name, which is the same. Every id leads to something. */
+const both = () => ['Photos', 'Papers'].map((name) => {
+  const ids = (choose(name).getAttribute('aria-describedby') ?? '').split(' ')
+  expect(ids.map((id) => document.querySelectorAll(`[id="${id}"]`).length)).toEqual(ids.map(() => 1))
+  return said(choose(name))
+})
+
+test('the button says the label of its field, also one that comes later, changes or goes', async () => {
+  const Two = ({ label }: { label?: string }) => (
+    <form>
+      <Field label={label} description="Of both sides." error={label === 'Passport' ? 'Too dark.' : undefined}><FileUpload required labels={labels}>PNG.</FileUpload></Field>
+      <Field label="Papers"><FileUpload labels={labels}>PDF.</FileUpload></Field>
+      <Button type="submit">Send</Button>
+    </form>
+  )
+  const steps: [label: string | undefined, first: string][] = [
+    ['', 'PNG. Of both sides.'], ['Proof of identity', 'Proof of identity PNG. Of both sides.'], ['Passport', 'Passport PNG. Too dark. Of both sides.'],
+    [undefined, 'PNG. Of both sides.'], ['Proof of identity', 'Proof of identity PNG. Of both sides.'],
+  ]
+  for (const [label, first] of steps) {
+    show(<Two label={label} />)
+    await expect.poll(both, { message: String(label) }).toEqual([first, 'Papers PDF.'])
+  }
+  await userEvent.click(button('Send'))
+  holdsFocus('Photos')
+})
+
+test('the button says a label from outside, also when only that label is put in, replaced or taken away', async () => {
+  let put: (label: { key: string; text: string; id?: string } | undefined) => void = () => undefined
+  // It has a state of its own, so the upload does not render again with it.
+  const Label = () => {
+    const [label, setLabel] = useState<Parameters<typeof put>[0]>({ key: 'a', text: 'Photos' })
+    useEffect(() => { put = setLabel }, [])
+    return label && <label key={label.key} htmlFor="proof" id={label.id}>{label.text}</label>
+  }
+  show(
+    <form>
+      <Label /><p id="hint">Of both sides.</p>
+      <FileUpload id="proof" required aria-describedby="hint" labels={labels}>PNG.</FileUpload>
+      <Field label="Papers"><FileUpload labels={labels}>PDF.</FileUpload></Field>
+      <Button type="submit">Send</Button>
+    </form>,
+  )
+  await expect.poll(both).toEqual(['Photos PNG. Of both sides.', 'Papers PDF.'])
+  for (const label of [{ key: 'b', text: 'Proof of identity' }, { key: 'c', text: 'Passport', id: 'own' }, { key: 'c', text: 'Passport', id: 'other' }, undefined, { key: 'd', text: 'Visa' }]) {
+    put(label)
+    // An id of the app stays.
+    if (label?.id) await expect.poll(() => document.querySelector('label')?.id).toBe(label.id)
+    await expect.poll(both, { message: label?.text }).toEqual([[label?.text, 'PNG. Of both sides.'].filter(Boolean).join(' '), 'Papers PDF.'])
+  }
+  await userEvent.click(button('Send'))
+  holdsFocus('Photos')
+})
+
+test('a name that the app gives itself goes before the label', async () => {
+  const Named = ({ label }: { label?: string }) => (
+    <>
+      <p id="title">Of the car</p>
+      <Field label={label}><FileUpload aria-labelledby="title" labels={labels}>PNG.</FileUpload></Field>
+      <Field label={label}><FileUpload aria-label="Papers" labels={labels}>PDF.</FileUpload></Field>
+    </>
+  )
+  for (const label of [undefined, 'Proof of identity']) {
+    show(<Named label={label} />)
+    await expect.poll(() => said(choose('Photos'))).toBe('Of the car PNG.')
+    // The input has this name, and the button points at the input.
+    const named = document.getElementById((choose('Papers').getAttribute('aria-describedby') ?? '').split(' ')[0] ?? '')
+    expect([named?.getAttribute('aria-label'), (named as HTMLInputElement).type]).toEqual(['Papers', 'file'])
+  }
 })
