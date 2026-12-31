@@ -1,6 +1,6 @@
 {
   "name": "paperglass",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Quiet, compact React components. Content is the paper, controls are the glass.",
   "license": "MIT",
   "homepage": "https://haixin-zhang.github.io/paperglass/",
